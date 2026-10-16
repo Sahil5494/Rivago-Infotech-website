@@ -399,8 +399,8 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       </header>
 
       {/* ── CLIENT MARKS ── the approved strip shared with Home and About. */}
-      <section className="sec-logos" aria-label="Teams we recruit for">
-        <div className="clients-label">Teams we recruit for</div>
+      <section className="sec-logos" aria-label="Trusted by teams including">
+        <div className="clients-label">Trusted by teams including</div>
         <LogoMarquee />
       </section>
 
