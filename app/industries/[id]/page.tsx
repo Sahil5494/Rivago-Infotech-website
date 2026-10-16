@@ -386,6 +386,9 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
               <div className="page-hero-meta-row"><span>Contract &amp; C2H</span><strong>{contract + c2h}</strong></div>
               <div className="page-hero-meta-row"><span>Direct hire</span><strong>{direct}</strong></div>
             </div>
+          ) : null}
+          {jobs.length > 0 ? (
+            <p className="sec-meta-note gs"><span className="sec-live-dot" aria-hidden="true" />Live from our job board</p>
           ) : (
             <div className="page-hero-meta sec-meta gs">
               <div className="page-hero-meta-row"><span>Markets</span><strong>{servedMarkets.length}</strong></div>

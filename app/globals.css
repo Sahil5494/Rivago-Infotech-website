@@ -4070,3 +4070,7 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
   .sec-hard-grid,.sec-why-grid{grid-template-columns:1fr;gap:12px;margin-top:32px}
   .sec-hard-card,.sec-why-card{padding:24px 22px 22px}
 }
+
+/* The note under a sector hero's figures: they are counted from the board. */
+.sec-meta-note{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font-size:var(--fz1);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.sec-live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(61,255,135,.14)}

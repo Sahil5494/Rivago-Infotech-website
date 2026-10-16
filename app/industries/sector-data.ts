@@ -73,8 +73,8 @@ export const sectorExtras: Record<string, {
         { t: "Offer to start date", d: "Offer negotiation and counter-offer defence, through to the day they start \u2014 whether the role is contract, contract-to-hire or permanent." },
       ],
     },
-    title: { top: "Technology &", em: "engineering talent." },
-    lede: "Contract, contract-to-hire and permanent engineers — full-stack, data, cloud, AI and QA — and the leadership searches above them, from a company's first VP of Engineering to a CTO succession.",
+    title: { top: "Engineers who build,", em: "not CVs that match." },
+    lede: "Full-stack, data, cloud, AI and QA engineers on contract, contract-to-hire or permanent terms \u2014 screened on what they\u2019ve built, by one named partner.",
     jobDepts: ["Technology", "Product", "Design"],
     core: [
       "Full-stack & backend engineers",
