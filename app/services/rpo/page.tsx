@@ -51,7 +51,7 @@ export default function RpoPage() {
           <h1 className="gs">Your recruiting engine,<br /><em>running at full speed.</em></h1>
           <p className="gs">We embed a dedicated recruiting team inside your business — owning strategy, sourcing, screening, onboarding and reporting. Enterprise hiring power, measurable results, none of the overhead.</p>
           <div className="svh-cta gs">
-            <Link className="btn btn-prim" href="#intake">Book a strategy call <Arrow /></Link>
+            <button type="button" className="btn btn-prim" data-hire>Book a strategy call <Arrow /></button>
             <Link className="btn btn-ghost" href={routes.resources}>Read our hiring guides</Link>
           </div>
         </div>

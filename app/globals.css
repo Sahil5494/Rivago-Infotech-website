@@ -3724,7 +3724,7 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .jb-empty{padding:60px 4px;color:var(--text3);font-size:var(--fz5)}
 .lg-ov{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(3,8,4,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .lg-ov.open{display:flex;animation:hireFade .22s ease}
-.lg-box{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:40px 36px 34px;text-align:center;position:relative;box-shadow:0 30px 90px rgba(0,0,0,.55)}
+.lg-box{width:100%;max-width:440px;background:var(--bg);border:1px solid var(--border);border-radius:22px;padding:40px 36px 34px;text-align:center;position:relative;box-shadow:0 30px 90px rgba(0,0,0,.55)}
 .lg-x{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:9px;border:1px solid var(--border);background:none;color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
 .lg-x:hover{background:var(--surface2);color:var(--text)}
 .lg-ic{width:56px;height:56px;border-radius:16px;background:var(--tint-1);border:1px solid var(--tint-2);display:flex;align-items:center;justify-content:center;margin:0 auto 22px}
