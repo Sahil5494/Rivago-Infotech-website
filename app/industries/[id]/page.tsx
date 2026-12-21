@@ -483,11 +483,17 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
 
       {/* ── CTA ── */}
       <section className="clients-cta gs inv">
-        <h2>Hiring in <em>{sector}?</em></h2>
-        <p>Send the brief. A partner in our {sector} practice reads it and replies within one business day.</p>
+        {rich ? <h2>Tell us who <em>you need.</em></h2> : <h2>Hiring in <em>{sector}?</em></h2>}
+        <p>
+          {rich
+            ? `A short form is enough to start. A ${sector} partner reads it and replies within one business day.`
+            : `Send the brief. A partner in our ${sector} practice reads it and replies within one business day.`}
+        </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
-          <Link className="btn btn-ghost" href={routes.industries}>All industries</Link>
+          {rich && jobs.length > 0
+            ? <Link className="btn btn-ghost" href={allHref}>See open roles</Link>
+            : <Link className="btn btn-ghost" href={routes.industries}>All industries</Link>}
         </div>
       </section>
 
