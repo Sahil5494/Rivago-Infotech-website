@@ -5,6 +5,7 @@ import { practices, writtenGuarantees } from "./data";
 import { sectorExtras, sectorBlurb } from "./sector-data";
 import { JOBS, regionOf } from "@/app/view-jobs/jobs-data";
 import LogoMarquee from "@/components/LogoMarquee";
+import IndustryIcon from "@/components/IndustryIcon";
 import HiringTimeline from "@/components/HiringTimeline";
 import Faq, { type FaqItem } from "@/components/Faq";
 import { ogBase } from "@/lib/og";
@@ -37,6 +38,9 @@ const breadcrumbJsonLd = {
 const Arrow = () => (
   <svg className="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
+
+/* The two shown large. Technology has the most roles open. */
+const FEATURED = ["technology", "healthcare"];
 
 const openRoles = (id: string) => {
   const depts = sectorExtras[id]?.jobDepts ?? [];
@@ -112,7 +116,8 @@ export default function IndustriesPage() {
         <LogoMarquee />
       </section>
 
-      {/* THE INDUSTRIES WE COVER — a directory; the detail is on each page. */}
+      {/* THE INDUSTRIES WE COVER — a directory; the detail is on each page.
+          Two large, eight small; on phones all ten are one compact list. */}
       <section className="section lt ind-cover">
         <div className="wrap">
           <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Find yours</div>
@@ -121,8 +126,9 @@ export default function IndustriesPage() {
             {practices.map((p) => {
               const n = openRoles(p.id);
               return (
-                <li key={p.id} id={p.id}>
+                <li key={p.id} id={p.id} className={FEATURED.includes(p.id) ? "big" : undefined}>
                   <Link className="ind-c gs" href={industryHref(p.id)}>
+                    <span className="ind-c-i"><IndustryIcon name={p.id} /></span>
                     <h3 className="ind-c-t">{p.navLabel}</h3>
                     <p className="ind-c-d">{sectorBlurb[p.id]}</p>
                     <span className="ind-c-go">{n > 0 ? `${n} open role${n === 1 ? "" : "s"}` : "Explore"} <Arrow /></span>
@@ -163,7 +169,7 @@ export default function IndustriesPage() {
       </section>
 
       {/* WHAT WE PUT IN WRITING */}
-      <section className="section cream lt">
+      <section className="section lt ind-written">
         <div className="wrap">
           <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What we put in writing</div>
           <h2 className="section-h2 gs sec-h">Four things we commit to <em>on the first call.</em></h2>

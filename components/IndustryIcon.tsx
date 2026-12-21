@@ -9,8 +9,8 @@
  * as a system.
  *
  * Keyed off each industry's `anchor`, which already exists in the data and has
- * to stay correct anyway because the cards link to /industries#<anchor>. One
- * field to keep in sync instead of two.
+ * to stay correct anyway because it is also the sector page's id. One field to
+ * keep in sync instead of two.
  */
 
 const P = {
@@ -75,6 +75,23 @@ const PATHS: Record<string, React.ReactNode> = {
       <circle cx="8.5" cy="7.5" r="3" {...P} />
       <path d="M2.8 18c0-3 2.5-5 5.7-5s5.7 2 5.7 5" {...P} />
       <path d="M15 5.2a3 3 0 010 5.6M16.4 13.4c1.7.7 2.8 2.4 2.8 4.6" {...P} />
+    </>
+  ),
+  // a mast with signal either side
+  telecom: (
+    <>
+      <circle cx="11" cy="8" r="1.8" {...P} />
+      <path d="M11 9.8v8.7M7.5 18.5h7" {...P} />
+      <path d="M7.4 4.6a5 5 0 000 6.8M14.6 4.6a5 5 0 010 6.8M4.6 2.4a8.4 8.4 0 000 11.2M17.4 2.4a8.4 8.4 0 010 11.2" {...P} />
+    </>
+  ),
+  // a car, side on
+  automotive: (
+    <>
+      <path d="M4.2 15.5H2.5v-3.6l2.3-.9 2.4-4.2h6.4l3.2 4.2 2.7.9v3.6h-1.7M8 15.5h6" {...P} />
+      <path d="M4.8 11h12M10.6 6.8V11" {...P} />
+      <circle cx="6.1" cy="15.5" r="1.9" {...P} />
+      <circle cx="15.9" cy="15.5" r="1.9" {...P} />
     </>
   ),
   // a wing / flight path
