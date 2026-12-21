@@ -130,7 +130,9 @@ export default function ScrollReveals() {
           for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
           return y;
         };
-        const go = () => window.scrollTo(0, layoutTop(target));
+        /* scrollTo ignores scroll-margin-top, so honour it here; 0 unless set. */
+        const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const go = () => window.scrollTo(0, layoutTop(target) - margin);
         go();
         requestAnimationFrame(() => requestAnimationFrame(() => {
           if (!cancelled) go();

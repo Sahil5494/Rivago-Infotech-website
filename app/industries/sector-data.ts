@@ -131,3 +131,20 @@ export const sectorExtras: Record<string, {
     core: ["HR business partners & managers", "Technical recruiters & sourcers", "Talent acquisition managers", "Compensation & benefits", "L&D"],
   },
 };
+
+/* One line per practice for its card on the /industries page: the core
+   roles first, then how far up the practice goes. Same roles as each sector
+   page, shortened. Aerospace, telecom and automotive name only the
+   leadership roles their pages list. */
+export const sectorBlurb: Record<string, string> = {
+  technology: "Full-stack, data, cloud, AI and QA engineers, and the leaders above them.",
+  healthcare: "Nursing, clinical research, regulatory and quality roles, up to Chief Medical Officer.",
+  legal: "In-house counsel, privacy, contracts and paralegal roles, up to General Counsel.",
+  finance: "FP&A, accounting, compliance and treasury roles, up to Chief Financial Officer.",
+  aerospace: "Manufacturing and systems engineering leadership for OEMs, defence primes and their suppliers.",
+  telecom: "Network architecture, 5G core and field operations leadership, for operators and suppliers.",
+  automotive: "Manufacturing, battery and software leadership for OEMs, suppliers and new mobility companies.",
+  supply: "Supply chain, logistics, plant and procurement roles, up to Chief Operating Officer.",
+  sales: "Account executives, customer success and demand generation, up to Chief Revenue Officer.",
+  people: "HR partners, recruiters and talent acquisition, up to Chief People Officer.",
+};
