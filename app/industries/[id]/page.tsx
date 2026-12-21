@@ -192,36 +192,26 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   );
   const whySection = (
     <>
-      {/* ── WHY RIVAGO ── the answer, from figures on the board and in
-          lib/placements.ts and the commitment the hub already makes. */}
+      {/* ── WHY RIVAGO ── one answer per problem above, in the same order,
+          each headed by the problem it answers. */}
       <section className="section sec-why inv" id="why-rivago">
         <div className="wrap">
           <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>Why Rivago</div>
-          <h2 className="section-h2 gs sec-h-inv">Why Rivago for <em>{sector} hiring.</em></h2>
+          <h2 className="section-h2 gs sec-h-inv">Four problems, <em>four answers.</em></h2>
           <div className="sec-why-grid">
-            <div className="sec-why-card gs">
-              <div className="sec-why-v">{jobs.length}</div>
-              <h3 className="sec-why-t">Live {sector} roles</h3>
-              <p className="sec-why-d">Open on our job board right now, across {sentenceList(markets.map((m) => MARKET_NAME[m] || m))}.</p>
-            </div>
-            {placed.length > 0 && (
-              <div className="sec-why-card gs">
-                <div className="sec-why-v">{placed.length}</div>
-                <h3 className="sec-why-t">People placed, by name</h3>
-                <p className="sec-why-d">Python, Java, PHP, React, data and AI engineers among them — every one named further down this page.</p>
+            {rich?.answers.map((c, k) => (
+              <div className="sec-why-card gs" key={c.t}>
+                <p className="sec-why-q">{rich.hard[k]?.t}</p>
+                <h3 className="sec-why-t">{c.t}</h3>
+                <p className="sec-why-d">{c.d}</p>
               </div>
-            )}
-            <div className="sec-why-card gs">
-              <div className="sec-why-v">3</div>
-              <h3 className="sec-why-t">Ways to hire, one process</h3>
-              <p className="sec-why-d">Contract, contract-to-hire or permanent. Of the live roles, {contract} are contract, {c2h} contract-to-hire and {direct} direct hire.</p>
-            </div>
-            <div className="sec-why-card gs">
-              <div className="sec-why-v">1</div>
-              <h3 className="sec-why-t">Named partner per search</h3>
-              <p className="sec-why-d">The person who takes your brief screens the candidates and stands behind the recommendation. No handoff to a team you have never met.</p>
-            </div>
+            ))}
           </div>
+          {placed.length > 0 && (
+            <a className="sec-why-proof gs" href="#placed">
+              <b>{placed.length} {sector} people placed, by name.</b> <span>See who <span aria-hidden="true">↓</span></span>
+            </a>
+          )}
         </div>
       </section>
     </>
@@ -290,7 +280,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       {/* ── RECENTLY PLACED ── real placements from lib/placements.ts,
           in Search Jobs' carousel. Only where the practice has them. */}
       {placed.length > 0 && (
-        <section className="sj-placed inv">
+        <section className="sj-placed inv" id="placed">
           <div className="sj-in">
             <div className="sj-placed-head">
               <div className="eyb">Placed by Rivago</div>

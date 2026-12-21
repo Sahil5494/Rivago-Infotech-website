@@ -31,6 +31,8 @@ export type SectorRich = {
   /* One line under the "where hiring goes wrong" heading. */
   hardLede: string;
   hard: SectorCard[];
+  /* One answer per `hard` card, in the same order. */
+  answers: { t: string; d: string }[];
   steps: { t: string; d: string }[];
 };
 
@@ -67,6 +69,13 @@ export const sectorExtras: Record<string, {
           d: "Hire permanently for a six-month project, or on contract for a core role, and the right people won\u2019t take the call. The market shrinks before the search starts.",
           article: "contract-vs-permanent",
         },
+      ],
+      /* "We settle it first" was confirmed by the firm on 21 December 2026. */
+      answers: [
+        { t: "We go to them", d: "Your partner builds the longlist from their own network and the teams working on the same stack, not from a job-board pull." },
+        { t: "We ask what they built", d: "Every candidate is screened against a scorecard you agreed, on what they have built and owned." },
+        { t: "We keep it moving", d: "We schedule the interviews and collect feedback after every round, so a good candidate isn\u2019t left waiting." },
+        { t: "We settle it first", d: "Contract, contract-to-hire or permanent is decided with you at the brief, by the same partner who runs the search." },
       ],
       steps: [
         { t: "A scorecard for the stack", d: "An intake call with the hiring manager agrees the stack, the level and the must-haves, and writes them into a scorecard before any sourcing starts." },

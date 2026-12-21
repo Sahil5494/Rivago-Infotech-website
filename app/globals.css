@@ -4027,8 +4027,13 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .sec-h-inv{color:var(--text-1);max-width:760px;margin:18px 0 0}
 .sec-why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
 .sec-why-card{background:var(--surface-3);border:1px solid var(--rule-1);border-radius:20px;padding:28px 26px 26px}
-.sec-why-v{font-size:var(--fz13);line-height:1;letter-spacing:-.03em;font-weight:500;color:var(--accent);margin-bottom:18px}
-.sec-why-t{font-size:var(--fz5);font-weight:500;color:var(--text-1);margin:0 0 8px}
+.sec-why-q{font-size:var(--fz3);color:var(--text-3);line-height:1.45;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--rule-1)}
+.sec-why-t{font-size:var(--fz8);font-weight:500;letter-spacing:-.016em;line-height:1.25;color:var(--accent);margin:0 0 10px}
+.sec-why-proof{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;margin-top:28px;font-size:var(--fz5);color:var(--text-1);text-decoration:none}
+.sec-why-proof b{font-weight:500}
+.sec-why-proof>span{color:var(--accent)}
+.sec-why-proof:hover>span{text-decoration:underline;text-underline-offset:4px}
+.sec-why-proof:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .sec-why-d{font-size:var(--fz4);color:var(--text-2);line-height:1.66;margin:0}
 @media(max-width:1000px){.sec-hard-grid,.sec-why-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){
@@ -4092,4 +4097,9 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
   .ind-c-d{margin-bottom:12px}
   .ind-gtee{grid-template-columns:1fr;gap:10px;margin-top:32px}
   .ind-gtee-c{padding:22px 20px 24px}
+}
+@media(max-width:640px){
+  .sec-why-grid{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px -20px 0;padding:0 20px 8px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .sec-why-grid::-webkit-scrollbar{display:none}
+  .sec-why-card{flex:0 0 84%;scroll-snap-align:start}
 }
