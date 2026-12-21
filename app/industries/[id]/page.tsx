@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { routes, industryHref, articleHref, servedMarkets, offices, sentenceList } from "@/lib/routes";
+import { routes, industryHref, articleHref, servedMarkets, offices, sentenceList, marketsSentence } from "@/lib/routes";
 import { practices, spine } from "../data";
 import { sectorExtras } from "../sector-data";
 import { JOBS, placeLabel, regionOf } from "@/app/view-jobs/jobs-data";
@@ -93,7 +93,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
 
   /* FAQ — each answer is a count from the board or an answer the site
      already gives (Search Jobs FAQ, the brief form's reply time). */
-  const faq: FaqItem[] = [
+  const generalFaq: FaqItem[] = [
     {
       q: `What ${sector} roles do you recruit for?`,
       a: extra.core.length
@@ -131,6 +131,35 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       a: "No. Rivago does not sponsor visas or work permits, so candidates need current authorisation to work in the country where the role is based.",
     },
   ];
+
+  /* Sectors with a full page have already shown their roles and counts by the
+     time they reach the FAQ, so theirs answers what an employer asks next,
+     then candidates. Fee, guarantee and contract terms repeat what the home
+     page and the service pages publish: change them there and here together. */
+  const employerFaq: FaqItem[] = [
+    {
+      q: "What does it cost?",
+      a: "It depends on how you hire. For permanent roles you pay a fee when someone starts. Executive search is retained. Contract work is billed for the time worked. The number is agreed before any work begins.",
+    },
+    {
+      q: "What happens if a hire doesn\u2019t work out?",
+      a: "Permanent placements carry a 90-day replacement guarantee, and retained searches up to twelve months. It covers resignation and dismissal for performance. It does not cover redundancy, a cancelled role or a material change to the job, and those exclusions are written into the agreement.",
+    },
+    {
+      q: "Who employs the contractors?",
+      a: "We do. For contract roles we run payroll, tax and worker classification. If you may want to keep someone permanently, those terms are agreed before the contract starts.",
+    },
+    {
+      q: `Where can you hire ${sector} people?`,
+      a: `We recruit into ${marketsSentence()}, for remote, hybrid and on-site roles.`,
+    },
+    {
+      q: "How do I start a search?",
+      a: `Submit a brief from this page. A partner in our ${sector} practice reads it and replies within one business day.`,
+    },
+  ];
+  const isCandidateQ = (f: FaqItem) => /^I\u2019m a candidate|sponsor visas/.test(f.q);
+  const faq = extra.rich ? [...employerFaq, ...generalFaq.filter(isCandidateQ)] : generalFaq;
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -351,7 +380,14 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
           <div className="sj-faq-side">
             <div className="eyebrow ew-light gs">{p.navLabel} FAQ</div>
             <h2 className="section-h2 gs">Questions about <em>{sector} hiring.</em></h2>
-            <p className="sj-faq-lede gs">For hiring teams and candidates alike.</p>
+            <p className="sj-faq-lede gs">{rich ? "For hiring teams first, then candidates." : "For hiring teams and candidates alike."}</p>
+            {rich && (
+              <div className="sj-faq-more gs">
+                <span className="sj-faq-more-t">Have another question?</span>
+                <span className="sj-faq-more-d">Hiring or applying, email us at <a className="sj-faq-mail" href="mailto:questions@rivagoinfotech.com">questions@rivagoinfotech.com</a>.</span>
+                <a className="sj-faq-btn" href="mailto:questions@rivagoinfotech.com">Send an email <Arrow /></a>
+              </div>
+            )}
           </div>
           <div className="sj-faq-list">
             <Faq items={faq} />
