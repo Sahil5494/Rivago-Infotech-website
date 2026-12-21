@@ -171,7 +171,8 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       <section className="section lt sec-hard">
         <div className="wrap">
           <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>The problem</div>
-          <h2 className="section-h2 gs sec-h">Why {sector} hiring <em>is hard.</em></h2>
+          <h2 className="section-h2 gs sec-h">Where {sector} hiring <em>goes wrong.</em></h2>
+          <p className="sec-hard-lede gs">{rich?.hardLede}</p>
           <div className="sec-hard-grid">
             {rich?.hard.map((c) => {
               const a = c.article ? articles.find((x) => x.id === c.article) : undefined;
@@ -179,11 +180,12 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
                 <div className="sec-hard-card gs" key={c.t}>
                   <h3 className="sec-hard-t">{c.t}</h3>
                   <p className="sec-hard-d">{c.d}</p>
-                  {a && <Link className="sec-hard-link" href={articleHref(a.id)}>Read: {a.title} <Arrow /></Link>}
+                  {a && <Link className="sec-hard-link" href={articleHref(a.id)} aria-label={`Read the guide: ${a.title}`}>Read the guide <Arrow /></Link>}
                 </div>
               );
             })}
           </div>
+          <a className="sec-hard-next gs" href="#why-rivago">Here&rsquo;s how we handle each one <span aria-hidden="true">↓</span></a>
         </div>
       </section>
     </>
@@ -192,7 +194,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
     <>
       {/* ── WHY RIVAGO ── the answer, from figures on the board and in
           lib/placements.ts and the commitment the hub already makes. */}
-      <section className="section sec-why inv">
+      <section className="section sec-why inv" id="why-rivago">
         <div className="wrap">
           <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>Why Rivago</div>
           <h2 className="section-h2 gs sec-h-inv">Why Rivago for <em>{sector} hiring.</em></h2>

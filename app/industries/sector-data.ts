@@ -28,6 +28,8 @@
    Each "hard" card links to the firm's own article on that problem. */
 export type SectorCard = { t: string; d: string; article?: string };
 export type SectorRich = {
+  /* One line under the "where hiring goes wrong" heading. */
+  hardLede: string;
   hard: SectorCard[];
   steps: { t: string; d: string }[];
 };
@@ -43,6 +45,7 @@ export const sectorExtras: Record<string, {
   technology: {
     placed: true,
     rich: {
+      hardLede: "Most technology searches don\u2019t fail for lack of candidates. They fail at one of these four points.",
       hard: [
         {
           t: "The best engineers aren\u2019t looking",
@@ -60,8 +63,8 @@ export const sectorExtras: Record<string, {
           article: "interview-rounds",
         },
         {
-          t: "Contract or permanent is the real decision",
-          d: "Whether a role should be contract, contract-to-hire or permanent shapes who will take the call. Getting it wrong shrinks the market before the search starts.",
+          t: "The wrong engagement type",
+          d: "Hire permanently for a six-month project, or on contract for a core role, and the right people won\u2019t take the call. The market shrinks before the search starts.",
           article: "contract-vs-permanent",
         },
       ],

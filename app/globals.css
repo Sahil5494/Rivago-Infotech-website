@@ -4074,3 +4074,13 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 /* The note under a sector hero's figures: they are counted from the board. */
 .sec-meta-note{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font-size:var(--fz1);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
 .sec-live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(61,255,135,.14)}
+.sec-hard-lede{font-size:var(--fz6);color:var(--text-inv-2);line-height:1.7;max-width:58ch;margin:18px 0 0}
+.sec-hard-next{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:28px;font-size:var(--fz4);font-weight:500;color:var(--accent-inv);text-decoration:none}
+.sec-hard-next:hover{text-decoration:underline;text-underline-offset:4px}
+.sec-hard-next:focus-visible{outline:2px solid var(--accent-inv);outline-offset:3px;border-radius:4px}
+/* Phones: a swipe row, as on About's refusals; stacked, the four cards ran ~1,300px. */
+@media(max-width:640px){
+  .sec-hard-grid{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px -20px 0;padding:0 20px 8px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .sec-hard-grid::-webkit-scrollbar{display:none}
+  .sec-hard-card{flex:0 0 84%;scroll-snap-align:start}
+}
