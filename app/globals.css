@@ -4103,3 +4103,19 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
   .sec-why-grid::-webkit-scrollbar{display:none}
   .sec-why-card{flex:0 0 84%;scroll-snap-align:start}
 }
+/* Role families: four across; on phones a tight list, count on the right. */
+.sec-fams{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sec-fam{display:flex;flex-direction:column;padding:24px 24px 20px;background:var(--surface-1);border:1px solid var(--rule-inv-1);border-radius:18px}
+.sec-fam-t{font-size:var(--fz6);font-weight:500;letter-spacing:-.012em;line-height:1.3;color:var(--text-inv-1);margin:0 0 8px}
+.sec-fam-eg{font-size:var(--fz3);color:var(--text-inv-2);line-height:1.55;margin:0 0 18px}
+.sec-fam-n{margin-top:auto;font-size:var(--fz3);font-weight:500;color:var(--accent-inv)}
+.sec-fam-lead{font-size:var(--fz5);color:var(--text-inv-2);line-height:1.7;max-width:78ch;margin:30px 0 0}
+.sec-fam-lead b{font-weight:500;color:var(--text-inv-1)}
+@media(max-width:1000px){.sec-fams{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+  .sec-fams{grid-template-columns:1fr;gap:0;margin-top:28px;border-top:1px solid var(--rule-inv-1)}
+  .sec-fam{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:15px 0;background:none;border:0;border-bottom:1px solid var(--rule-inv-1);border-radius:0}
+  .sec-fam-t{margin:0}
+  .sec-fam-eg{grid-column:1;margin:0}
+  .sec-fam-n{grid-column:2;grid-row:1;margin:2px 0 0}
+}

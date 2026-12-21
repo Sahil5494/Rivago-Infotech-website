@@ -164,6 +164,33 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   const thin = latest.length === 0 && placed.length === 0;
   const rich = extra.rich;
 
+  /* Each board job counted once, in the first family that fits it. */
+  const families = (rich?.families ?? [])
+    .map((f, k, all) => ({ ...f, n: jobs.filter((j) => all.findIndex((x) => x.match.test(j.t)) === k).length }))
+    .filter((f) => f.n > 0)
+    .sort((x, y) => y.n - x.n);
+
+  const familiesSection = (
+    <>
+      {/* ── ROLES, for a rich page ── families counted from the board. */}
+      <section className="section lt sec-roles">
+        <div className="wrap">
+          <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>What we recruit</div>
+          <h2 className="section-h2 gs sec-h">Who we <em>hire for you.</em></h2>
+          <ul className="sec-fams">
+            {families.map((f) => (
+              <li className="sec-fam gs" key={f.t}>
+                <h3 className="sec-fam-t">{f.t}</h3>
+                <p className="sec-fam-eg">{f.eg}</p>
+                <span className="sec-fam-n">{f.n} open</span>
+              </li>
+            ))}
+          </ul>
+          <p className="sec-fam-lead gs"><b>We also run leadership searches:</b> {sentenceList(rich?.leadership ?? [])}.</p>
+        </div>
+      </section>
+    </>
+  );
   const hardSection = (
     <>
       {/* ── WHY IT'S HARD ── the problem, in four cards, each linked to the
@@ -403,7 +430,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
         <>
           {hardSection}
           {whySection}
-          {rolesSection}
+          {familiesSection}
           {spineSection}
           {placedSection}
           {openingsSection}
