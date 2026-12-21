@@ -3532,6 +3532,13 @@ body.theme-cream-nav #nav .nav-burger{border-color:var(--rule-inv-1);color:var(-
 @media(max-width:1180px){.sj-placed-grid .sj-person{flex-basis:calc((100% - 40px) / 3)}}
 @media(max-width:900px){.sj-placed{padding:64px 20px}.sj-placed-grid .sj-person{flex-basis:calc((100% - 20px) / 2)}}
 @media(max-width:620px){.sj-placed-grid .sj-person{flex-basis:78%}}
+/* Sector pages: everyone in view, four across then two; the swipe row and
+   its arrows are for phones only. */
+@media(min-width:621px){
+  .sec-placed .sj-placed-grid{flex-wrap:wrap;overflow:visible}
+  .sec-placed .sj-placed-ctl{display:none}
+}
+@media(min-width:901px){.sec-placed .sj-placed-grid .sj-person{flex-basis:calc((100% - 60px) / 4)}}
 /* The .sj-tst / .sj-quote / .sj-av rules for the "Ask the people who took the
    job" testimonial band stood here; the band came out with its unattributed
    quotes. */

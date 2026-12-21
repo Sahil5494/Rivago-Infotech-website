@@ -14,8 +14,9 @@
    get no departments and no core list — their pages show the leadership
    roles the practice already claimed and nothing the board does not
    support. */
-/* `placed` shows the placed-candidates row from lib/placements.ts. Every
-   placement there is a technology hire, so only technology sets it.
+/* `placed` names who the placed-people row shows, in order. Names must match
+   lib/placements.ts exactly. Every placement there is a technology hire, so
+   only technology sets it.
 
    `title` / `lede` override the hub's wording on the sector page only. The
    hub's technology copy is about leadership searches; the sector page leads
@@ -46,13 +47,16 @@ export type SectorRich = {
 export const sectorExtras: Record<string, {
   jobDepts: readonly string[];
   core: readonly string[];
-  placed?: boolean;
+  placed?: string[];
   title?: { top: string; em: string };
   lede?: string;
   rich?: SectorRich;
 }> = {
   technology: {
-    placed: true,
+    placed: [
+      "Hariprasad Thalisetti", "Vamsi Krishna Tetali", "Sri Chakra Manas", "Ravikiran Yadava",
+      "Varun Singh", "Aravindhan Kumar", "Aditya Anandesi", "Venu Saraf",
+    ],
     rich: {
       hardLede: "Most technology searches don\u2019t fail for lack of candidates. They fail at one of these four points.",
       hard: [

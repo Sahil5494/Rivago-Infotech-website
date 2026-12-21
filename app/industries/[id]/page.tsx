@@ -6,7 +6,7 @@ import { practices, spine } from "../data";
 import { sectorExtras } from "../sector-data";
 import { JOBS, placeLabel, regionOf } from "@/app/view-jobs/jobs-data";
 import { articles } from "@/app/resources/data";
-import { placements, featuredPlacements } from "@/lib/placements";
+import { placements } from "@/lib/placements";
 import LogoMarquee from "@/components/LogoMarquee";
 import PlacedRail from "@/app/search-jobs/PlacedRail";
 import Faq, { type FaqItem } from "@/components/Faq";
@@ -84,13 +84,12 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   const direct = count((j) => j.e === "Direct hire");
   const markets = [...new Set(jobs.map((j) => regionOf(j.c)))];
 
-  /* Placed candidates: the featured six first, then everyone else with a role. */
-  const placed = extra.placed
-    ? [
-        ...featuredPlacements.map((n) => placements.find((x) => x.name === n)).filter((x): x is (typeof placements)[number] => Boolean(x)),
-        ...placements.filter((x) => x.role && !featuredPlacements.includes(x.name)),
-      ]
-    : [];
+  /* Placed people: the ones chosen for this page, in its order. The total is
+     everyone on the firm's list whose role we know. */
+  const placed = (extra.placed ?? [])
+    .map((n) => placements.find((x) => x.name === n))
+    .filter((x): x is (typeof placements)[number] => Boolean(x));
+  const placedTotal = placements.filter((x) => x.role).length;
 
   /* FAQ — each answer is a count from the board or an answer the site
      already gives (Search Jobs FAQ, the brief form's reply time). */
@@ -236,7 +235,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
           </div>
           {placed.length > 0 && (
             <a className="sec-why-proof gs" href="#placed">
-              <b>{placed.length} {sector} people placed, by name.</b> <span>See who <span aria-hidden="true">↓</span></span>
+              <b>{placedTotal} {sector} people placed.</b> <span>See {placed.length} of them <span aria-hidden="true">↓</span></span>
             </a>
           )}
         </div>
@@ -304,15 +303,15 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   );
   const placedSection = (
     <>
-      {/* ── RECENTLY PLACED ── real placements from lib/placements.ts,
-          in Search Jobs' carousel. Only where the practice has them. */}
+      {/* ── PLACED ── real placements from lib/placements.ts, all in view
+          on wide screens and swiped on phones. Only where the practice has them. */}
       {placed.length > 0 && (
-        <section className="sj-placed inv" id="placed">
+        <section className="sj-placed sec-placed inv" id="placed">
           <div className="sj-in">
             <div className="sj-placed-head">
               <div className="eyb">Placed by Rivago</div>
-              <h2>Recently <em>placed.</em></h2>
-              <p className="lede">Some of the {sector} people who found their next role through us.</p>
+              <h2>Engineers <em>we&rsquo;ve placed.</em></h2>
+              <p className="lede">Real people, and the roles we placed them in.</p>
             </div>
             <PlacedRail people={placed} />
           </div>
