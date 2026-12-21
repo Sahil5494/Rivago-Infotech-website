@@ -323,13 +323,13 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   const spineSection = (
     <>
       {/* ── HOW A SEARCH RUNS ── the firm-wide five stages. */}
-      <section className={`section lt sec-spine${thin || rich ? " alt" : ""}`}>
+      <section className={`section lt sec-spine${thin || rich ? " alt" : ""}${rich ? " left" : ""}`}>
         <div className="wrap">
           <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>How a search runs</div>
           {rich ? (
             <>
-              {/* The firm's five stages in the sector's words, with how a
-                  candidate is evaluated built into stages 1 and 3. */}
+              {/* The firm's five stages, told as what happens for the client at
+                  each one. Why we work this way is the Why Rivago section. */}
               <h2 className="section-h2 gs sec-h">How we run a <em>{sector} search.</em></h2>
               <HiringTimeline steps={rich.steps.map((st, k) => ({ n: String(k + 1), t: st.t, d: st.d }))} />
             </>

@@ -3996,6 +3996,11 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .sec-logos{padding:52px 0 48px;background:var(--surface-1)}
 .sec-logos .clients-label{margin-bottom:22px}
 .sec-spine.alt{background:var(--surface-1)}
+/* Left-aligned timeline: each step's text starts under its own node. */
+@media(min-width:761px){
+  .sec-spine.left .pth-step{align-items:flex-start;text-align:left}
+  .sec-spine.left .pth-d{margin:0}
+}
 .sec-faq.alt{background:#FFFFFF}
 /* Other practices: one slim line of links between the CTA and the footer. */
 .sec-others{background:#FFFFFF;border-top:1px solid var(--rule-inv-1);padding:26px 44px}
