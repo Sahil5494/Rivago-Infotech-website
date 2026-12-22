@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { pageOrder } from "@/lib/routes";
+import { pageOrder, routes } from "@/lib/routes";
 
 /* Previous/next page links, pinned to the side gutters.
  *
@@ -64,7 +64,10 @@ export default function PageNavSide() {
   const prev = idx > 0 ? pageOrder[idx - 1] : null;
   const next = idx >= 0 && idx < pageOrder.length - 1 ? pageOrder[idx + 1] : null;
 
-  if (idx === -1) return null;
+  /* Not on /industries: its card slider runs the full width, and beside it
+     these read as the slider's own arrows while leading off the page. It
+     stays in pageOrder, so its neighbours still link to it. */
+  if (idx === -1 || pathname === routes.industries) return null;
 
   return (
     <>
