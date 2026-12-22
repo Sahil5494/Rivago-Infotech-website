@@ -5,6 +5,7 @@ import { practices, writtenGuarantees } from "./data";
 import { sectorExtras, sectorBlurb } from "./sector-data";
 import { JOBS, regionOf } from "@/app/view-jobs/jobs-data";
 import LogoMarquee from "@/components/LogoMarquee";
+import CriteriaWheel, { type Criterion } from "@/components/CriteriaWheel";
 import IndustrySlider from "@/components/IndustrySlider";
 import Faq, { type FaqItem } from "@/components/Faq";
 import { ogBase } from "@/lib/og";
@@ -44,31 +45,16 @@ const openRoles = (id: string) => {
 };
 
 /* The part that is the same everywhere: the seven things the firm looks for,
-   as it listed them (22 December 2026), grouped by the question they answer.
+   as it listed them (22 December 2026).
    How a search runs is on About and on each sector page. */
-const criteria: { q: string; items: [string, string][] }[] = [
-  {
-    q: "Can they do the job?",
-    items: [
-      ["Technical competency", "The skills the role needs, checked against a scorecard agreed with you."],
-      ["Industry experience", "Time spent in your sector, or one close to it."],
-      ["Business understanding", "How their work affects customers, cost and revenue."],
-    ],
-  },
-  {
-    q: "Have they grown?",
-    items: [
-      ["Career progression", "What they took on in each role, and why they moved."],
-      ["Leadership capability", "How they\u2019ve led people or projects, where the role calls for it."],
-    ],
-  },
-  {
-    q: "Will they work well with you?",
-    items: [
-      ["Communication skills", "How clearly they explain their work and decisions."],
-      ["Organisational fit", "How they like to work, and how your team works."],
-    ],
-  },
+const criteria: Criterion[] = [
+  { t: "Technical competency", d: "The skills the role needs, checked against a scorecard agreed with you.", icon: "checklist" },
+  { t: "Industry experience", d: "Time spent in your sector, or one close to it.", icon: "briefcase" },
+  { t: "Business understanding", d: "How their work affects customers, cost and revenue.", icon: "chart" },
+  { t: "Career progression", d: "What they took on in each role, and why they moved.", icon: "steps" },
+  { t: "Leadership capability", d: "How they\u2019ve led people or projects, where the role calls for it.", icon: "flag" },
+  { t: "Communication skills", d: "How clearly they explain their work and decisions.", icon: "speech" },
+  { t: "Organisational fit", d: "How they like to work, and how your team works.", icon: "overlap" },
 ];
 
 /* The part that is not. Each line restates that practice's own copy in
@@ -151,18 +137,7 @@ export default function IndustriesPage() {
           <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What stays the same</div>
           <h2 className="section-h2 gs sec-h">How we <em>evaluate.</em></h2>
           <p className="ind-lede gs">We look for the same seven things, whichever industry you hire in.</p>
-          <div className="ind-crit">
-            {criteria.map((g) => (
-              <div className="ind-crit-g gs" key={g.q}>
-                <h3 className="ind-crit-q">{g.q}</h3>
-                <dl>
-                  {g.items.map(([t, d]) => (
-                    <div key={t}><dt>{t}</dt><dd>{d}</dd></div>
-                  ))}
-                </dl>
-              </div>
-            ))}
-          </div>
+          <CriteriaWheel items={criteria} centre="Your next hire" />
         </div>
       </section>
 

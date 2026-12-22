@@ -4114,15 +4114,37 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 }
 .ind-lede{font-size:var(--fz6);color:var(--text-2);line-height:1.7;max-width:58ch;margin:18px 0 0}
 .ind-eval{background:var(--surface-1);border-top:1px solid var(--rule-inv-1)}
-/* Three questions, and what answers each one. */
-.ind-crit{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
-.ind-crit-q{font-size:var(--fz9);font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--accent-inv);margin:0;padding-bottom:20px;border-bottom:2px solid var(--accent-inv)}
-.ind-crit dl{margin:0}
-.ind-crit dl>div{padding:20px 0;border-bottom:1px solid var(--rule-inv-1)}
-.ind-crit dl>div:last-child{border-bottom:0}
-.ind-crit dt{font-size:var(--fz6);font-weight:500;color:var(--text-inv-1);margin:0 0 6px}
-.ind-crit dd{font-size:var(--fz4);color:var(--text-inv-2);line-height:1.6;margin:0}
-@media(max-width:900px){.ind-crit{grid-template-columns:1fr;gap:28px;margin-top:36px}}
+/* The seven criteria on a circle (CriteriaWheel). --r is the radius the
+   points sit on; everything else is placed from it. */
+.cw{--r:214px;--n:68px;position:relative;height:calc(var(--r)*2 + 190px);margin-top:28px}
+.cw-ring{position:absolute;left:50%;top:calc(var(--r) + 126px);width:0;height:0}
+.cw-ring::before{content:'';position:absolute;left:calc(var(--r)*-1);top:calc(var(--r)*-1);width:calc(var(--r)*2);height:calc(var(--r)*2);border:2px solid var(--accent-inv);border-radius:50%;opacity:.35}
+.cw-mid{position:absolute;transform:translate(-50%,-50%);width:calc(var(--r)*1.06);height:calc(var(--r)*1.06);display:grid;place-items:center;border-radius:50%;background:#0A1A0C;color:#F0F4F0;font-size:var(--fz10);font-weight:500;letter-spacing:-.022em;line-height:1.15;text-align:center;padding:0 calc(var(--r)*.16)}
+.cw-node{position:absolute;left:calc(var(--x)*var(--r));top:calc(var(--y)*var(--r));transform:translate(-50%,-50%);width:var(--n);height:var(--n);display:grid;place-items:center;border-radius:50%;background:#FFFFFF;border:2px solid var(--accent-inv);color:var(--accent-inv);box-shadow:0 0 0 8px var(--surface-1)}
+.cw-list{list-style:none;margin:0;padding:0}
+.cw-l{position:absolute;left:calc(50% + var(--x)*var(--r));top:calc(var(--r) + 126px + var(--y)*var(--r));width:min(300px,calc(50vw - var(--r) - 106px))}
+.cw-l.right{transform:translate(56px,-50%)}
+.cw-l.left{transform:translate(calc(-100% - 56px),-50%);text-align:right}
+/* The two at the bottom hang below their points, clear of the ring. */
+.cw-l.low.right{transform:translate(56px,-14px)}
+.cw-l.low.left{transform:translate(calc(-100% - 56px),-14px)}
+.cw-l.top{width:560px;transform:translate(-50%,calc(-100% - 50px));text-align:center}
+.cw-l-i{display:none}
+.cw-t{font-size:var(--fz7);font-weight:500;letter-spacing:-.014em;line-height:1.3;color:var(--text-inv-1);margin:0 0 6px}
+.cw-d{font-size:var(--fz4);color:var(--text-inv-2);line-height:1.6;margin:0;text-wrap:balance}
+@media(max-width:1060px){
+  .cw{--r:150px;--n:56px;height:auto;margin-top:40px}
+  .cw-ring{position:relative;left:auto;top:auto;height:calc(var(--r)*2 + var(--n));margin:0 auto}
+  .cw-ring::before{top:calc(var(--n)/2)}
+  .cw-mid{top:50%;font-size:var(--fz8)}
+  .cw-node{top:calc(50% + var(--y)*var(--r))}
+  .cw-list{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:44px}
+  .cw-l,.cw-l.right,.cw-l.left,.cw-l.top,.cw-l.low.right,.cw-l.low.left{position:static;width:auto;transform:none;text-align:left;display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--rule-inv-1)}
+  .cw-l-i{display:block;flex:none;color:var(--accent-inv)}
+  .cw-t{font-size:var(--fz6);margin-bottom:4px}
+  .cw-d{text-wrap:pretty}
+}
+@media(max-width:700px){.cw{--r:126px;--n:52px}.cw-list{grid-template-columns:1fr}}
 .ind-diff{background:var(--surface-2)}
 .ind-h-inv{color:var(--text-1);max-width:760px;margin:18px 0 0}
 .ind-diffs{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid var(--rule-1)}
