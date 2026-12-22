@@ -5,9 +5,9 @@ import Link from "next/link";
 import IndustryIcon from "./IndustryIcon";
 
 /* "The industries we cover" on /industries: six cards in view, three over
- * three, turning a whole page every few seconds, round and round. Ten
+ * three, turning a whole page every few seconds until the last one, where it stops. Ten
  * industries make two pages; the second fills its last column with the first
- * two again, as the loop comes round. The cards run down each column. On
+ * two again, and the arrows go round. The cards run down each column. On
  * tablets two columns are in view, so there are three pages. On phones
  * the same markup is a compact list of all ten and nothing moves.
  *
@@ -116,7 +116,7 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
 
   const go = (dir: 1 | -1) => {
     const el = railRef.current;
-    if (!el) return;
+    if (!el) return false;
     const s = step();
     let from = target.current ?? Math.round(el.scrollLeft / s);
     if (dir === 1 && from >= n) { el.scrollTo({ left: el.scrollLeft - n * s, behavior: "instant" }); from -= n; }
@@ -128,6 +128,14 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollTo({ left: to * s, behavior: calm ? "instant" : "smooth" });
     setTurn((t) => ({ n: t.n + 1, to: calm ? -1 : to, per }));
+    return to < n && to + per >= n;
+  };
+  /* By itself it runs to the last page and rests: everything has been shown. */
+  const auto = () => { if (go(1)) setStopped(true); };
+  /* Play from the last page starts again from the first straight away. */
+  const toggle = () => {
+    if (stopped && page.at === page.of - 1) go(1);
+    setStopped(!stopped);
   };
   const take = (dir: 1 | -1) => { setStopped(true); go(dir); };
 
@@ -165,14 +173,14 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
         <div>{children}</div>
         <div className="ind-s-ctl" role="group" aria-label="Industry slider">
           <span className="ind-s-n" aria-hidden="true">{page.at + 1} / {page.of}</span>
-          <button type="button" className="ind-s-btn ind-s-pause" onClick={() => setStopped((v) => !v)} aria-label={stopped ? "Start automatic sliding" : "Pause automatic sliding"}>
+          <button type="button" className="ind-s-btn ind-s-pause" onClick={toggle} aria-label={stopped ? "Start automatic sliding" : "Pause automatic sliding"}>
             <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">{stopped ? <path d="M3 1.5v9l7-4.5z" /> : <path d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z" />}</svg>
           </button>
           <button type="button" className="ind-s-btn" onClick={() => take(-1)} aria-label="Previous industries"><Arrow back /></button>
           <button type="button" className="ind-s-btn" onClick={() => take(1)} aria-label="Next industries">
             {!stopped && (
               <svg key={turn.n} className={`ind-s-ring${hover || focus || !seen ? " held" : ""}`} viewBox="0 0 46 46" aria-hidden="true">
-                <circle cx="23" cy="23" r="22" pathLength="1" onAnimationEnd={() => go(1)} />
+                <circle cx="23" cy="23" r="22" pathLength="1" onAnimationEnd={auto} />
               </svg>
             )}
             <Arrow />
