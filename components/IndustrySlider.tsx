@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import IndustryIcon from "./IndustryIcon";
 
@@ -13,9 +13,14 @@ import IndustryIcon from "./IndustryIcon";
  *
  * The ring around the next arrow IS the timer: when its animation ends the
  * row moves on. So pausing the ring pauses the slider, and there is no second
- * clock to keep in step. It pauses under the pointer, while a card has
- * keyboard focus, off screen, and on the pause button; with reduced motion
- * there is no ring and nothing moves by itself.
+ * clock to keep in step. It waits while the pointer or keyboard focus is
+ * anywhere in the slider, and off screen. It stops for good once someone
+ * takes over — an arrow, a swipe, a sideways scroll or the pause button —
+ * until they press play; with reduced motion there is no ring and nothing
+ * moves by itself.
+ *
+ * The cards of a page arrive one after another: when the section is first
+ * reached, and on each page turn.
  *
  * The first three columns are repeated after the last so the loop has no seam.
  * Once the row comes to rest on a repeat it jumps back to the original. */
@@ -33,9 +38,11 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
   const railRef = useRef<HTMLUListElement>(null);
   const target = useRef<number | null>(null);
   const [page, setPage] = useState({ at: 0, of: 2 });
-  const [turn, setTurn] = useState(0);
+  /* The page turn under way: how many there have been, and the column it lands on. */
+  const [turn, setTurn] = useState({ n: 0, to: -1, per: 3 });
   const [stopped, setStopped] = useState(false);
-  const [held, setHeld] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [focus, setFocus] = useState(false);
   const [seen, setSeen] = useState(false);
   /* Columns, not cards: positions in the row are measured in columns. */
   const n = Math.ceil(items.length / ROWS);
@@ -66,7 +73,7 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
         target.current = null;
         const s = step();
         if (Math.round(el.scrollLeft / s) >= n) el.scrollTo({ left: el.scrollLeft - n * s, behavior: "instant" });
-      }, 140);
+      }, 500);
     };
     /* /industries#telecom has to bring that card into the row, and leave it there. */
     const toHash = () => {
@@ -77,6 +84,18 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
       setStopped(true);
     };
     const first = requestAnimationFrame(toHash);
+    /* Waits only by script, so without it the cards are simply there. The top
+       margin counts "already scrolled past" as reached. */
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm) el.classList.add("wait");
+    const reach = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      reach.disconnect();
+      if (calm) return;
+      el.classList.remove("wait");
+      setTurn((t) => ({ n: t.n + 1, to: Math.round(el.scrollLeft / step()), per: perPage() }));
+    }, { rootMargin: "100000px 0px -25% 0px" });
+    reach.observe(el);
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.4 });
     io.observe(el);
     const ro = new ResizeObserver(count);
@@ -87,6 +106,8 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
       cancelAnimationFrame(first);
       window.clearTimeout(rest);
       io.disconnect();
+      reach.disconnect();
+      el.classList.remove("wait");
       ro.disconnect();
       el.removeEventListener("scroll", onScroll);
       window.removeEventListener("hashchange", toHash);
@@ -106,11 +127,22 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
     target.current = to;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollTo({ left: to * s, behavior: calm ? "instant" : "smooth" });
-    setTurn((t) => t + 1);
+    setTurn((t) => ({ n: t.n + 1, to: calm ? -1 : to, per }));
+  };
+  const take = (dir: 1 | -1) => { setStopped(true); go(dir); };
+
+  /* Which of two identical animations a card runs, so that turning to it
+     again restarts it; and its place in the order, across then down. */
+  const arrive = (i: number) => {
+    const col = Math.floor(i / ROWS) - turn.to;
+    if (turn.to < 0 || col < 0 || col >= turn.per) return {};
+    return { cls: turn.n % 2 ? "in-a" : "in-b", style: { "--o": col + (i % ROWS) * turn.per } as CSSProperties };
   };
 
-  const card = (x: IndustryCard, repeat: boolean) => (
-    <li key={repeat ? `${x.id}-again` : x.id} id={repeat ? undefined : x.id} className={repeat ? "again" : undefined} aria-hidden={repeat || undefined}>
+  const card = (x: IndustryCard, repeat: boolean, i: number) => {
+    const a = arrive(i);
+    return (
+    <li key={repeat ? `${x.id}-again` : x.id} id={repeat ? undefined : x.id} className={[repeat && "again", a.cls].filter(Boolean).join(" ") || undefined} style={a.style} aria-hidden={repeat || undefined}>
       <Link className="ind-c" href={x.href} tabIndex={repeat ? -1 : undefined}>
         <span className="ind-c-i"><IndustryIcon name={x.id} /></span>
         <h3 className="ind-c-t">{x.name}</h3>
@@ -118,10 +150,17 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
         <span className="ind-c-go">{x.open > 0 ? `${x.open} open role${x.open === 1 ? "" : "s"}` : "Explore"} <Arrow /></span>
       </Link>
     </li>
-  );
+    );
+  };
 
   return (
-    <div>
+    <div
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setHover(true); }}
+      onPointerMove={(e) => { if (e.pointerType === "mouse") setHover(true); }}
+      onPointerLeave={() => setHover(false)}
+      onFocus={(e) => setFocus(e.target.matches(":focus-visible"))}
+      onBlur={() => setFocus(false)}
+    >
       <div className="ind-s-head">
         <div>{children}</div>
         <div className="ind-s-ctl" role="group" aria-label="Industry slider">
@@ -129,10 +168,10 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
           <button type="button" className="ind-s-btn ind-s-pause" onClick={() => setStopped((v) => !v)} aria-label={stopped ? "Start automatic sliding" : "Pause automatic sliding"}>
             <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">{stopped ? <path d="M3 1.5v9l7-4.5z" /> : <path d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z" />}</svg>
           </button>
-          <button type="button" className="ind-s-btn" onClick={() => go(-1)} aria-label="Previous industries"><Arrow back /></button>
-          <button type="button" className="ind-s-btn" onClick={() => go(1)} aria-label="Next industries">
+          <button type="button" className="ind-s-btn" onClick={() => take(-1)} aria-label="Previous industries"><Arrow back /></button>
+          <button type="button" className="ind-s-btn" onClick={() => take(1)} aria-label="Next industries">
             {!stopped && (
-              <svg key={turn} className={`ind-s-ring${held || !seen ? " held" : ""}`} viewBox="0 0 46 46" aria-hidden="true">
+              <svg key={turn.n} className={`ind-s-ring${hover || focus || !seen ? " held" : ""}`} viewBox="0 0 46 46" aria-hidden="true">
                 <circle cx="23" cy="23" r="22" pathLength="1" onAnimationEnd={() => go(1)} />
               </svg>
             )}
@@ -143,13 +182,11 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
       <ul
         className="ind-cards"
         ref={railRef}
-        onPointerEnter={(e) => { if (e.pointerType === "mouse") setHeld(true); }}
-        onPointerLeave={() => setHeld(false)}
-        onFocus={() => setHeld(true)}
-        onBlur={() => setHeld(false)}
+        onTouchMove={() => setStopped(true)}
+        onWheel={(e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) setStopped(true); }}
       >
-        {items.map((x) => card(x, false))}
-        {items.slice(0, REPEATS).map((x) => card(x, true))}
+        {items.map((x, i) => card(x, false, i))}
+        {items.slice(0, REPEATS).map((x, i) => card(x, true, items.length + i))}
       </ul>
     </div>
   );
