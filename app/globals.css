@@ -4005,8 +4005,8 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .sec-spine.alt{background:var(--surface-1)}
 /* Left-aligned timeline: each step's text starts under its own node. */
 @media(min-width:761px){
-  :is(.sec-spine.left,.ind-eval) .pth-step{align-items:flex-start;text-align:left}
-  :is(.sec-spine.left,.ind-eval) .pth-d{margin:0}
+  .sec-spine.left .pth-step{align-items:flex-start;text-align:left}
+  .sec-spine.left .pth-d{margin:0}
 }
 .sec-faq.alt{background:#FFFFFF}
 /* The label sits as far above its heading here as in every other section. */
@@ -4114,6 +4114,15 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 }
 .ind-lede{font-size:var(--fz6);color:var(--text-2);line-height:1.7;max-width:58ch;margin:18px 0 0}
 .ind-eval{background:var(--surface-1);border-top:1px solid var(--rule-inv-1)}
+/* Three questions, and what answers each one. */
+.ind-crit{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+.ind-crit-q{font-size:var(--fz9);font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--accent-inv);margin:0;padding-bottom:20px;border-bottom:2px solid var(--accent-inv)}
+.ind-crit dl{margin:0}
+.ind-crit dl>div{padding:20px 0;border-bottom:1px solid var(--rule-inv-1)}
+.ind-crit dl>div:last-child{border-bottom:0}
+.ind-crit dt{font-size:var(--fz6);font-weight:500;color:var(--text-inv-1);margin:0 0 6px}
+.ind-crit dd{font-size:var(--fz4);color:var(--text-inv-2);line-height:1.6;margin:0}
+@media(max-width:900px){.ind-crit{grid-template-columns:1fr;gap:28px;margin-top:36px}}
 .ind-diff{background:var(--surface-2)}
 .ind-h-inv{color:var(--text-1);max-width:760px;margin:18px 0 0}
 .ind-diffs{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid var(--rule-1)}

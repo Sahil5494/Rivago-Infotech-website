@@ -6,7 +6,6 @@ import { sectorExtras, sectorBlurb } from "./sector-data";
 import { JOBS, regionOf } from "@/app/view-jobs/jobs-data";
 import LogoMarquee from "@/components/LogoMarquee";
 import IndustrySlider from "@/components/IndustrySlider";
-import HiringTimeline from "@/components/HiringTimeline";
 import Faq, { type FaqItem } from "@/components/Faq";
 import { ogBase } from "@/lib/og";
 
@@ -44,12 +43,32 @@ const openRoles = (id: string) => {
   return JOBS.filter((j) => depts.includes(j.dept)).length;
 };
 
-/* The part that is the same everywhere: About's four steps, shortened. */
-const evaluate = [
-  { n: "1", t: "Agree the scorecard", d: "What good looks like, written down and signed off with you before we start looking." },
-  { n: "2", t: "Approach people directly", d: "Your partner works their own network for the role, including people who aren\u2019t applying anywhere." },
-  { n: "3", t: "Interview against it", d: "Every candidate is measured against the scorecard before you see them, with the evidence in writing." },
-  { n: "4", t: "Adjust to your reaction", d: "The first profiles test the brief as much as the market. We correct it early, with you." },
+/* The part that is the same everywhere: the seven things the firm looks for,
+   as it listed them (22 December 2026), grouped by the question they answer.
+   How a search runs is on About and on each sector page. */
+const criteria: { q: string; items: [string, string][] }[] = [
+  {
+    q: "Can they do the job?",
+    items: [
+      ["Technical competency", "The skills the role needs, checked against a scorecard agreed with you."],
+      ["Industry experience", "Time spent in your sector, or one close to it."],
+      ["Business understanding", "How their work affects customers, cost and revenue."],
+    ],
+  },
+  {
+    q: "Have they grown?",
+    items: [
+      ["Career progression", "What they took on in each role, and why they moved."],
+      ["Leadership capability", "How they\u2019ve led people or projects, where the role calls for it."],
+    ],
+  },
+  {
+    q: "Will they work well with you?",
+    items: [
+      ["Communication skills", "How clearly they explain their work and decisions."],
+      ["Organisational fit", "How they like to work, and how your team works."],
+    ],
+  },
 ];
 
 /* The part that is not. Each line restates that practice's own copy in
@@ -131,8 +150,19 @@ export default function IndustriesPage() {
         <div className="wrap">
           <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What stays the same</div>
           <h2 className="section-h2 gs sec-h">How we <em>evaluate.</em></h2>
-          <p className="ind-lede gs">The same four steps, whichever industry you hire in.</p>
-          <HiringTimeline steps={evaluate} />
+          <p className="ind-lede gs">We look for the same seven things, whichever industry you hire in.</p>
+          <div className="ind-crit">
+            {criteria.map((g) => (
+              <div className="ind-crit-g gs" key={g.q}>
+                <h3 className="ind-crit-q">{g.q}</h3>
+                <dl>
+                  {g.items.map(([t, d]) => (
+                    <div key={t}><dt>{t}</dt><dd>{d}</dd></div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -141,7 +171,7 @@ export default function IndustriesPage() {
         <div className="wrap">
           <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What adapts</div>
           <h2 className="section-h2 gs ind-h-inv">What changes <em>between industries.</em></h2>
-          <p className="ind-lede gs">The steps hold. What we press hardest on depends on the work.</p>
+          <p className="ind-lede gs">We look for the same things everywhere. What we press hardest on depends on the work.</p>
           <ul className="ind-diffs">
             {differences.map((x) => (
               <li className="ind-diff-row gs" key={x.id}>
