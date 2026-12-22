@@ -4084,7 +4084,7 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .ind-s-btn:hover{border-color:var(--accent-inv);color:var(--accent-inv)}
 .ind-s-btn:focus-visible{outline:2px solid var(--accent-inv);outline-offset:3px}
 .ind-s-ring{position:absolute;inset:-1px;width:46px;height:46px;transform:rotate(-90deg);pointer-events:none}
-.ind-s-ring circle{fill:none;stroke:var(--accent-inv);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:ind-ring 6s linear forwards}
+.ind-s-ring circle{fill:none;stroke:var(--accent-inv);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:ind-ring 8s linear forwards}
 .ind-s-ring.held circle{animation-play-state:paused}
 @keyframes ind-ring{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.ind-s-ring,.ind-s-pause{display:none}}

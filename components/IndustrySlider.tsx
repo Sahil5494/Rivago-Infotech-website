@@ -5,9 +5,10 @@ import Link from "next/link";
 import IndustryIcon from "./IndustryIcon";
 
 /* "The industries we cover" on /industries: six cards in view, three over
- * three, moving on by one column every few seconds, round and round. The
- * cards run down each column, so ten make five full columns; an odd number
- * would leave a gap in the loop. Two columns in view on tablets. On phones
+ * three, turning a whole page every few seconds, round and round. Ten
+ * industries make two pages; the second fills its last column with the first
+ * two again, as the loop comes round. The cards run down each column. On
+ * tablets two columns are in view, so there are three pages. On phones
  * the same markup is a compact list of all ten and nothing moves.
  *
  * The ring around the next arrow IS the timer: when its animation ends the
@@ -31,12 +32,12 @@ const Arrow = ({ back }: { back?: boolean }) => (
 export default function IndustrySlider({ items, children }: { items: IndustryCard[]; children: React.ReactNode }) {
   const railRef = useRef<HTMLUListElement>(null);
   const target = useRef<number | null>(null);
-  const [at, setAt] = useState(0);
+  const [page, setPage] = useState({ at: 0, of: 2 });
   const [turn, setTurn] = useState(0);
   const [stopped, setStopped] = useState(false);
   const [held, setHeld] = useState(false);
   const [seen, setSeen] = useState(false);
-  /* Columns, not cards: the row moves, counts and loops by the column. */
+  /* Columns, not cards: positions in the row are measured in columns. */
   const n = Math.ceil(items.length / ROWS);
 
   const step = useCallback(() => {
@@ -45,13 +46,22 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
     return cards[ROWS].getBoundingClientRect().left - cards[0].getBoundingClientRect().left || 1;
   }, []);
 
+  /* Columns in view, which is also how far one page turn goes. */
+  const perPage = useCallback(() => Math.max(1, Math.round((railRef.current?.clientWidth ?? 0) / step())), [step]);
+
   useEffect(() => {
     const el = railRef.current;
     if (!el) return;
     let rest = 0;
+    const count = () => {
+      const per = perPage();
+      const at = Math.floor((Math.round(el.scrollLeft / step()) % n) / per);
+      const of = Math.ceil(n / per);
+      setPage((was) => (was.at === at && was.of === of ? was : { at, of }));
+    };
     const onScroll = () => {
       window.clearTimeout(rest);
-      setAt(Math.round(el.scrollLeft / step()) % n);
+      count();
       rest = window.setTimeout(() => {
         target.current = null;
         const s = step();
@@ -62,22 +72,26 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
     const toHash = () => {
       const i = items.findIndex((x) => `#${x.id}` === window.location.hash);
       if (i < 0) return;
-      el.scrollTo({ left: Math.floor(i / ROWS) * step(), behavior: "instant" });
+      const per = perPage();
+      el.scrollTo({ left: Math.floor(Math.floor(i / ROWS) / per) * per * step(), behavior: "instant" });
       setStopped(true);
     };
     const first = requestAnimationFrame(toHash);
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.4 });
     io.observe(el);
+    const ro = new ResizeObserver(count);
+    ro.observe(el);
     el.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("hashchange", toHash);
     return () => {
       cancelAnimationFrame(first);
       window.clearTimeout(rest);
       io.disconnect();
+      ro.disconnect();
       el.removeEventListener("scroll", onScroll);
       window.removeEventListener("hashchange", toHash);
     };
-  }, [items, n, step]);
+  }, [items, n, step, perPage]);
 
   const go = (dir: 1 | -1) => {
     const el = railRef.current;
@@ -86,9 +100,12 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
     let from = target.current ?? Math.round(el.scrollLeft / s);
     if (dir === 1 && from >= n) { el.scrollTo({ left: el.scrollLeft - n * s, behavior: "instant" }); from -= n; }
     if (dir === -1 && from <= 0) { el.scrollTo({ left: el.scrollLeft + n * s, behavior: "instant" }); from += n; }
-    target.current = from + dir;
+    const per = perPage();
+    /* Next page start, or the repeat of the first; or the page start before. */
+    const to = dir === 1 ? Math.min(n, (Math.floor(from / per) + 1) * per) : Math.floor((from - 1) / per) * per;
+    target.current = to;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({ left: (from + dir) * s, behavior: calm ? "instant" : "smooth" });
+    el.scrollTo({ left: to * s, behavior: calm ? "instant" : "smooth" });
     setTurn((t) => t + 1);
   };
 
@@ -108,7 +125,7 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
       <div className="ind-s-head">
         <div>{children}</div>
         <div className="ind-s-ctl" role="group" aria-label="Industry slider">
-          <span className="ind-s-n" aria-hidden="true">{at + 1} / {n}</span>
+          <span className="ind-s-n" aria-hidden="true">{page.at + 1} / {page.of}</span>
           <button type="button" className="ind-s-btn ind-s-pause" onClick={() => setStopped((v) => !v)} aria-label={stopped ? "Start automatic sliding" : "Pause automatic sliding"}>
             <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">{stopped ? <path d="M3 1.5v9l7-4.5z" /> : <path d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z" />}</svg>
           </button>
