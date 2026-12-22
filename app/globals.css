@@ -4104,6 +4104,14 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .ind-c-go{margin-top:auto;display:inline-flex;align-items:center;gap:7px;font-size:var(--fz3);font-weight:500;color:var(--accent-inv)}
 .ind-c-go .arrow{transition:transform .2s var(--ease)}
 .ind-c:hover .ind-c-go .arrow{transform:translateX(3px)}
+/* The cards are the landing page's industry cards: forest green, its rule,
+   its text ramp. The band stays white, so the focus ring keeps the dark green
+   that shows up on it. On phones there are no cards, only the list. */
+@media(min-width:701px){
+  .ind-cards .ind-c{--accent:#3DFF87;--accent-inv:#3DFF87;--text-inv-1:#F0F4F0;--text-inv-2:#BFCBC0;background:#0A1A0C;border-color:rgba(240,244,240,.12);border-radius:18px}
+  .ind-cards .ind-c:hover{background:#10240F;border-color:rgba(61,255,135,.28)}
+  .ind-cards .ind-c:focus-visible,.ind-cards>li:target .ind-c{outline-color:#0E5C3C}
+}
 .ind-lede{font-size:var(--fz6);color:var(--text-2);line-height:1.7;max-width:58ch;margin:18px 0 0}
 .ind-eval{background:var(--surface-1);border-top:1px solid var(--rule-inv-1)}
 .ind-diff{background:var(--surface-2)}
