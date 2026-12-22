@@ -133,20 +133,24 @@ export default function IndustriesPage() {
 
       {/* HOW WE EVALUATE — what stays the same. */}
       <section className="section lt ind-eval">
-        <div className="wrap">
-          <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What stays the same</div>
-          <h2 className="section-h2 gs sec-h">How we <em>evaluate.</em></h2>
-          <p className="ind-lede gs">We look for the same seven things, whichever industry you hire in.</p>
+        <div className="wrap ind-eval-in">
+          <div className="ind-eval-txt">
+            <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>How we evaluate</div>
+            <h2 className="section-h2 gs sec-h">One framework, <em>calibrated by industry.</em></h2>
+            <p className="ind-lede gs">The seven dimensions are the same everywhere. The benchmark on each one is set by the industry, which is the part a generalist search gets wrong.</p>
+            <p className="ind-lede gs">We agree that benchmark with you as a scorecard before the search starts, and measure every candidate against it.</p>
+            <a className="ind-eval-go gs" href="#what-changes">See what changes <span aria-hidden="true">&darr;</span></a>
+          </div>
           <CriteriaWheel items={criteria} centre="Your next hire" />
         </div>
       </section>
 
       {/* WHAT CHANGES BETWEEN INDUSTRIES */}
-      <section className="section inv ind-diff">
+      <section className="section inv ind-diff" id="what-changes">
         <div className="wrap">
           <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What adapts</div>
           <h2 className="section-h2 gs ind-h-inv">What changes <em>between industries.</em></h2>
-          <p className="ind-lede gs">We look for the same things everywhere. What we press hardest on depends on the work.</p>
+          <p className="ind-lede gs">Four examples of where the benchmark moves, and why.</p>
           <ul className="ind-diffs">
             {differences.map((x) => (
               <li className="ind-diff-row gs" key={x.id}>
