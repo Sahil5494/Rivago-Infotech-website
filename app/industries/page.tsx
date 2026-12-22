@@ -119,7 +119,7 @@ export default function IndustriesPage() {
       </section>
 
       {/* THE INDUSTRIES WE COVER — a directory; the detail is on each page.
-          Four in view, sliding; on phones all ten are one compact list. */}
+          Six in view, sliding; on phones all ten are one compact list. */}
       <section className="section lt ind-cover">
         <div className="wrap">
           <IndustrySlider

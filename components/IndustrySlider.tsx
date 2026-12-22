@@ -4,8 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import IndustryIcon from "./IndustryIcon";
 
-/* "The industries we cover" on /industries: four cards in view, moving on by
- * one every few seconds, round and round. Two in view on tablets. On phones
+/* "The industries we cover" on /industries: six cards in view, three over
+ * three, moving on by one column every few seconds, round and round. The
+ * cards run down each column, so ten make five full columns; an odd number
+ * would leave a gap in the loop. Two columns in view on tablets. On phones
  * the same markup is a compact list of all ten and nothing moves.
  *
  * The ring around the next arrow IS the timer: when its animation ends the
@@ -14,12 +16,13 @@ import IndustryIcon from "./IndustryIcon";
  * keyboard focus, off screen, and on the pause button; with reduced motion
  * there is no ring and nothing moves by itself.
  *
- * The first few cards are repeated after the last so the loop has no seam.
+ * The first three columns are repeated after the last so the loop has no seam.
  * Once the row comes to rest on a repeat it jumps back to the original. */
 
 export type IndustryCard = { id: string; name: string; blurb: string; href: string; open: number };
 
-const REPEATS = 4;
+const ROWS = 2;
+const REPEATS = 3 * ROWS;
 
 const Arrow = ({ back }: { back?: boolean }) => (
   <svg className="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style={back ? { transform: "rotate(180deg)" } : undefined}><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -33,12 +36,13 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
   const [stopped, setStopped] = useState(false);
   const [held, setHeld] = useState(false);
   const [seen, setSeen] = useState(false);
-  const n = items.length;
+  /* Columns, not cards: the row moves, counts and loops by the column. */
+  const n = Math.ceil(items.length / ROWS);
 
   const step = useCallback(() => {
     const cards = railRef.current?.children;
-    if (!cards || cards.length < 2) return 1;
-    return cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left || 1;
+    if (!cards || cards.length <= ROWS) return 1;
+    return cards[ROWS].getBoundingClientRect().left - cards[0].getBoundingClientRect().left || 1;
   }, []);
 
   useEffect(() => {
@@ -58,7 +62,7 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
     const toHash = () => {
       const i = items.findIndex((x) => `#${x.id}` === window.location.hash);
       if (i < 0) return;
-      el.scrollTo({ left: i * step(), behavior: "instant" });
+      el.scrollTo({ left: Math.floor(i / ROWS) * step(), behavior: "instant" });
       setStopped(true);
     };
     const first = requestAnimationFrame(toHash);
@@ -108,8 +112,8 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
           <button type="button" className="ind-s-btn ind-s-pause" onClick={() => setStopped((v) => !v)} aria-label={stopped ? "Start automatic sliding" : "Pause automatic sliding"}>
             <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">{stopped ? <path d="M3 1.5v9l7-4.5z" /> : <path d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z" />}</svg>
           </button>
-          <button type="button" className="ind-s-btn" onClick={() => go(-1)} aria-label="Previous industry"><Arrow back /></button>
-          <button type="button" className="ind-s-btn" onClick={() => go(1)} aria-label="Next industry">
+          <button type="button" className="ind-s-btn" onClick={() => go(-1)} aria-label="Previous industries"><Arrow back /></button>
+          <button type="button" className="ind-s-btn" onClick={() => go(1)} aria-label="Next industries">
             {!stopped && (
               <svg key={turn} className={`ind-s-ring${held || !seen ? " held" : ""}`} viewBox="0 0 46 46" aria-hidden="true">
                 <circle cx="23" cy="23" r="22" pathLength="1" onAnimationEnd={() => go(1)} />
