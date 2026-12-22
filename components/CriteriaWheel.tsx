@@ -1,10 +1,18 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 /* "How we evaluate" on /industries: the seven criteria on a circle around the
  * hire. A circle because none of them comes first — so no numbers either.
  * On wide screens each label sits beside its point. Narrower, the circle is
  * kept as a picture and the labels become a list under it, with the same
- * icon on each row to tie the two together. */
+ * icon on each row to tie the two together.
+ *
+ * It draws once, when it is scrolled to: the ring runs round from the top and
+ * each point arrives as the line reaches it. The finished circle is the
+ * resting state — .wait is added by script, so without script, or with
+ * reduced motion, it is simply there. Nothing keeps moving afterwards.
+ * Pointing at a criterion lights its point, and the other way round. */
 
 export type Criterion = { t: string; d: string; icon: keyof typeof ICONS };
 
@@ -23,10 +31,31 @@ const ICONS = {
 const Icon = ({ name }: { name: keyof typeof ICONS }) => <svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true">{ICONS[name]}</svg>;
 
 export default function CriteriaWheel({ items, centre }: { items: Criterion[]; centre: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState<number | null>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    const ring = el?.querySelector(".cw-ring-line");
+    if (!el || !ring || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.classList.add("wait");
+    /* The top margin counts "already scrolled past" as seen, so a jump down
+       the page cannot leave it undrawn. */
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      el.classList.replace("wait", "draw");
+      io.disconnect();
+    }, { rootMargin: "100000px 0px -30% 0px" });
+    io.observe(ring);
+    return () => { io.disconnect(); el.classList.remove("wait"); };
+  }, []);
+
+  const point = (i: number) => ({ onPointerEnter: () => setOn(i), onPointerLeave: () => setOn(null) });
+
   /* Clockwise from the top. Rounded so server and browser print the same. */
   const at = (i: number) => {
     const a = (i / items.length) * 2 * Math.PI;
-    return { "--x": Math.sin(a).toFixed(4), "--y": (-Math.cos(a)).toFixed(4) } as CSSProperties;
+    return { "--x": Math.sin(a).toFixed(4), "--y": (-Math.cos(a)).toFixed(4), "--i": i } as CSSProperties;
   };
   const side = (i: number) => {
     if (i === 0) return "top";
@@ -34,14 +63,15 @@ export default function CriteriaWheel({ items, centre }: { items: Criterion[]; c
     return (i < items.length / 2 ? "right" : "left") + low;
   };
   return (
-    <div className="cw gs">
+    <div className="cw" ref={ref}>
       <div className="cw-ring" aria-hidden="true">
+        <svg className="cw-ring-line" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" pathLength="1" /></svg>
         <span className="cw-mid">{centre}</span>
-        {items.map((c, i) => <span className="cw-node" style={at(i)} key={c.t}><Icon name={c.icon} /></span>)}
+        {items.map((c, i) => <span className={`cw-node${on === i ? " on" : ""}`} style={at(i)} key={c.t} {...point(i)}><Icon name={c.icon} /></span>)}
       </div>
       <ul className="cw-list">
         {items.map((c, i) => (
-          <li className={`cw-l ${side(i)}`} style={at(i)} key={c.t}>
+          <li className={`cw-l ${side(i)}${on === i ? " on" : ""}`} style={at(i)} key={c.t} {...point(i)}>
             <span className="cw-l-i"><Icon name={c.icon} /></span>
             <div>
               <h3 className="cw-t">{c.t}</h3>

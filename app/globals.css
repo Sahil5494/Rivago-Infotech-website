@@ -4118,7 +4118,8 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
    points sit on; everything else is placed from it. */
 .cw{--r:214px;--n:68px;position:relative;height:calc(var(--r)*2 + 190px);margin-top:28px}
 .cw-ring{position:absolute;left:50%;top:calc(var(--r) + 126px);width:0;height:0}
-.cw-ring::before{content:'';position:absolute;left:calc(var(--r)*-1);top:calc(var(--r)*-1);width:calc(var(--r)*2);height:calc(var(--r)*2);border:2px solid var(--accent-inv);border-radius:50%;opacity:.35}
+.cw-ring-line{position:absolute;left:calc(var(--r)*-1);top:calc(var(--r)*-1);width:calc(var(--r)*2);height:calc(var(--r)*2);transform:rotate(-90deg);overflow:visible}
+.cw-ring-line circle{fill:none;stroke:#9FBFB1;stroke-width:.6;stroke-dasharray:1}
 .cw-mid{position:absolute;transform:translate(-50%,-50%);width:calc(var(--r)*1.06);height:calc(var(--r)*1.06);display:grid;place-items:center;border-radius:50%;background:#0A1A0C;color:#F0F4F0;font-size:var(--fz10);font-weight:500;letter-spacing:-.022em;line-height:1.15;text-align:center;padding:0 calc(var(--r)*.16)}
 .cw-node{position:absolute;left:calc(var(--x)*var(--r));top:calc(var(--y)*var(--r));transform:translate(-50%,-50%);width:var(--n);height:var(--n);display:grid;place-items:center;border-radius:50%;background:#FFFFFF;border:2px solid var(--accent-inv);color:var(--accent-inv);box-shadow:0 0 0 8px var(--surface-1)}
 .cw-list{list-style:none;margin:0;padding:0}
@@ -4135,7 +4136,7 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 @media(max-width:1060px){
   .cw{--r:150px;--n:56px;height:auto;margin-top:40px}
   .cw-ring{position:relative;left:auto;top:auto;height:calc(var(--r)*2 + var(--n));margin:0 auto}
-  .cw-ring::before{top:calc(var(--n)/2)}
+  .cw-ring-line{top:calc(var(--n)/2)}
   .cw-mid{top:50%;font-size:var(--fz8)}
   .cw-node{top:calc(50% + var(--y)*var(--r))}
   .cw-list{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:44px}
@@ -4144,6 +4145,22 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
   .cw-t{font-size:var(--fz6);margin-bottom:4px}
   .cw-d{text-wrap:pretty}
 }
+.cw-node,.cw-t{transition:background .25s var(--ease),color .25s var(--ease)}
+.cw-node.on{background:var(--accent-inv);color:#FFFFFF}
+.cw-l.on .cw-t{color:var(--accent-inv)}
+/* The drawing. The line takes 1.75s; point i of 7 is due at i/7 of that. */
+.cw.wait .cw-ring-line circle{stroke-dashoffset:1}
+.cw.wait :is(.cw-node,.cw-mid){opacity:0}
+.cw.draw .cw-ring-line circle{animation:cw-line 1.75s .35s linear both}
+.cw.draw .cw-mid{animation:cw-pop .6s var(--ease) both}
+.cw.draw .cw-node{animation:cw-pop .5s calc(.3s + var(--i)*.25s) var(--ease) both}
+@media(min-width:1061px){
+  .cw.wait .cw-l{opacity:0}
+  .cw.draw .cw-l{animation:cw-label .5s calc(.42s + var(--i)*.25s) var(--ease) both}
+}
+@keyframes cw-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes cw-pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes cw-label{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 /* Text on the left, circle on the right, once both fit. */
 @media(min-width:1200px){
   .ind-eval-in{display:grid;grid-template-columns:minmax(0,1fr) 804px;gap:36px;align-items:center}
