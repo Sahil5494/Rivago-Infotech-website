@@ -14,7 +14,7 @@
    get no departments and no core list — their pages show the leadership
    roles the practice already claimed and nothing the board does not
    support. */
-/* `placed` names who the placed-people row shows, in order. Names must match
+/* `placed` names who the placed-people list shows, in order. Names must match
    lib/placements.ts exactly. Every placement there is a technology hire, so
    only technology sets it.
 
@@ -42,6 +42,8 @@ export type SectorRich = {
   /* One answer per `hard` card, in the same order. */
   answers: { t: string; d: string }[];
   steps: { t: string; d: string }[];
+  /* What a company hiring in this sector asks first; the terms follow. */
+  faq: { q: string; a: string }[];
 };
 
 export const sectorExtras: Record<string, {
@@ -62,22 +64,22 @@ export const sectorExtras: Record<string, {
       hard: [
         {
           t: "The best engineers aren\u2019t looking",
-          d: "Strong engineers are usually employed and not on job boards. A posting reaches the people applying to everything, not the ones you want to hire.",
+          d: "Strong engineers already have jobs. A posting mostly reaches people who are applying to everything.",
           article: "anti-portal",
         },
         {
           t: "A CV lists tools, not depth",
-          d: "A keyword match finds anyone who has touched a technology. Telling a year of exposure from owning it in production takes a conversation about what they actually built.",
+          d: "A keyword match finds anyone who has touched a tool, not the people who ran it in production.",
           article: "skills-based-hiring",
         },
         {
           t: "Slow loops lose people",
-          d: "Good engineers rarely have one process running. Every extra round is another week for a faster offer to land first.",
+          d: "Good engineers rarely have one process running. Every extra round gives a faster offer time to land.",
           article: "interview-rounds",
         },
         {
           t: "The wrong engagement type",
-          d: "Hire permanently for a six-month project, or on contract for a core role, and the right people won\u2019t take the call. The market shrinks before the search starts.",
+          d: "Hire permanently for a six-month project, or on contract for a core role, and the right people say no before the search starts.",
           article: "contract-vs-permanent",
         },
       ],
@@ -105,6 +107,11 @@ export const sectorExtras: Record<string, {
         { t: "See early profiles", d: "You see the first profiles early. If the brief is off, we correct it then." },
         { t: "Meet the shortlist", d: "You meet the engineers who passed the scorecard. We handle the scheduling." },
         { t: "Offer to start date", d: "We handle the offer and any counter-offer, through to the day they start." },
+      ],
+      faq: [
+        { q: "How do you judge whether an engineer is any good?", a: "Against a scorecard you agreed, not the tools on the CV. We ask what they built, which part was theirs, and whether they ran it in production. Every profile reaches you with written notes on why we recommend them, and on what isn\u2019t a perfect fit." },
+        { q: "Can you hire a whole team, not just one engineer?", a: "Yes. For a project, we can set up and run a contract team for you, with one contract and one point of contact. For steady hiring at volume, a dedicated team can work under your brand and in your own hiring system." },
+        { q: "Who owns the code they write?", a: "A permanent hire is your employee, so your own contract covers it. If we employ someone for you as Employer of Record, ownership passes to your company through the employment contract and the service agreement." },
       ],
     },
     title: { top: "Engineers who build,", em: "not CVs that match." },
