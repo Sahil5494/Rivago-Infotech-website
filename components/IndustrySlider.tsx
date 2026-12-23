@@ -155,7 +155,7 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
         <span className="ind-c-i"><IndustryIcon name={x.id} /></span>
         <h3 className="ind-c-t">{x.name}</h3>
         <p className="ind-c-d">{x.blurb}</p>
-        <span className="ind-c-go">{x.open > 0 ? `${x.open} open role${x.open === 1 ? "" : "s"}` : "Explore"} <Arrow /></span>
+        <span className="ind-c-go">{x.open > 0 ? `${x.open} open role${x.open === 1 ? "" : "s"}` : "Roles we fill"} <Arrow /></span>
       </Link>
     </li>
     );

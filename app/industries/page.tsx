@@ -1,9 +1,12 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
-import { routes, offices, servedMarkets, marketsSentence, industryHref } from "@/lib/routes";
+import { routes, offices, servedMarkets, marketsSentence, industryHref, articleHref } from "@/lib/routes";
 import { practices, writtenGuarantees } from "./data";
 import { sectorExtras, sectorBlurb } from "./sector-data";
 import { JOBS } from "@/app/view-jobs/jobs-data";
+import { articles } from "@/app/resources/data";
+import ClientQuotes from "@/components/ClientQuotes";
 import LogoMarquee from "@/components/LogoMarquee";
 import CriteriaWheel, { type Criterion } from "@/components/CriteriaWheel";
 import FlipCards, { type FlipCard } from "@/components/FlipCards";
@@ -17,7 +20,7 @@ import { ogBase } from "@/lib/og";
  * what changes. Each card keeps its practice's #id, so old
  * /industries#<id> links still land. */
 
-const title = "Industries — Rivago Infotech";
+const title = "Industries We Recruit For: Tech, Healthcare, Finance | Rivago";
 const description = "Ten industries, from technology and healthcare to legal and finance. See the roles we recruit, how we evaluate, and what changes from one industry to the next.";
 
 export const metadata: Metadata = {
@@ -105,6 +108,19 @@ const faqJsonLd = {
   mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 
+/* The services a hiring team picks between; the other four are one link away. */
+const ways: [string, string, string][] = [
+  ["Direct hire", "Permanent people, on a fee you pay only when you hire.", routes.directHire],
+  ["Contract staffing", "Specialists for a fixed term, employed and paid by us.", routes.contractStaffing],
+  ["Executive search", "Confidential, retained search for VP to C-suite roles.", routes.executiveSearch],
+  ["Employer of Record", "Hire where you have no company. We employ them for you.", routes.employerOfRecord],
+];
+
+/* Guides that hold across industries, in this order. */
+const guides = ["salary-benchmarking", "contract-vs-permanent", "uae-licensing"]
+  .map((id) => articles.find((a) => a.id === id))
+  .filter((a): a is (typeof articles)[number] => Boolean(a));
+
 export default function IndustriesPage() {
   return (
     <>
@@ -175,6 +191,29 @@ export default function IndustriesPage() {
         </div>
       </section>
 
+      {/* WAYS TO HIRE — one row, so the page says what can be bought. */}
+      <section className="section lt ind-ways">
+        <div className="wrap">
+          <div className="ind-row-head">
+            <div>
+              <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Ways to hire</div>
+              <h2 className="section-h2 gs sec-h">However you <em>need to hire.</em></h2>
+            </div>
+            <Link className="ind-row-all gs" href={routes.services}>All services <Arrow /></Link>
+          </div>
+          <ul className="ind-ways-l gs">
+            {ways.map(([t, d, href]) => (
+              <li key={t}>
+                <Link href={href}>
+                  <h3>{t} <Arrow /></h3>
+                  <p>{d}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* WHAT WE PUT IN WRITING */}
       <section className="section lt ind-written">
         <div className="wrap ind-gt-in">
@@ -192,6 +231,42 @@ export default function IndustriesPage() {
                   <p className="ind-gt-d">{d}</p>
                 </div>
                 <span className="ind-gt-when">{when}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* CLIENT QUOTES — the four approved ones, as on the home page and About. */}
+      <section className="section lt ind-quotes">
+        <div className="wrap">
+          <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Hiring manager stories</div>
+          <h2 className="section-h2 gs sec-h">In their <em>own words.</em></h2>
+          <p className="ind-lede gs">Real client feedback, shown by role and market rather than by name.</p>
+          <div className="ind-quotes-c gs"><ClientQuotes /></div>
+        </div>
+      </section>
+
+      {/* HIRING GUIDES */}
+      <section className="section lt ind-guides">
+        <div className="wrap">
+          <div className="ind-row-head">
+            <div>
+              <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Hiring guides</div>
+              <h2 className="section-h2 gs sec-h">Worth reading <em>before you hire.</em></h2>
+            </div>
+            <Link className="ind-row-all gs" href={routes.resources}>All guides <Arrow /></Link>
+          </div>
+          <ul className="ind-guides-l">
+            {guides.map((a) => (
+              <li className="gs" key={a.id}>
+                <Link href={articleHref(a.id)}>
+                  {a.image && <span className="ind-guide-img"><Image src={a.image.src} alt="" fill sizes="(max-width:700px) 112px, 400px" /></span>}
+                  <span className="ind-guide-txt">
+                    <span className="ind-guide-m">{a.categoryLabel} · {a.readTime}</span>
+                    <h3>{a.title}</h3>
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
