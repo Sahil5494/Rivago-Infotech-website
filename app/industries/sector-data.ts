@@ -27,7 +27,7 @@
    from what the site already says or what the board shows — no figures that
    were not counted, no claim about speed or guarantees. The firm confirmed
    on 23 December 2026 that it gives engineers a coding task before a client
-   meets them; who marks it was not said, so neither do we.
+   meets them, and that a senior engineer marks it.
    Each "hard" card links to the firm's own article on that problem. */
 export type SectorCard = { t: string; d: string; article?: string };
 export type SectorRich = {
@@ -99,7 +99,7 @@ export const sectorExtras: Record<string, {
       /* "We settle it first" was confirmed by the firm on 21 December 2026. */
       answers: [
         { t: "We go to them", d: "Your partner builds the longlist from their own network and the teams working on the same stack, not from a job-board pull." },
-        { t: "We ask, then we test", d: "We screen every candidate on what they have built and owned, against a scorecard you agreed. Engineers also complete a coding task before you meet them." },
+        { t: "We ask, then we test", d: "We screen every candidate on what they have built and owned, against a scorecard you agreed. Engineers also complete a coding task, reviewed by a senior engineer, before you meet them." },
         { t: "We keep it moving", d: "We schedule the interviews and collect feedback after every round, so a good candidate isn\u2019t left waiting." },
         { t: "We settle it first", d: "Contract, contract-to-hire or permanent is decided with you at the brief, by the same partner who runs the search." },
       ],
@@ -111,7 +111,7 @@ export const sectorExtras: Record<string, {
         { t: "Offer to start date", d: "We handle the offer and any counter-offer, through to the day they start." },
       ],
       faq: [
-        { q: "How do you judge whether an engineer is any good?", a: "Against a scorecard you agreed, not the tools on the CV. We ask what they built, which part was theirs, and whether they ran it in production. Then they complete a coding task, before you meet them. Every profile reaches you with written notes on why we recommend them, and on what isn\u2019t a perfect fit." },
+        { q: "How do you judge whether an engineer is any good?", a: "Against a scorecard you agreed, not the tools on the CV. We ask what they built, which part was theirs, and whether they ran it in production. Then they complete a coding task, and a senior engineer reviews it before you meet them. Every profile reaches you with written notes on why we recommend them, and on what isn\u2019t a perfect fit." },
         { q: "Can you hire a whole team, not just one engineer?", a: "Yes. For a project, we can set up and run a contract team for you, with one contract and one point of contact. For steady hiring at volume, a dedicated team can work under your brand and in your own hiring system." },
         { q: "Who owns the code they write?", a: "A permanent hire is your employee, so your own contract covers it. If we employ someone for you as Employer of Record, ownership passes to your company through the employment contract and the service agreement." },
       ],
