@@ -613,7 +613,9 @@ body.theme-dark-nav #nav .btn-cta:focus-visible{outline-color:#3DFF87}
    list. Narrower chips and a shallower fade put three in view. */
 @media(max-width:640px){
   .logo-chip{width:126px;height:48px}
-  .logo-chip img{max-width:100px}
+  /* !important: LogoMarquee sets each mark's height inline, and the two at
+     54px were cut off top and bottom by a 48px strip. */
+  .logo-chip img{max-width:100px;max-height:44px!important}
   .mq-outer{mask-image:linear-gradient(90deg,transparent,black 6%,black 94%,transparent);
     -webkit-mask-image:linear-gradient(90deg,transparent,black 6%,black 94%,transparent)}
 }
@@ -4246,6 +4248,46 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
   .ind-gt-when{grid-column:2;grid-row:1;padding:4px 0 0}
   .ind-gt li>div{grid-column:2;margin-top:-8px}
 }
+/* Phones: no turning. A card as tall as its back left the front mostly
+   empty, so the card is one line high and opens downwards instead. */
+@media(max-width:640px){
+  .fl-in{display:block;transform:none!important;border:1px solid var(--rule-1);border-radius:18px;background:var(--surface-3);transition:background .25s var(--ease)}
+  .fl-f{display:grid;grid-template-columns:28px 1fr 18px;gap:16px;padding:20px;background:none;border:0;cursor:pointer}
+  .fl-top{display:contents}
+  .fl-top>svg:first-child{width:28px;height:28px;grid-area:1/1}
+  .fl-turn{grid-area:1/3;margin-top:3px;transition:transform .25s var(--ease)}
+  .fl-f>div{grid-area:1/2}
+  .fl-t{font-size:var(--fz7)}
+  .fl-l{margin-top:4px}
+  .fl-b{display:none;transform:none;opacity:1;padding:0 20px 22px 64px;background:none;border:0}
+  .fl-bt{display:none}
+  .fl-c.on .fl-in{background:#0E5C3C;border-color:#1B7A53}
+  .fl-c.on .fl-b{display:block}
+  .fl-c.on .fl-turn{transform:rotate(45deg)}
+  .fl-c.on :is(.fl-l,.fl-turn){color:#E4F2EA}
+}
+/* Hero: the ten industries as a row of links. */
+.ind-pick{position:relative;z-index:1;max-width:1240px;margin:56px auto 0}
+.ind-pick ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,1fr);border:1px solid var(--rule-1);border-radius:18px;background:var(--surface);overflow:hidden}
+.ind-pick li+li{border-left:1px solid var(--rule-1)}
+.ind-pick a{display:flex;flex-direction:column;align-items:center;gap:12px;height:100%;padding:22px 8px 18px;font-size:var(--fz2);line-height:1.35;color:var(--text-2);text-align:center;text-decoration:none;transition:background .2s var(--ease),color .2s var(--ease)}
+.ind-pick svg{width:28px;height:28px;flex:none}
+.ind-pick a:hover{background:var(--tint-1);color:var(--text-1)}
+.ind-pick a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:10px}
+@media(max-width:1100px){
+  .ind-pick ul{grid-template-columns:repeat(5,1fr)}
+  .ind-pick li:nth-child(5n+1){border-left:0}
+  .ind-pick li:nth-child(n+6){border-top:1px solid var(--rule-1)}
+}
+@media(max-width:640px){
+  .ind-pick{margin-top:40px}
+  .ind-pick a{padding:18px 0}
+  .ind-pick a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+.ind-quotes-cta{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:32px}
+.ind-quotes-cta p{margin:0;font-size:var(--fz6);line-height:1.6;color:var(--text-inv-1)}
+/* Sections without a label start straight at the heading. */
+.ind-row-head .sec-h{margin-top:0}
 /* The three rows between the framework and the FAQ. */
 .ind-ways,.ind-quotes{background:#FFFFFF}
 .ind-quotes,.ind-guides{border-top:1px solid var(--rule-inv-1)}

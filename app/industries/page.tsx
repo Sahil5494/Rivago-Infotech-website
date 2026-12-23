@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { routes, offices, servedMarkets, marketsSentence, industryHref, articleHref } from "@/lib/routes";
+import { routes, marketsSentence, industryHref, articleHref } from "@/lib/routes";
 import { practices, writtenGuarantees } from "./data";
 import { sectorExtras, sectorBlurb } from "./sector-data";
 import { JOBS } from "@/app/view-jobs/jobs-data";
@@ -10,6 +10,7 @@ import ClientQuotes from "@/components/ClientQuotes";
 import LogoMarquee from "@/components/LogoMarquee";
 import CriteriaWheel, { type Criterion } from "@/components/CriteriaWheel";
 import FlipCards, { type FlipCard } from "@/components/FlipCards";
+import IndustryIcon from "@/components/IndustryIcon";
 import IndustrySlider from "@/components/IndustrySlider";
 import Faq, { type FaqItem } from "@/components/Faq";
 import { ogBase } from "@/lib/og";
@@ -132,20 +133,24 @@ export default function IndustriesPage() {
         <div className="page-hero-inner">
           <div className="crumbs"><Link href={routes.home}>Home</Link><span className="crumbs-sep">/</span><span>Industries</span></div>
           <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Industries</div>
-          <h1 className="gs">Specialist partners,<br />aligned to the <em>sector you hire in.</em></h1>
-          <p className="lead gs" style={{ marginTop: 24 }}>Every brief goes to a partner who recruits in that sector, not to whoever is free. They know the titles, the org shapes and the people who never apply through a portal.</p>
+          <h1 className="gs">A recruiter <em>who knows your industry.</em></h1>
+          <p className="lead gs" style={{ marginTop: 24 }}>Every brief goes to a partner who recruits in that sector, not to whoever is free. They know the job titles, how the teams are built, and the people who never apply through a portal.</p>
           <div className="sec-hero-btns gs">
             <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
             <Link className="btn btn-ghost" href={routes.viewJobs}>See open roles</Link>
           </div>
-          {/* All four are counted from the data on this site. */}
-          <div className="page-hero-meta sec-meta gs">
-            <div className="page-hero-meta-row"><span>Industries</span><strong>{practices.length}</strong></div>
-            <div className="page-hero-meta-row"><span>Open roles</span><strong>{JOBS.length}</strong></div>
-            <div className="page-hero-meta-row"><span>Markets</span><strong>{servedMarkets.length}</strong></div>
-            <div className="page-hero-meta-row"><span>Offices</span><strong>{offices.length}</strong></div>
-          </div>
         </div>
+        {/* The ten, straight away: it is what the page is for. On phones the
+            icons stand alone, because the named list is the next thing down. */}
+        <nav className="ind-pick gs" aria-label="Industries">
+          <ul>
+            {practices.map((p) => (
+              <li key={p.id}>
+                <Link href={industryHref(p.id)}><IndustryIcon name={p.id} /><span>{p.navLabel}</span></Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </header>
 
       {/* CLIENT MARKS */}
@@ -196,7 +201,6 @@ export default function IndustriesPage() {
         <div className="wrap">
           <div className="ind-row-head">
             <div>
-              <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Ways to hire</div>
               <h2 className="section-h2 gs sec-h">However you <em>need to hire.</em></h2>
             </div>
             <Link className="ind-row-all gs" href={routes.services}>All services <Arrow /></Link>
@@ -244,6 +248,10 @@ export default function IndustriesPage() {
           <h2 className="section-h2 gs sec-h">In their <em>own words.</em></h2>
           <p className="ind-lede gs">Real client feedback, shown by role and market rather than by name.</p>
           <div className="ind-quotes-c gs"><ClientQuotes /></div>
+          <div className="ind-quotes-cta gs">
+            <p>Tell us who you need. A partner replies within one business day.</p>
+            <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
+          </div>
         </div>
       </section>
 
@@ -252,7 +260,6 @@ export default function IndustriesPage() {
         <div className="wrap">
           <div className="ind-row-head">
             <div>
-              <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Hiring guides</div>
               <h2 className="section-h2 gs sec-h">Worth reading <em>before you hire.</em></h2>
             </div>
             <Link className="ind-row-all gs" href={routes.resources}>All guides <Arrow /></Link>
@@ -277,7 +284,6 @@ export default function IndustriesPage() {
       <section className="faq-sec sj-faq sec-faq alt">
         <div className="sj-in sj-faq-grid">
           <div className="sj-faq-side">
-            <div className="eyebrow ew-light gs">FAQ</div>
             <h2 className="section-h2 gs">Before you <em>work with us.</em></h2>
             <p className="sj-faq-lede gs">What businesses ask before they sign. If your industry isn&rsquo;t listed above, send us the brief anyway.</p>
             <div className="sj-faq-more gs">

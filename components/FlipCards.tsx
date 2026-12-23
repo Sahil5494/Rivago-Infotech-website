@@ -10,6 +10,8 @@ import { CriterionIcon, type Criterion } from "./CriteriaWheel";
  * on the title, turns it and turns it back, one card at a time; a mouse click
  * does nothing extra, or the card would stay turned after the cursor left.
  *
+ * On phones a card does not turn: it opens downwards (see the stylesheet).
+ *
  * It is the <li> that listens and the inner box that turns. If the turning
  * box were the target it would slip out from under the cursor edge-on and
  * flicker. Both faces share one grid cell, so a card is as tall as its
