@@ -51,7 +51,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+    /* data-scroll-behavior tells Next that <html> scrolls smoothly, so it
+       switches that off while changing page. Without it every link glided
+       towards the top of the new page, ScrollTrigger.refresh() (ScrollReveals)
+       cut in part-way, and the page opened stuck where the last one had been
+       scrolled to. */
+    <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${geistMono.variable}`}>
       <body>
         <SiteNav />
         {children}
