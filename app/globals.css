@@ -4195,37 +4195,34 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 @media(max-width:700px){.cw{--r:126px;--n:52px}.cw-list{grid-template-columns:1fr}}
 .ind-diff{background:var(--surface-2)}
 .ind-h-inv{color:var(--text-1);max-width:760px;margin:18px 0 0}
-/* Four columns on one set of rows (subgrid), so the CV lines, the questions
+/* Four cards, the landing page's, on one set of rows (subgrid), so the CV lines, the questions
    and the links each line up across, however long any one of them is. */
-.ind-asks{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
-.ind-ask{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;padding:30px 26px 30px;border-left:1px solid var(--rule-2)}
-.ind-ask:first-child{border-left:0;padding-left:0}
-.ind-ask:last-child{padding-right:0}
+.ind-asks{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ind-ask{position:relative;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;padding:28px 26px 26px;background:var(--surface-3);border:1px solid var(--rule-1);border-radius:18px;transition:background .28s var(--ease),border-color .28s var(--ease)}
+.ind-ask:hover{background:#10240F;border-color:var(--tint-3)}
 .ind-ask p{margin:0}
+.ind-ask .ind-ask-cv{margin-top:24px}
 .ind-ask-n{font-size:var(--fz8);font-weight:500;letter-spacing:-.018em;line-height:1.25;color:var(--text-1);margin:0 0 8px}
 .ind-ask-of{display:flex;align-items:center;gap:8px;font-size:var(--fz3);color:var(--text-3)}
 .ind-ask-of svg{width:18px;height:18px;flex:none}
 .ind-ask-cv,.ind-ask-q{display:flex;flex-direction:column;gap:8px}
 .ind-ask-cv span,.ind-ask-q span{font-family:var(--fm);font-size:var(--fz1);font-weight:400;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;color:var(--text-3)}
-.ind-ask-cv{padding:30px 0 24px;font-size:var(--fz5);color:var(--text-2);line-height:1.5}
+.ind-ask-cv{padding:22px 0 24px;border-top:1px solid var(--rule-1);font-size:var(--fz5);color:var(--text-2);line-height:1.5}
 .ind-ask-q{font-size:var(--fz9);font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--accent);text-wrap:balance}
 .ind-ask-go{justify-self:start;align-self:end;display:inline-flex;align-items:center;gap:7px;margin-top:32px;font-size:var(--fz3);font-weight:500;color:var(--text-1);text-decoration:none}
+/* The link covers its card, so the whole card can be clicked. */
+.ind-ask-go::after{content:'';position:absolute;inset:0;border-radius:18px}
 .ind-ask-go .arrow{flex:none;transition:transform .2s var(--ease)}
-.ind-ask-go:hover{color:var(--accent)}
-.ind-ask-go:hover .arrow{transform:translateX(3px)}
-.ind-ask-go:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
-@media(max-width:1100px){
-  .ind-asks{grid-template-columns:1fr 1fr}
-  .ind-ask:nth-child(odd){border-left:0;padding-left:0}
-  .ind-ask:nth-child(even){padding-right:0}
-  .ind-ask:nth-child(n+3){border-top:1px solid var(--rule-2)}
-}
+.ind-ask:hover .ind-ask-go{color:var(--accent)}
+.ind-ask:hover .arrow{transform:translateX(3px)}
+.ind-ask-go:focus-visible{outline:none}
+.ind-ask-go:focus-visible::after{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:1100px){.ind-asks{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){
-  .ind-asks{grid-template-columns:1fr;margin-top:32px}
-  .ind-ask,.ind-ask:first-child,.ind-ask:last-child{padding:26px 0;border-left:0}
-  .ind-ask+.ind-ask{border-top:1px solid var(--rule-2)}
-  .ind-ask-cv{padding:20px 0 18px}
-  .ind-ask-go{margin-top:20px;min-height:32px}
+  .ind-asks{grid-template-columns:1fr;gap:12px;margin-top:32px}
+  .ind-ask{padding:22px 20px 20px}
+  .ind-ask .ind-ask-cv{margin-top:18px;padding:18px 0}
+  .ind-ask-go{margin-top:20px}
 }
 .ind-written{background:var(--surface-1)}
 .ind-gtee{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--rule-inv-2);border-bottom:1px solid var(--rule-inv-2)}
