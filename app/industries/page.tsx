@@ -157,18 +157,24 @@ export default function IndustriesPage() {
 
       {/* WHAT WE PUT IN WRITING */}
       <section className="section lt ind-written">
-        <div className="wrap">
-          <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What we put in writing</div>
-          <h2 className="section-h2 gs sec-h">Four things we commit to <em>on the first call.</em></h2>
-          <div className="ind-gtee">
-            {writtenGuarantees.map(([when, t, d]) => (
-              <div className="ind-gtee-c gs" key={t}>
-                <div className="ind-gtee-when">{when}</div>
-                <h3 className="ind-gtee-t">{t}</h3>
-                <p className="ind-gtee-d">{d}</p>
-              </div>
-            ))}
+        <div className="wrap ind-gt-in">
+          <div className="ind-gt-side">
+            <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What we put in writing</div>
+            <h2 className="section-h2 gs sec-h">Four things we commit to <em>on the first call.</em></h2>
+            <p className="ind-lede gs">Each one is something we either do or don&rsquo;t, so you can hold us to it.</p>
           </div>
+          <ul className="ind-gt gs">
+            {writtenGuarantees.map(([when, t, d]) => (
+              <li key={t}>
+                <svg className="ind-gt-tick" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="currentColor" /><path d="M9.5 15.4l3.7 3.7 7.3-7.6" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <div>
+                  <h3 className="ind-gt-t">{t}</h3>
+                  <p className="ind-gt-d">{d}</p>
+                </div>
+                <span className="ind-gt-when">{when}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

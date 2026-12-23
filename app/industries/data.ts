@@ -160,10 +160,10 @@ export const spine = [
    lead with, so one card carrying "90 days" no longer sits beside three
    with an empty number slot above them. */
 export const writtenGuarantees = [
-  ["At brief stage", "A date, in writing", "We commit to a delivery date when we take the brief, not after. If it is going to move, you hear it from us early rather than by waiting it out."],
-  ["Every search", "One named partner", "The person who takes the brief screens the candidates and stands behind the recommendation. No handoff to a delivery team you have never met."],
-  ["90 days", "Replacement guarantee", "On contingent direct hires; up to twelve months on retained search. Resignation and performance are covered, redundancy and cancelled roles are not — written into the agreement, not buried in terms."],
-  ["Every shortlist", "An honest read", "Each shortlist says what is not a perfect fit as well as what is. You can disagree with the assessment, but you will not be guessing at it."],
+  ["At the brief", "A date, in writing", "We agree a delivery date when we take the brief. If it has to move, you hear it from us early."],
+  ["Every search", "One named partner", "The person who takes your brief screens the candidates and stands behind the recommendation."],
+  ["From day one", "A replacement guarantee", "90 days on permanent hires, and up to twelve months on retained search. Resignation and performance are covered; redundancy, cancelled roles and changed jobs are not."],
+  ["Every shortlist", "An honest read", "Each shortlist says what isn\u2019t a perfect fit, as well as what is."],
 ] as const;
 
 /* Emptied. All three quoted the invented practice partners by first name —
