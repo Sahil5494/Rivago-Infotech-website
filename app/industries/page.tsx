@@ -219,10 +219,10 @@ export default function IndustriesPage() {
       {/* CTA */}
       <section className="clients-cta gs inv">
         <h2>Which industry<br />are you <em>hiring into?</em></h2>
-        <p>Tell us which one, and a partner who recruits in it replies within one business day.</p>
+        <p>A short form is enough to start. A partner who recruits in your industry replies within one business day.</p>
         <div className="ind-cta-btns">
           <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
-          <Link className="btn btn-ghost" href={routes.resources}>Read our hiring guides</Link>
+          <Link className="btn btn-ghost" href={routes.viewJobs}>See open roles</Link>
         </div>
       </section>
     </>
