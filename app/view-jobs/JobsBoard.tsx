@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { familyById, familyOf } from "@/lib/role-families";
 import Link from "next/link";
 import { routes } from "@/lib/routes";
 import { JOBS, FAMTXT, EEO, regionOf, placeLabel, type BoardJob } from "./jobs-data";
@@ -118,8 +117,6 @@ const GateIcon = () => (
 
 function JobsBoardInner() {
   const searchParams = useSearchParams();
-  /* ?fam= opens the board on one role family, as counted on the sector page. */
-  const [fam, setFam] = useState(() => familyById(searchParams.get("fam")));
   const [q, setQ] = useState(searchParams.get("q") || "");
   const [l, setL] = useState(searchParams.get("l") || "");
   const [sort, setSort] = useState<"relevance" | "newest" | "pay">("relevance");
@@ -170,7 +167,6 @@ function JobsBoardInner() {
     let list = JOBS.filter((j) => {
       if (!matches(keywordText(j), q)) return false;
       if (!matches(placeText(j), l)) return false;
-      if (fam && familyOf(j) !== fam) return false;
       return FACETS.every((f) => active[f].size === 0 || active[f].has(valOf(j, f)));
     });
     if (sort === "newest") list = [...list].sort((a, b) => (a.d < b.d ? 1 : -1));
@@ -183,7 +179,7 @@ function JobsBoardInner() {
       });
     }
     return list;
-  }, [q, l, sort, active, fam]);
+  }, [q, l, sort, active]);
 
   const total = view.length;
   const start = page * per;
@@ -202,7 +198,6 @@ function JobsBoardInner() {
   }
 
   function clearAll() {
-    setFam(undefined);
     setQ("");
     setL("");
     setSort("relevance");
@@ -294,11 +289,6 @@ function JobsBoardInner() {
           <button className="jb-filters-btn" type="button" aria-expanded={panelOpen} onClick={() => setPanelOpen((v) => !v)}>
             <FilterIcon />All Filters<span className="jb-fcount" hidden={facetCount === 0}>{facetCount}</span>
           </button>
-          {fam && (
-            <button type="button" className="jb-fam" onClick={() => { setFam(undefined); setPage(0); setSel(0); }} aria-label={`Showing ${fam.t}. Remove this filter`}>
-              {fam.t} <span aria-hidden="true">×</span>
-            </button>
-          )}
           <button className="jb-clear" type="button" onClick={clearAll}>Clear</button>
         </div>
       </div>

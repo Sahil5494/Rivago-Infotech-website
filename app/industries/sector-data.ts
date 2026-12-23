@@ -14,7 +14,7 @@
    get no departments and no core list — their pages show the leadership
    roles the practice already claimed and nothing the board does not
    support. */
-/* `placed` names who the placed-people list shows, in order. Names must match
+/* `placed` names who the placed-people row shows, in order. Names must match
    lib/placements.ts exactly. Every placement there is a technology hire, so
    only technology sets it.
 
@@ -25,28 +25,23 @@
 /* `rich` turns on the longer sector page: why hiring in the sector is hard,
    why Rivago, and the search stages reworded for the sector. Written only
    from what the site already says or what the board shows — no figures that
-   were not counted, no claim about speed or guarantees. The firm confirmed
-   on 23 December 2026 that it gives engineers a coding task before a client
-   meets them, and that a senior engineer marks it.
+   were not counted, no claim about technical testing, speed or guarantees.
    Each "hard" card links to the firm's own article on that problem. */
-/* `at` names the part of the search the problem sits in. */
-export type SectorCard = { at: string; t: string; d: string; article?: string };
+export type SectorCard = { t: string; d: string; article?: string };
 export type SectorRich = {
   /* One line under the "where hiring goes wrong" heading. */
   hardLede: string;
   hard: SectorCard[];
+  /* Role families for the board's jobs in this sector. A job belongs to the
+     first family whose `match` fits its title, so the narrower ones come
+     first; the page sorts them by how many are open. `eg` names titles that
+     are on the board. */
+  families: { t: string; eg: string; match: RegExp }[];
   /* Leadership searches, named in one line under the families. */
   leadership: string[];
-  /* The seven criteria of /industries, set for this sector, in its order. */
-  criteria: { t: string; d: string }[];
-  evaluate: string[];
-  /* The hero panel: what is done before a client meets anyone. */
-  checks: { t: string; by: string }[];
   /* One answer per `hard` card, in the same order. */
   answers: { t: string; d: string }[];
   steps: { t: string; d: string }[];
-  /* What a company hiring in this sector asks first; the terms follow. */
-  faq: { q: string; a: string }[];
 };
 
 export const sectorExtras: Record<string, {
@@ -66,54 +61,41 @@ export const sectorExtras: Record<string, {
       hardLede: "Most technology searches don\u2019t fail for lack of candidates. They fail at one of these four points.",
       hard: [
         {
-          at: "Sourcing",
           t: "The best engineers aren\u2019t looking",
-          d: "Strong engineers already have jobs. A posting mostly reaches people who are applying to everything.",
+          d: "Strong engineers are usually employed and not on job boards. A posting reaches the people applying to everything, not the ones you want to hire.",
           article: "anti-portal",
         },
         {
-          at: "Screening",
           t: "A CV lists tools, not depth",
-          d: "A keyword match finds anyone who has touched a tool, not the people who ran it in production.",
+          d: "A keyword match finds anyone who has touched a technology. Telling a year of exposure from owning it in production takes a conversation about what they actually built.",
           article: "skills-based-hiring",
         },
         {
-          at: "Interviews",
           t: "Slow loops lose people",
-          d: "Good engineers rarely have one process running. Every extra round gives a faster offer time to land.",
+          d: "Good engineers rarely have one process running. Every extra round is another week for a faster offer to land first.",
           article: "interview-rounds",
         },
         {
-          at: "Contract type",
           t: "The wrong engagement type",
-          d: "Hire permanently for a six-month project, or on contract for a core role, and the right people say no before the search starts.",
+          d: "Hire permanently for a six-month project, or on contract for a core role, and the right people won\u2019t take the call. The market shrinks before the search starts.",
           article: "contract-vs-permanent",
         },
       ],
-      checks: [
-        { t: "Scorecard agreed", by: "With you" },
-        { t: "What they built and owned", by: "Your partner" },
-        { t: "Coding task", by: "A senior engineer" },
-        { t: "Written notes, gaps included", by: "Your partner" },
-      ],
-      evaluate: [
-        "We judge every hire on the same seven things. For engineers, the first one isn\u2019t taken on trust: they complete a coding task, and a senior engineer reviews it before you meet them.",
-        "The other six are measured against the scorecard you agree with your partner before the search starts.",
-      ],
-      criteria: [
-        { t: "Technical competency", d: "A coding task, reviewed by a senior engineer." },
-        { t: "Industry experience", d: "Time on your stack, or one close to it." },
-        { t: "Business understanding", d: "Why what they built mattered to the company." },
-        { t: "Career progression", d: "What they owned in each role, and why they moved." },
-        { t: "Leadership capability", d: "Who they\u2019ve led, where the role calls for it." },
-        { t: "Communication skills", d: "How clearly they explain a technical decision." },
-        { t: "Organisational fit", d: "How they like to work, and how your team works." },
+      families: [
+        { t: "ML & AI", eg: "AI / LLM Engineer, MLOps, Computer Vision", match: /\bML|\bAI\b|Machine Learning|Computer Vision/ },
+        { t: "Security", eg: "Security Engineer, AppSec, GRC Analyst", match: /Security|GRC/ },
+        { t: "QA & test automation", eg: "QA Automation Engineer, SDET", match: /\bQA\b|SDET|Test Engineering/ },
+        { t: "Data & analytics", eg: "Data Engineer, Data Architect, BI Developer", match: /\bData\b|Analy|\bBI\b/ },
+        { t: "DevOps, SRE & cloud", eg: "DevOps Engineer, SRE, AWS and Azure architects", match: /DevOps|SRE|Cloud|Solutions Architect|Platform|Infrastructure/ },
+        { t: "Frontend & mobile", eg: "React, TypeScript, iOS and Android", match: /Frontend|iOS|Android|React Native|Mobile/ },
+        { t: "Full-stack & backend", eg: "Full-Stack Engineer, Java, Go and .NET backend", match: /Full-Stack|Backend/ },
+        { t: "Product & design", eg: "Product Manager, Product Designer, UX Researcher", match: /Product|Design|UX/ },
       ],
       leadership: ["VP / SVP of Engineering", "CTO", "Director of Platform / SRE", "Head of Security", "Head of AI / ML Platform"],
       /* "We settle it first" was confirmed by the firm on 21 December 2026. */
       answers: [
         { t: "We go to them", d: "Your partner builds the longlist from their own network and the teams working on the same stack, not from a job-board pull." },
-        { t: "We ask, then we test", d: "We screen every candidate on what they have built and owned, against a scorecard you agreed. Engineers also complete a coding task, reviewed by a senior engineer, before you meet them." },
+        { t: "We ask what they built", d: "Every candidate is screened against a scorecard you agreed, on what they have built and owned." },
         { t: "We keep it moving", d: "We schedule the interviews and collect feedback after every round, so a good candidate isn\u2019t left waiting." },
         { t: "We settle it first", d: "Contract, contract-to-hire or permanent is decided with you at the brief, by the same partner who runs the search." },
       ],
@@ -121,13 +103,8 @@ export const sectorExtras: Record<string, {
         { t: "Agree the scorecard", d: "You and your partner agree the stack, the level and the must-haves before the search starts." },
         { t: "Build the longlist", d: "Your partner approaches engineers who fit, including people who aren\u2019t applying for jobs." },
         { t: "See early profiles", d: "You see the first profiles early. If the brief is off, we correct it then." },
-        { t: "Meet the shortlist", d: "You meet the engineers who passed the scorecard and the coding task. We handle the scheduling." },
+        { t: "Meet the shortlist", d: "You meet the engineers who passed the scorecard. We handle the scheduling." },
         { t: "Offer to start date", d: "We handle the offer and any counter-offer, through to the day they start." },
-      ],
-      faq: [
-        { q: "How do you judge whether an engineer is any good?", a: "Against a scorecard you agreed, not the tools on the CV. We ask what they built, which part was theirs, and whether they ran it in production. Then they complete a coding task, and a senior engineer reviews it before you meet them. Every profile reaches you with written notes on why we recommend them, and on what isn\u2019t a perfect fit." },
-        { q: "Can you hire a whole team, not just one engineer?", a: "Yes. For a project, we can set up and run a contract team for you, with one contract and one point of contact. For steady hiring at volume, a dedicated team can work under your brand and in your own hiring system." },
-        { q: "Who owns the code they write?", a: "A permanent hire is your employee, so your own contract covers it. If we employ someone for you as Employer of Record, ownership passes to your company through the employment contract and the service agreement." },
       ],
     },
     title: { top: "Engineers who build,", em: "not CVs that match." },
