@@ -57,17 +57,47 @@ const criteria: Criterion[] = [
   { t: "Organisational fit", d: "How they like to work, and how your team works.", icon: "overlap" },
 ];
 
-/* Where the benchmark moves: a line any CV might carry, and what gets asked
-   about it. The CV lines are examples, not anyone's. `of` names the dimension
-   on the circle above. Technology and Sales restate those practices' own copy;
-   Healthcare and Legal were drafted for the firm to confirm (December 2026).
-   Confidentiality, which stood here for Legal, is about how a search is run
-   and not how a candidate is judged: it belongs on the Legal page. */
-const differences: { id: string; of: string; says: string; ask: string }[] = [
-  { id: "technology", of: "Technical competency", says: "Kubernetes, AWS, Terraform", ask: "Who ran it in production?" },
-  { id: "healthcare", of: "Industry experience", says: "Registered Nurse, 10 years", ask: "Is the licence current, and valid where the job is?" },
-  { id: "legal", of: "Leadership capability", says: "Advised on major deals", ask: "Which did they lead, and which did they support?" },
-  { id: "sales", of: "Business understanding", says: "100% to plan", ask: "What was the plan?" },
+/* The part that is not the same: four things that move with the industry,
+   each shown in two of them. The examples restate what the site already says
+   — the practices in ./data.ts, the Technology page, how the job board quotes
+   pay — so nothing here is a new claim. */
+const differences: { t: string; d: string; icon: Criterion["icon"]; eg: [string, string][] }[] = [
+  {
+    t: "What counts as proof",
+    d: "The same skill is shown in different ways.",
+    icon: "checklist",
+    eg: [
+      ["technology", "What they\u2019ve built, and who ran it in production."],
+      ["healthcare", "Licences and credentials, raised at the brief and not at the offer."],
+    ],
+  },
+  {
+    t: "How pay is built",
+    d: "Compare it the wrong way and the offer misses.",
+    icon: "pay",
+    eg: [
+      ["sales", "Base plus commission, so we compare on-target earnings."],
+      ["technology", "Contract work is priced by the hour or day, permanent roles by salary."],
+    ],
+  },
+  {
+    t: "Where the people are",
+    d: "Who you can reach depends on who employs them now.",
+    icon: "pool",
+    eg: [
+      ["telecom", "Inside the operators, and inside the suppliers who build for them."],
+      ["automotive", "Carmakers and their suppliers, and now the new mobility companies."],
+    ],
+  },
+  {
+    t: "What loses the hire",
+    d: "Good searches fail for different reasons.",
+    icon: "risk",
+    eg: [
+      ["technology", "A slow process. A faster offer arrives first."],
+      ["legal", "Word getting out before the person in the seat knows."],
+    ],
+  },
 ];
 
 const MARKET_NAME: Record<string, string> = { US: "the United States", Canada: "Canada", UAE: "the UAE", India: "India" };
@@ -152,20 +182,21 @@ export default function IndustriesPage() {
         <div className="wrap">
           <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What adapts</div>
           <h2 className="section-h2 gs ind-h-inv">What changes <em>between industries.</em></h2>
-          <p className="ind-lede gs">Every CV makes claims. What we ask next depends on the industry.</p>
-          <ul className="ind-asks">
-            {differences.map((x) => {
-              const dim = criteria.find((c) => c.t === x.of);
-              return (
-                <li className="ind-ask gs" key={x.id}>
-                  <h3 className="ind-ask-n">{nameOf(x.id)}</h3>
-                  <p className="ind-ask-of">{dim && <CriterionIcon name={dim.icon} />}{x.of}</p>
-                  <p className="ind-ask-cv"><span>The CV says</span>&ldquo;{x.says}&rdquo;</p>
-                  <p className="ind-ask-q"><span>We ask</span>{x.ask}</p>
-                  <Link className="ind-ask-go" href={industryHref(x.id)}>How we hire in {nameOf(x.id).toLowerCase()} <Arrow /></Link>
-                </li>
-              );
-            })}
+          <p className="ind-lede gs">The framework holds. These four things move with the industry, so we settle them with you at the brief.</p>
+          <ul className="ind-moves">
+            {differences.map((x) => (
+              <li className="ind-move gs" key={x.t}>
+                <span className="ind-move-i"><CriterionIcon name={x.icon} /></span>
+                <h3 className="ind-move-t">{x.t}</h3>
+                <p className="ind-move-d">{x.d}</p>
+                {x.eg.map(([id, line]) => (
+                  <div className="ind-move-eg" key={id}>
+                    <Link href={industryHref(id)}>{nameOf(id)}</Link>
+                    <p>{line}</p>
+                  </div>
+                ))}
+              </li>
+            ))}
           </ul>
         </div>
       </section>
