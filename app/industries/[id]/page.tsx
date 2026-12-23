@@ -12,6 +12,8 @@ import { testimonials } from "@/lib/testimonials";
 import PlacedRail from "@/app/search-jobs/PlacedRail";
 import Faq, { type FaqItem } from "@/components/Faq";
 import CriteriaWheel from "@/components/CriteriaWheel";
+import RoleIcon from "@/components/RoleIcon";
+import { familyOf } from "@/lib/role-families";
 import HiringTimeline from "@/components/HiringTimeline";
 import { ogBase } from "@/lib/og";
 import { costAnswer, guaranteeAnswer } from "@/lib/terms";
@@ -178,25 +180,34 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   const thin = latest.length === 0 && placed.length === 0;
   const rich = extra.rich;
 
-  /* Each board job counted once, in the first family that fits it. */
-  const families = (rich?.families ?? [])
-    .map((f, k, all) => ({ ...f, n: jobs.filter((j) => all.findIndex((x) => x.match.test(j.t)) === k).length }))
-    .filter((f) => f.n > 0)
-    .sort((x, y) => y.n - x.n);
+  /* Each board job counted once, in its family; a card opens the board on
+     that family, so its count and the list agree. */
+  const families = [...new Set(jobs.map(familyOf))]
+    .filter((f) => f !== undefined)
+    .map((f) => ({ ...f, n: count((j) => familyOf(j) === f) }))
+    .sort((x, y) => y.n - x.n || x.t.localeCompare(y.t));
 
   const familiesSection = (
     <>
       {/* ── ROLES, for a rich page ── families counted from the board. */}
       <section className="section lt sec-roles">
         <div className="wrap">
-          <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>What we recruit</div>
-          <h2 className="section-h2 gs sec-h">Who we <em>hire for you.</em></h2>
+          <div className="ind-row-head">
+            <div>
+              <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What we recruit</div>
+              <h2 className="section-h2 gs sec-h">Who we <em>hire for you.</em></h2>
+            </div>
+            <Link className="ind-row-all gs" href={allHref}>See all {jobs.length} open roles <Arrow /></Link>
+          </div>
           <ul className="sec-fams">
             {families.map((f) => (
-              <li className="sec-fam gs" key={f.t}>
-                <h3 className="sec-fam-t">{f.t}</h3>
-                <p className="sec-fam-eg">{f.eg}</p>
-                <span className="sec-fam-n">{f.n} open</span>
+              <li className="gs" key={f.id}>
+                <Link className="ind-c" href={boardLink([["fam", f.id]])}>
+                  <span className="ind-c-i"><RoleIcon name={f.id} /></span>
+                  <h3 className="ind-c-t">{f.t}</h3>
+                  <p className="ind-c-d">{f.eg}</p>
+                  <span className="ind-c-go">{plural(f.n, "open role")} <Arrow /></span>
+                </Link>
               </li>
             ))}
           </ul>

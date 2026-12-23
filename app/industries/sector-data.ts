@@ -36,11 +36,6 @@ export type SectorRich = {
   /* One line under the "where hiring goes wrong" heading. */
   hardLede: string;
   hard: SectorCard[];
-  /* Role families for the board's jobs in this sector. A job belongs to the
-     first family whose `match` fits its title, so the narrower ones come
-     first; the page sorts them by how many are open. `eg` names titles that
-     are on the board. */
-  families: { t: string; eg: string; match: RegExp }[];
   /* Leadership searches, named in one line under the families. */
   leadership: string[];
   /* One answer per `hard` card, in the same order. */
@@ -91,16 +86,6 @@ export const sectorExtras: Record<string, {
           d: "Hire permanently for a six-month project, or on contract for a core role, and the right people say no before the search starts.",
           article: "contract-vs-permanent",
         },
-      ],
-      families: [
-        { t: "ML & AI", eg: "AI / LLM Engineer, MLOps, Computer Vision", match: /\bML|\bAI\b|Machine Learning|Computer Vision/ },
-        { t: "Security", eg: "Security Engineer, AppSec, GRC Analyst", match: /Security|GRC/ },
-        { t: "QA & test automation", eg: "QA Automation Engineer, SDET", match: /\bQA\b|SDET|Test Engineering/ },
-        { t: "Data & analytics", eg: "Data Engineer, Data Architect, BI Developer", match: /\bData\b|Analy|\bBI\b/ },
-        { t: "DevOps, SRE & cloud", eg: "DevOps Engineer, SRE, AWS and Azure architects", match: /DevOps|SRE|Cloud|Solutions Architect|Platform|Infrastructure/ },
-        { t: "Frontend & mobile", eg: "React, TypeScript, iOS and Android", match: /Frontend|iOS|Android|React Native|Mobile/ },
-        { t: "Full-stack & backend", eg: "Full-Stack Engineer, Java, Go and .NET backend", match: /Full-Stack|Backend/ },
-        { t: "Product & design", eg: "Product Manager, Product Designer, UX Researcher", match: /Product|Design|UX/ },
       ],
       leadership: ["VP / SVP of Engineering", "CTO", "Director of Platform / SRE", "Head of Security", "Head of AI / ML Platform"],
       /* "We settle it first" was confirmed by the firm on 21 December 2026. */
