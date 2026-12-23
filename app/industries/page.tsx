@@ -198,12 +198,20 @@ export default function IndustriesPage() {
       </section>
 
       {/* FAQ — about the firm across industries; each sector page has its own. */}
-      <section className="section lt ind-faq">
-        <div className="ind-faq-in">
-          <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>FAQ</div>
-          <h2 className="section-h2 gs">Before you <em>send a brief.</em></h2>
-          <Faq items={faq} />
-          <p className="ind-faq-more gs">Have another question? Email <a href="mailto:questions@rivagoinfotech.com">questions@rivagoinfotech.com</a>.</p>
+      <section className="faq-sec sj-faq sec-faq alt">
+        <div className="sj-in sj-faq-grid">
+          <div className="sj-faq-side">
+            <div className="eyebrow ew-light gs">FAQ</div>
+            <h2 className="section-h2 gs">Before you <em>send a brief.</em></h2>
+            <p className="sj-faq-lede gs">Each industry&rsquo;s page answers its own questions too.</p>
+            <div className="sj-faq-more gs">
+              <span className="sj-faq-more-t">Have another question?</span>
+              <span className="sj-faq-more-d">Email us at <a className="sj-faq-mail" href="mailto:questions@rivagoinfotech.com">questions@rivagoinfotech.com</a>.</span>
+            </div>
+          </div>
+          <div className="sj-faq-list">
+            <Faq items={faq} />
+          </div>
         </div>
       </section>
 
