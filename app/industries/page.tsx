@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { routes, offices, servedMarkets, sentenceList, marketsSentence, industryHref } from "@/lib/routes";
+import { routes, offices, servedMarkets, marketsSentence, industryHref } from "@/lib/routes";
 import { practices, writtenGuarantees } from "./data";
 import { sectorExtras, sectorBlurb } from "./sector-data";
 import { JOBS } from "@/app/view-jobs/jobs-data";
@@ -86,17 +86,18 @@ const differences: FlipCard[] = [
 ];
 
 
-/* What someone hiring by industry asks. Every answer restates something the
-   site already says: the practices, What adapts above, Direct Hire (salary
-   benchmarking, confidentiality), Employer of Record. The delivery date and
-   the guarantee are not asked here: the section above has just given both. */
-const industryNames = sentenceList(practices.map((p) => (p.id === "people" ? "people and HR" : p.navLabel.toLowerCase().replace(" & ", " and "))));
+/* What a business asks before it signs: scope, who does what, risk, off-limits
+   and confidentiality. Each answer restates a service page — Direct Hire
+   (shortlist, agencies, confidentiality), RPO (volume, countries, brand),
+   Contract Staffing (misclassification), Executive Search and Hire Talent
+   (off-limits) — so change them there and here together. */
 const faq: FaqItem[] = [
-  { q: "Which industries do you recruit for, and what if ours isn\u2019t listed?", a: `Ten: ${industryNames}. If yours isn\u2019t one of them, send us the brief anyway. If it is a search we can run well, a partner takes it on. If it isn\u2019t, you will hear that on the first call.` },
-  { q: "Why does it matter that a recruiter knows our industry?", a: "Because the same job title means different things. What counts as proof, how pay is built, where the people work now and what makes a search fail all change with the industry. A recruiter who doesn\u2019t know that sends you people who match the CV and not the job." },
-  { q: "Can you tell us what a role should pay in our industry?", a: "Yes. Retained searches include salary benchmarking. On every other search we settle how pay compares in your industry at the brief, so the offer doesn\u2019t miss at the end." },
-  { q: "We\u2019re building a team in a new country. Can you help?", a: `Yes. We recruit in ${marketsSentence()}. If you don\u2019t have a company set up there yet, we can employ the person for you as Employer of Record, and handle the contract, payroll and tax.` },
-  { q: "Can you run a search without our name on it?", a: "Yes. We sign an NDA on request, approach people directly, and keep your name out of the search until you choose to share it. It is common when a senior person is being replaced." },
+  { q: "What do we actually get for each role?", a: "Three to five candidates, not thirty. Each one is screened against a scorecard you signed off, and comes with written notes on why we recommend them. If the first shortlist isn\u2019t right, we correct the brief and go again instead of sending more CVs." },
+  { q: "Can you work alongside our HR team and other agencies?", a: "Yes. Your HR team keeps every hiring decision. We can work exclusively or next to other agencies, and if sharing a role makes it harder to fill, we will tell you." },
+  { q: "Can you handle high volumes, or several countries at once?", a: `Yes. From roughly fifty hires a year, a dedicated team usually works out better than separate searches. It works under your brand and in your own hiring system, and one contract can cover ${marketsSentence()}.` },
+  { q: "Who carries the legal risk on contractors?", a: "We do. We are the legal employer for every contractor we place, so we hold the contract, run payroll and tax, and carry employer liability insurance. If a contractor is wrongly classified, we indemnify you." },
+  { q: "Will you approach our own employees?", a: "We agree an off-limits list with you before any sourcing starts. On executive search, the agreement also says we won\u2019t source from your organisation during the engagement and for an agreed period afterwards." },
+  { q: "Can you keep a search confidential?", a: "Yes. We sign an NDA on request, approach people directly, and keep your name out of the search until you choose to share it." },
 ];
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -202,8 +203,8 @@ export default function IndustriesPage() {
         <div className="sj-in sj-faq-grid">
           <div className="sj-faq-side">
             <div className="eyebrow ew-light gs">FAQ</div>
-            <h2 className="section-h2 gs">Before you <em>send a brief.</em></h2>
-            <p className="sj-faq-lede gs">Each industry&rsquo;s page answers its own questions too.</p>
+            <h2 className="section-h2 gs">Before you <em>work with us.</em></h2>
+            <p className="sj-faq-lede gs">What businesses ask before they sign. If your industry isn&rsquo;t listed above, send us the brief anyway.</p>
             <div className="sj-faq-more gs">
               <span className="sj-faq-more-t">Have another question?</span>
               <span className="sj-faq-more-d">Email us at <a className="sj-faq-mail" href="mailto:questions@rivagoinfotech.com">questions@rivagoinfotech.com</a>.</span>
