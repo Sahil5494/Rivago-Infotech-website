@@ -133,7 +133,7 @@ export default function IndustriesPage() {
         <div className="page-hero-inner">
           <div className="crumbs"><Link href={routes.home}>Home</Link><span className="crumbs-sep">/</span><span>Industries</span></div>
           <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Industries</div>
-          <h1 className="gs">A recruiter <em>who knows your industry.</em></h1>
+          <h1 className="gs">One partner, <em>who knows your industry.</em></h1>
           <p className="lead gs" style={{ marginTop: 24 }}>Every brief goes to a partner who recruits in that sector, not to whoever is free. They know the job titles, how the teams are built, and the people who never apply through a portal.</p>
           <div className="sec-hero-btns gs">
             <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
