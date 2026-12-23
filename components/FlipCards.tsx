@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { CriterionIcon, type Criterion } from "./CriteriaWheel";
 
 /* Cards that turn over: the title and its point on the front, the
@@ -18,8 +17,7 @@ import { CriterionIcon, type Criterion } from "./CriteriaWheel";
  * flicker. Both faces share one grid cell, so a card is as tall as its
  * longer face. With reduced motion the faces cross-fade instead. */
 
-/* `bt` titles the back when it says something new; `guide` links from it. */
-export type FlipCard = { t: string; line: string; d: string; icon: Criterion["icon"]; bt?: string; guide?: { href: string; label: string } };
+export type FlipCard = { t: string; line: string; d: string; icon: Criterion["icon"] };
 
 export default function FlipCards({ items }: { items: FlipCard[] }) {
   const [on, setOn] = useState<number | null>(null);
@@ -46,9 +44,8 @@ export default function FlipCards({ items }: { items: FlipCard[] }) {
               </div>
             </div>
             <div className="fl-b" id={`fl-${i}`}>
-              <p className={`fl-bt${x.bt ? " own" : ""}`} aria-hidden={x.bt ? undefined : true}>{x.bt ?? x.t}</p>
+              <p className="fl-bt" aria-hidden="true">{x.t}</p>
               <p className="fl-d">{x.d}</p>
-              {x.guide && <Link className="fl-g" href={x.guide.href} aria-label={x.guide.label} onClick={(e) => e.stopPropagation()}>Read the guide <span aria-hidden="true">&rarr;</span></Link>}
             </div>
           </div>
         </li>

@@ -37,11 +37,9 @@ const Chevron = ({ back }: { back?: boolean }) => (
   </svg>
 );
 
-/* `first` starts the row with that sector's quote: "Technology". */
-export default function ClientQuotes({ first }: { first?: string } = {}) {
+export default function ClientQuotes() {
   const [i, setI] = useState(0);
-  const quotes = first ? [...testimonials].sort((a, b) => Number(b.role.startsWith(first)) - Number(a.role.startsWith(first))) : testimonials;
-  const n = quotes.length;
+  const n = testimonials.length;
   const go = (d: number) => setI((prev) => (prev + d + n) % n);
 
   return (
@@ -78,7 +76,7 @@ export default function ClientQuotes({ first }: { first?: string } = {}) {
           near-black it reads as depth. */}
       <div className="cq-card inv">
         <div className="cq-stack">
-          {quotes.map((t, k) => (
+          {testimonials.map((t, k) => (
             <figure className={`cq-slide${k === i ? " on" : ""}`} key={t.name} aria-hidden={k !== i}>
               <div className="cq-top">
                 {/* A quote glyph, not an avatar. These are anonymised to a
@@ -105,7 +103,7 @@ export default function ClientQuotes({ first }: { first?: string } = {}) {
 
         <div className="cq-foot">
           <div className="cq-dots" role="tablist" aria-label="Choose a quote">
-            {quotes.map((t, k) => (
+            {testimonials.map((t, k) => (
               <button
                 key={t.name}
                 type="button"
@@ -128,7 +126,7 @@ export default function ClientQuotes({ first }: { first?: string } = {}) {
       {/* The visible quote changes without the page moving, so the change has
           to be announced or a keyboard user hears nothing. */}
       <div className="sr-only" aria-live="polite">
-        {`Quote ${i + 1} of ${n}. ${quotes[i].name}, ${quotes[i].role}.`}
+        {`Quote ${i + 1} of ${n}. ${testimonials[i].name}, ${testimonials[i].role}.`}
       </div>
     </div>
   );

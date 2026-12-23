@@ -1,5 +1,3 @@
-import type { Criterion } from "@/components/CriteriaWheel";
-
 /* What the per-sector pages (/industries/[id]) add to the practice data in
    ./data.ts. Kept in its own file so the /industries hub, whose data and
    layout the client asked to keep as they were, is untouched by it.
@@ -31,7 +29,8 @@ import type { Criterion } from "@/components/CriteriaWheel";
    on 23 December 2026 that it gives engineers a coding task before a client
    meets them, and that a senior engineer marks it.
    Each "hard" card links to the firm's own article on that problem. */
-export type SectorCard = { t: string; d: string; article?: string; icon: Criterion["icon"] };
+/* `at` names the part of the search the problem sits in. */
+export type SectorCard = { at: string; t: string; d: string; article?: string };
 export type SectorRich = {
   /* One line under the "where hiring goes wrong" heading. */
   hardLede: string;
@@ -39,8 +38,10 @@ export type SectorRich = {
   /* Leadership searches, named in one line under the families. */
   leadership: string[];
   /* The seven criteria of /industries, set for this sector, in its order. */
-  criteria: Criterion[];
+  criteria: { t: string; d: string }[];
   evaluate: string[];
+  /* The hero panel: what is done before a client meets anyone. */
+  checks: { t: string; by: string }[];
   /* One answer per `hard` card, in the same order. */
   answers: { t: string; d: string }[];
   steps: { t: string; d: string }[];
@@ -65,42 +66,48 @@ export const sectorExtras: Record<string, {
       hardLede: "Most technology searches don\u2019t fail for lack of candidates. They fail at one of these four points.",
       hard: [
         {
+          at: "Sourcing",
           t: "The best engineers aren\u2019t looking",
-          icon: "pool",
           d: "Strong engineers already have jobs. A posting mostly reaches people who are applying to everything.",
           article: "anti-portal",
         },
         {
+          at: "Screening",
           t: "A CV lists tools, not depth",
-          icon: "checklist",
           d: "A keyword match finds anyone who has touched a tool, not the people who ran it in production.",
           article: "skills-based-hiring",
         },
         {
+          at: "Interviews",
           t: "Slow loops lose people",
-          icon: "clock",
           d: "Good engineers rarely have one process running. Every extra round gives a faster offer time to land.",
           article: "interview-rounds",
         },
         {
+          at: "Contract type",
           t: "The wrong engagement type",
-          icon: "risk",
           d: "Hire permanently for a six-month project, or on contract for a core role, and the right people say no before the search starts.",
           article: "contract-vs-permanent",
         },
+      ],
+      checks: [
+        { t: "Scorecard agreed", by: "With you" },
+        { t: "What they built and owned", by: "Your partner" },
+        { t: "Coding task", by: "A senior engineer" },
+        { t: "Written notes, gaps included", by: "Your partner" },
       ],
       evaluate: [
         "We judge every hire on the same seven things. For engineers, the first one isn\u2019t taken on trust: they complete a coding task, and a senior engineer reviews it before you meet them.",
         "The other six are measured against the scorecard you agree with your partner before the search starts.",
       ],
       criteria: [
-        { t: "Technical competency", d: "A coding task, reviewed by a senior engineer.", icon: "checklist" },
-        { t: "Industry experience", d: "Time on your stack, or one close to it.", icon: "briefcase" },
-        { t: "Business understanding", d: "Why what they built mattered to the company.", icon: "chart" },
-        { t: "Career progression", d: "What they owned in each role, and why they moved.", icon: "steps" },
-        { t: "Leadership capability", d: "Who they\u2019ve led, where the role calls for it.", icon: "flag" },
-        { t: "Communication skills", d: "How clearly they explain a technical decision.", icon: "speech" },
-        { t: "Organisational fit", d: "How they like to work, and how your team works.", icon: "overlap" },
+        { t: "Technical competency", d: "A coding task, reviewed by a senior engineer." },
+        { t: "Industry experience", d: "Time on your stack, or one close to it." },
+        { t: "Business understanding", d: "Why what they built mattered to the company." },
+        { t: "Career progression", d: "What they owned in each role, and why they moved." },
+        { t: "Leadership capability", d: "Who they\u2019ve led, where the role calls for it." },
+        { t: "Communication skills", d: "How clearly they explain a technical decision." },
+        { t: "Organisational fit", d: "How they like to work, and how your team works." },
       ],
       leadership: ["VP / SVP of Engineering", "CTO", "Director of Platform / SRE", "Head of Security", "Head of AI / ML Platform"],
       /* "We settle it first" was confirmed by the firm on 21 December 2026. */

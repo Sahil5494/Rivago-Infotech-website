@@ -7,14 +7,10 @@ import { sectorExtras } from "../sector-data";
 import { JOBS, placeLabel, regionOf } from "@/app/view-jobs/jobs-data";
 import { articles } from "@/app/resources/data";
 import { placements, initials } from "@/lib/placements";
+import { testimonials } from "@/lib/testimonials";
+import { DiffPanel, Pipeline, ReviewPanel, Scorecard, StackMap } from "./TechParts";
 import { familyOf, type RoleFamily } from "@/lib/role-families";
-import type { CSSProperties } from "react";
-import ClientQuotes from "@/components/ClientQuotes";
-import CriteriaWheel from "@/components/CriteriaWheel";
-import FlipCards from "@/components/FlipCards";
-import IndustrySlider from "@/components/IndustrySlider";
 import LogoMarquee from "@/components/LogoMarquee";
-import RoleIcon from "@/components/RoleIcon";
 import Faq, { type FaqItem } from "@/components/Faq";
 import HiringTimeline from "@/components/HiringTimeline";
 import { ogBase } from "@/lib/og";
@@ -32,9 +28,9 @@ import { costAnswer, guaranteeAnswer } from "@/lib/terms";
  * roles (core first, then leadership), latest openings,
  * how a search runs, FAQ, closing brief CTA, and a slim row of links to
  * the other practices. A practice with `rich` content (technology so far)
- * is laid out as /industries is, part for part: role strip in the hero,
- * marks, role slider, the seven criteria, flip cards, search stages, placed
- * people, client quotes, three openings, FAQ, CTA. */
+ * runs longer and draws its own pictures (TechParts): review panel in the
+ * hero, marks, stack, diff, pipeline, scorecard, proof, three openings,
+ * FAQ, CTA. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -184,100 +180,95 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   const thin = latest.length === 0 && placed.length === 0;
   const rich = extra.rich;
 
-  /* The rich page is /industries' sibling: the same parts in the same order,
-     with this sector's content. Change a part's look there and it changes
-     here. */
+  /* The rich page belongs with /industries — same colours, type, buttons and
+     rhythm of bands — but its pictures are its own (TechParts). */
   const families = [...new Set(jobs.map(familyOf))]
     .filter((f): f is RoleFamily => Boolean(f))
-    .map((f) => ({ ...f, n: jobs.filter((j) => familyOf(j) === f).length }))
-    .sort((x, y) => y.n - x.n);
+    .map((f) => ({ ...f, n: jobs.filter((j) => familyOf(j) === f).length }));
 
   const familiesSection = (
     <>
-      {/* ── ROLES ── families counted from the board, each opening the board
-          on exactly its own roles. */}
-      <section className="section lt ind-cover">
+      {/* ── ROLES ── the stack; each layer opens the board on its own roles. */}
+      <section className="section lt tk-white">
         <div className="wrap">
-          <IndustrySlider
-            noun="roles"
-            items={families.map((f) => ({ id: `role-${f.id}`, name: f.t, blurb: f.eg, open: f.n, icon: <RoleIcon name={f.id} />, href: boardLink([["fam", f.id]]) }))}
-          >
-            <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What we recruit</div>
-            <h2 className="section-h2 gs sec-h">Who we <em>hire for you.</em></h2>
-          </IndustrySlider>
+          <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What we recruit</div>
+          <h2 className="section-h2 gs sec-h">The whole stack, <em>and who builds it.</em></h2>
+          <p className="ind-lede gs">Product at the top, cloud underneath, with QA and security running through all of it. Pick a layer to see its open roles.</p>
+          <StackMap layers={families.map((f) => ({ id: f.id, t: f.t, eg: f.eg, n: f.n, href: boardLink([["fam", f.id]]) }))} />
           <p className="sec-lead gs"><b>We also run leadership searches:</b> {sentenceList(rich?.leadership ?? [])}.</p>
-        </div>
-      </section>
-    </>
-  );
-  const evaluateSection = (
-    <>
-      {/* ── HOW WE EVALUATE ── the seven criteria, set for this sector. */}
-      <section className="section lt ind-eval">
-        <div className="wrap ind-eval-in">
-          <div className="ind-eval-txt">
-            <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>How we evaluate</div>
-            <h2 className="section-h2 gs sec-h">The same seven, <em>set for {sector}.</em></h2>
-            {rich?.evaluate.map((t) => <p className="ind-lede gs" key={t}>{t}</p>)}
-            <a className="ind-eval-go gs" href="#goes-wrong">See where hiring goes wrong <span aria-hidden="true">&darr;</span></a>
-          </div>
-          <CriteriaWheel items={rich?.criteria ?? []} centre="Your next hire" />
         </div>
       </section>
     </>
   );
   const problemsSection = (
     <>
-      {/* ── WHERE IT GOES WRONG ── the problem on the front, what the firm
-          does about it on the back, with its own article. */}
+      {/* ── WHERE IT GOES WRONG ── problem and answer, as a diff. */}
       <section className="section inv ind-diff" id="goes-wrong">
         <div className="wrap">
-          <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What goes wrong</div>
-          <h2 className="section-h2 gs ind-h-inv">Where {sector} hiring <em>goes wrong.</em></h2>
+          <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Why Rivago</div>
+          <h2 className="section-h2 gs ind-h-inv">Where {sector} hiring goes wrong, <em>and what we change.</em></h2>
           <p className="ind-lede gs">{rich?.hardLede}</p>
-          <FlipCards
-            items={(rich?.hard ?? []).map((c, k) => {
+          <DiffPanel
+            changes={(rich?.hard ?? []).map((c, k) => {
               const a = articles.find((x) => x.id === c.article);
-              return { t: c.t, icon: c.icon, line: c.d, bt: rich?.answers[k]?.t, d: rich?.answers[k]?.d ?? "", guide: a && { href: articleHref(a.id), label: `Read the guide: ${a.title}` } };
+              return { at: c.at, from: c, to: rich?.answers[k] ?? c, guide: a && { href: articleHref(a.id), label: `Read the guide: ${a.title}` } };
             })}
           />
         </div>
       </section>
     </>
   );
-  const placedSection = (
+  const pipelineSection = (
     <>
-      {/* ── PLACED ── the white sheet from /industries, holding people. */}
-      {placed.length > 0 && (
-        <section className="section lt ind-written" id="placed">
-          <div className="wrap ind-gt-in">
-            <div className="ind-gt-side">
-              <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Placed by Rivago</div>
-              <h2 className="section-h2 gs sec-h">Engineers <em>we&rsquo;ve placed.</em></h2>
-              <p className="ind-lede gs">Here are {placed.length} of the {placedTotal} {sector} people we&rsquo;ve placed, and the roles they took.</p>
-            </div>
-            <ul className="ind-gt sec-sheet gs">
-              {placed.map((x) => (
-                <li key={x.name}>
-                  <span className="sec-sheet-av" aria-hidden="true">{initials(x.name)}</span>
-                  <span><b>{x.name}</b>{x.role}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
+      <section className="section lt tk-white">
+        <div className="wrap">
+          <h2 className="section-h2 gs sec-h tk-h">How we run a <em>{sector} search.</em></h2>
+          <Pipeline steps={rich?.steps ?? []} />
+        </div>
+      </section>
     </>
   );
-  const quotesSection = (
+  const evaluateSection = (
     <>
-      {/* ── CLIENT QUOTES ── this sector's first. */}
-      <section className="section lt ind-quotes">
+      {/* ── HOW WE EVALUATE ── the seven criteria of /industries as the
+          scorecard an engineer is measured on. */}
+      <section className="section lt tk-pale">
+        <div className="wrap tk-split">
+          <div>
+            <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>How we evaluate</div>
+            <h2 className="section-h2 gs sec-h">The scorecard <em>an engineer has to pass.</em></h2>
+            {rich?.evaluate.map((t) => <p className="ind-lede gs" key={t}>{t}</p>)}
+          </div>
+          <Scorecard rows={rich?.criteria ?? []} />
+        </div>
+      </section>
+    </>
+  );
+  const quote = testimonials.find((t) => t.role.split(" ")[0].toLowerCase() === sector);
+  const proofSection = (
+    <>
+      {/* ── PROOF ── this sector's client quote beside the people placed. */}
+      <section className="section lt tk-white" id="placed">
         <div className="wrap">
-          <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Hiring manager stories</div>
-          <h2 className="section-h2 gs sec-h">In their <em>own words.</em></h2>
-          <p className="ind-lede gs">Real client feedback, shown by role and market rather than by name.</p>
-          <div className="ind-quotes-c gs"><ClientQuotes first={p.navLabel} /></div>
+          <div className="tk-proof">
+            {quote && (
+              <figure className="tk-quote gs">
+                <blockquote>{quote.quote}</blockquote>
+                <figcaption><b>{quote.name}</b>{quote.role}</figcaption>
+              </figure>
+            )}
+            {placed.length > 0 && (
+              <div className="tk-placed gs">
+                <h2>Engineers <em>we&rsquo;ve placed.</em></h2>
+                <p>{placed.length} of the {placedTotal} {sector} people we&rsquo;ve placed.</p>
+                <ul>
+                  {placed.map((x) => (
+                    <li key={x.name}><span aria-hidden="true">{initials(x.name)}</span><div><b>{x.name}</b>{x.role}</div></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
           <div className="ind-quotes-cta gs">
             <p>Tell us who you need. A partner replies within one business day.</p>
             <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
@@ -348,22 +339,11 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   const spineSection = (
     <>
       {/* ── HOW A SEARCH RUNS ── the firm-wide five stages. */}
-      <section className={`section lt sec-spine${thin ? " alt" : ""}${rich ? " left" : ""}`}>
+      <section className={`section lt sec-spine${thin ? " alt" : ""}`}>
         <div className="wrap">
-          {!rich && <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>How a search runs</div>}
-          {rich ? (
-            <>
-              {/* The firm's five stages, told as what happens for the client at
-                  each one. Why we work this way is the Why Rivago section. */}
-              <h2 className="section-h2 gs sec-h">How we run a <em>{sector} search.</em></h2>
-              <HiringTimeline steps={rich.steps.map((st, k) => ({ n: String(k + 1), t: st.t, d: st.d }))} />
-            </>
-          ) : (
-            <>
-              <h2 className="section-h2 gs sec-h">The same five stages, <em>in every practice.</em></h2>
-              <HiringTimeline steps={spine.map(([, t, d], k) => ({ n: String(k + 1), t, d }))} />
-            </>
-          )}
+          <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>How a search runs</div>
+          <h2 className="section-h2 gs sec-h">The same five stages, <em>in every practice.</em></h2>
+          <HiringTimeline steps={spine.map(([, t, d], k) => ({ n: String(k + 1), t, d }))} />
         </div>
       </section>
     </>
@@ -402,7 +382,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
 
       {/* ── HERO ── with the practice's own figures where the board has
           them; the firm's markets and offices where it does not. */}
-      <header className="page-hero inv">
+      <header className={`page-hero inv${rich ? " tk-hero" : ""}`}>
         <div className="page-hero-inner">
           <div className="crumbs">
             <Link href={routes.home}>Home</Link><span className="crumbs-sep">/</span>
@@ -447,15 +427,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
             </div>
           )}
         </div>
-        {rich && (
-          <nav className="ind-pick gs" aria-label={`${p.navLabel} roles`}>
-            <ul style={{ "--n": families.length } as CSSProperties}>
-              {families.map((f) => (
-                <li key={f.id}><a href={`#role-${f.id}`}><RoleIcon name={f.id} /><span>{f.t}</span></a></li>
-              ))}
-            </ul>
-          </nav>
-        )}
+        {rich && <ReviewPanel checks={rich.checks} last={{ t: "Interview with your team", by: "You decide" }} />}
       </header>
 
       {/* ── CLIENT MARKS ── the approved strip shared with Home and About. */}
@@ -472,11 +444,10 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       {rich ? (
         <>
           {familiesSection}
-          {evaluateSection}
           {problemsSection}
-          {spineSection}
-          {placedSection}
-          {quotesSection}
+          {pipelineSection}
+          {evaluateSection}
+          {proofSection}
           {openingsSection}
           {faqSection}
         </>
