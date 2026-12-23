@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { routes, offices, servedMarkets, sentenceList, marketsSentence, industryHref } from "@/lib/routes";
 import { practices, writtenGuarantees } from "./data";
 import { sectorExtras, sectorBlurb } from "./sector-data";
-import { JOBS, regionOf } from "@/app/view-jobs/jobs-data";
+import { JOBS } from "@/app/view-jobs/jobs-data";
 import LogoMarquee from "@/components/LogoMarquee";
 import CriteriaWheel, { type Criterion } from "@/components/CriteriaWheel";
 import FlipCards, { type FlipCard } from "@/components/FlipCards";
@@ -86,17 +86,20 @@ const differences: FlipCard[] = [
   },
 ];
 
-const MARKET_NAME: Record<string, string> = { US: "the United States", Canada: "Canada", UAE: "the UAE", India: "India" };
-const jobMarkets = sentenceList([...new Set(JOBS.map((j) => regionOf(j.c)))].map((m) => MARKET_NAME[m] || m));
 
+/* What someone hiring by industry asks. Every answer restates something the
+   site already says: the practices, What adapts above, Direct Hire (salary
+   benchmarking, confidentiality, delivery date), Employer of Record. */
+const industryNames = sentenceList(practices.map((p) => (p.id === "people" ? "people and HR" : p.navLabel.toLowerCase().replace(" & ", " and "))));
 const faq: FaqItem[] = [
+  { q: "Which industries do you recruit for, and what if ours isn\u2019t listed?", a: `Ten: ${industryNames}. If yours isn\u2019t one of them, send us the brief anyway. If it is a search we can run well, a partner takes it on. If it isn\u2019t, you will hear that on the first call.` },
+  { q: "Why does it matter that a recruiter knows our industry?", a: "Because the same job title means different things. What counts as proof, how pay is built, where the people work now and what makes a search fail all change with the industry. A recruiter who doesn\u2019t know that sends you people who match the CV and not the job." },
+  { q: "Can you tell us what a role should pay in our industry?", a: "Yes. Retained searches include salary benchmarking. On every other search we settle how pay compares in your industry at the brief, so the offer doesn\u2019t miss at the end." },
+  { q: "We\u2019re building a team in a new country. Can you help?", a: `Yes. We recruit in ${marketsSentence()}. If you don\u2019t have a company set up there yet, we can employ the person for you as Employer of Record, and handle the contract, payroll and tax.` },
+  { q: "Can you run a search without our name on it?", a: "Yes. We sign an NDA on request, approach people directly, and keep your name out of the search until you choose to share it. It is common when a senior person is being replaced." },
+  { q: "How long will it take?", a: "It depends on the role and the industry. We agree a delivery date with you when we take the brief. If it has to move, you hear it from us early." },
   { q: "What does it cost?", a: costAnswer },
   { q: "What happens if a hire doesn\u2019t work out?", a: guaranteeAnswer },
-  { q: "What if my industry isn\u2019t listed?", a: "Send us the brief anyway. If it is a search we can run well, a partner takes it on. If it isn\u2019t, you will hear that on the first call." },
-  { q: "Which countries do you cover?", a: `We recruit into ${marketsSentence()}. The roles open on our job board today are in ${jobMarkets}.` },
-  { q: "Do you hire for contract roles as well as permanent ones?", a: "Yes: contract, contract-to-hire and direct hire, in every industry on our job board. Every listing says which it is." },
-  { q: "How do I start a search?", a: "Submit a brief from this page. A partner who recruits in your industry reads it and replies within one business day." },
-  { q: "I\u2019m looking for a job. Where do I go?", a: "Open your industry above to see its live roles, then send us your CV from the Search Jobs page and tell us which role it is. There is no charge to candidates." },
 ];
 const faqJsonLd = {
   "@context": "https://schema.org",
