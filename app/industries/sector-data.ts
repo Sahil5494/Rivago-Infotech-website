@@ -25,7 +25,9 @@
 /* `rich` turns on the longer sector page: why hiring in the sector is hard,
    why Rivago, and the search stages reworded for the sector. Written only
    from what the site already says or what the board shows — no figures that
-   were not counted, no claim about technical testing, speed or guarantees.
+   were not counted, no claim about speed or guarantees. The firm confirmed
+   on 23 December 2026 that engineers complete a coding task, marked by a
+   senior engineer, before a client meets them.
    Each "hard" card links to the firm's own article on that problem. */
 export type SectorCard = { t: string; d: string; article?: string };
 export type SectorRich = {
@@ -41,7 +43,14 @@ export type SectorRich = {
   leadership: string[];
   /* One answer per `hard` card, in the same order. */
   answers: { t: string; d: string }[];
-  steps: { t: string; d: string }[];
+  /* How candidates are evaluated: what every one is asked, then one question
+     per role family with what a strong answer shows. The firm confirmed on
+     23 December 2026 that these are the questions it asks. */
+  evaluate: { title: string; lede: string; rows: { role: string; ask: string; good: string }[] };
+  /* `mark` highlights a step and says why it matters. */
+  steps: { t: string; d: string; mark?: string }[];
+  /* What a company hiring in this sector asks first; the terms follow. */
+  faq: { q: string; a: string }[];
 };
 
 export const sectorExtras: Record<string, {
@@ -62,22 +71,22 @@ export const sectorExtras: Record<string, {
       hard: [
         {
           t: "The best engineers aren\u2019t looking",
-          d: "Strong engineers are usually employed and not on job boards. A posting reaches the people applying to everything, not the ones you want to hire.",
+          d: "Strong engineers already have jobs. A posting mostly reaches people who are applying to everything.",
           article: "anti-portal",
         },
         {
           t: "A CV lists tools, not depth",
-          d: "A keyword match finds anyone who has touched a technology. Telling a year of exposure from owning it in production takes a conversation about what they actually built.",
+          d: "A keyword match finds anyone who has touched a tool, not the people who ran it in production.",
           article: "skills-based-hiring",
         },
         {
           t: "Slow loops lose people",
-          d: "Good engineers rarely have one process running. Every extra round is another week for a faster offer to land first.",
+          d: "Good engineers rarely have one process running. Every extra round gives a faster offer time to land.",
           article: "interview-rounds",
         },
         {
           t: "The wrong engagement type",
-          d: "Hire permanently for a six-month project, or on contract for a core role, and the right people won\u2019t take the call. The market shrinks before the search starts.",
+          d: "Hire permanently for a six-month project, or on contract for a core role, and the right people say no before the search starts.",
           article: "contract-vs-permanent",
         },
       ],
@@ -95,16 +104,33 @@ export const sectorExtras: Record<string, {
       /* "We settle it first" was confirmed by the firm on 21 December 2026. */
       answers: [
         { t: "We go to them", d: "Your partner builds the longlist from their own network and the teams working on the same stack, not from a job-board pull." },
-        { t: "We ask what they built", d: "Every candidate is screened against a scorecard you agreed, on what they have built and owned." },
+        { t: "We ask, then we test", d: "We screen every candidate on what they have built and owned. Engineers also complete a coding task before you meet them." },
         { t: "We keep it moving", d: "We schedule the interviews and collect feedback after every round, so a good candidate isn\u2019t left waiting." },
         { t: "We settle it first", d: "Contract, contract-to-hire or permanent is decided with you at the brief, by the same partner who runs the search." },
       ],
+      evaluate: {
+        title: "an engineer.",
+        lede: "We ask every engineer what they built, which part was theirs, and whether they ran it in production. Then we ask about the hard part of their own job.",
+        rows: [
+          { role: "Full-stack & backend", ask: "What broke as more people used it, and how did you fix it?", good: "They can explain the cause, the fix, and what they gave up to get it." },
+          { role: "Data & analytics", ask: "How did you know the numbers were right?", good: "They checked the data itself, not only that the pipeline ran." },
+          { role: "ML & AI", ask: "What happened after the model went live?", good: "They followed how it did with real users, not only in testing." },
+          { role: "DevOps, SRE & cloud", ask: "Tell us about an outage you handled.", good: "They know what they did first, and what they changed so it wouldn\u2019t happen again." },
+          { role: "Security", ask: "Which risk did you fix first, and why?", good: "They weigh the risk to the business, not only the list of alerts." },
+          { role: "QA & test automation", ask: "What did you decide not to automate?", good: "They test what matters most, and can say why the rest can wait." },
+        ],
+      },
       steps: [
         { t: "Agree the scorecard", d: "You and your partner agree the stack, the level and the must-haves before the search starts." },
-        { t: "Build the longlist", d: "Your partner approaches engineers who fit, including people who aren\u2019t applying for jobs." },
-        { t: "See early profiles", d: "You see the first profiles early. If the brief is off, we correct it then." },
-        { t: "Meet the shortlist", d: "You meet the engineers who passed the scorecard. We handle the scheduling." },
+        { t: "Build the longlist", d: "Your partner approaches engineers who fit. You see the first profiles early, so the brief can be corrected." },
+        { t: "Coding task", d: "Every engineer completes one before you meet them. You don\u2019t spend time on people who can\u2019t build.", mark: "Reviewed by a senior engineer" },
+        { t: "Meet the shortlist", d: "You meet the engineers who passed. We handle the scheduling and gather feedback after every round." },
         { t: "Offer to start date", d: "We handle the offer and any counter-offer, through to the day they start." },
+      ],
+      faq: [
+        { q: "What do we actually get for each role?", a: "Three to five candidates, not thirty. Each one is screened against a scorecard you signed off, and comes with written notes on why we recommend them. If the first shortlist isn\u2019t right, we correct the brief and go again instead of sending more CVs." },
+        { q: "Can you hire a whole team, not just one engineer?", a: "Yes. For a project, we can set up and run a contract team for you, with one contract and one point of contact. For steady hiring at volume, a dedicated team can work under your brand and in your own hiring system." },
+        { q: "Who owns the code they write?", a: "A permanent hire is your employee, so your own contract covers it. If we employ someone for you as Employer of Record, ownership passes to your company through the employment contract and the service agreement." },
       ],
     },
     title: { top: "Engineers who build,", em: "not CVs that match." },

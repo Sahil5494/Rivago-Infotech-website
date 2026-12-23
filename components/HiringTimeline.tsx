@@ -15,7 +15,8 @@ import { useEffect, useRef, type CSSProperties } from "react";
  * rail. Resting state is fully visible; .anim is added only after the first
  * measurement, and reduced motion skips it. */
 
-export type HireStep = { n: string; t: string; d: string; time?: string };
+/* `mark` lifts one step out of the row, with a ticked line saying why. */
+export type HireStep = { n: string; t: string; d: string; time?: string; mark?: string };
 
 const Clock = () => (
   <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -88,12 +89,18 @@ export default function HiringTimeline({ steps }: { steps: HireStep[] }) {
       </div>
       <ol className="pth-steps">
         {steps.map((s) => (
-          <li className="pth-step" key={s.n}>
+          <li className={`pth-step${s.mark ? " mark" : ""}`} key={s.n}>
             <div className="pth-node" aria-hidden="true">{s.n.padStart(2, "0")}</div>
             <div className="pth-body">
               <div className="pth-eyb">Step {s.n.padStart(2, "0")}</div>
               <h3 className="pth-h">{s.t}</h3>
               <p className="pth-d">{s.d}</p>
+              {s.mark && (
+                <p className="pth-mark">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor" /><path d="M4.8 8.2l2.1 2.1 4.2-4.4" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  {s.mark}
+                </p>
+              )}
               {s.time && (
                 <div className="pth-get">
                   <span className="pth-get-ico"><Clock /></span>

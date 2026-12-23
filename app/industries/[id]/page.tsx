@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { routes, industryHref, articleHref, servedMarkets, offices, sentenceList, marketsSentence } from "@/lib/routes";
+import { routes, industryHref, articleHref, servedMarkets, offices, sentenceList } from "@/lib/routes";
 import { practices, spine } from "../data";
 import { sectorExtras } from "../sector-data";
 import { JOBS, placeLabel, regionOf } from "@/app/view-jobs/jobs-data";
 import { articles } from "@/app/resources/data";
 import { placements } from "@/lib/placements";
 import LogoMarquee from "@/components/LogoMarquee";
+import { testimonials } from "@/lib/testimonials";
 import PlacedRail from "@/app/search-jobs/PlacedRail";
 import Faq, { type FaqItem } from "@/components/Faq";
 import HiringTimeline from "@/components/HiringTimeline";
@@ -26,8 +27,8 @@ import { costAnswer, guaranteeAnswer } from "@/lib/terms";
  * roles (core first, then leadership), latest openings, placed candidates,
  * how a search runs, FAQ, closing brief CTA, and a slim row of links to
  * the other practices. A practice with `rich` content (technology so far)
- * runs longer: hero, marks, why the hiring is hard, why Rivago, roles, its
- * own search stages, placed, openings, FAQ, CTA. "What we put in writing" is not repeated here; it
+ * runs longer: hero, marks, roles, problems with our answers, how we
+ * evaluate, its own search stages, quote and placed people, FAQ, CTA. "What we put in writing" is not repeated here; it
  * stays on the hub. */
 export const dynamicParams = false;
 
@@ -133,34 +134,17 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
     },
   ];
 
-  /* Sectors with a full page have already shown their roles and counts by the
-     time they reach the FAQ, so theirs answers what an employer asks next,
-     then candidates. Fee, guarantee and contract terms repeat what the home
-     page and the service pages publish: change them there and here together. */
-  const employerFaq: FaqItem[] = [
-    {
-      q: "What does it cost?",
-      a: costAnswer,
-    },
-    {
-      q: "What happens if a hire doesn\u2019t work out?",
-      a: guaranteeAnswer,
-    },
-    {
-      q: "Who employs the contractors?",
-      a: "We do. For contract roles we run payroll, tax and worker classification. If you may want to keep someone permanently, those terms are agreed before the contract starts.",
-    },
-    {
-      q: `Where can you hire ${sector} people?`,
-      a: `We recruit into ${marketsSentence()}, for remote, hybrid and on-site roles.`,
-    },
-    {
-      q: "How do I start a search?",
-      a: `Submit a brief from this page. A partner in our ${sector} practice reads it and replies within one business day.`,
-    },
-  ];
-  const isCandidateQ = (f: FaqItem) => /^I\u2019m a candidate|sponsor visas/.test(f.q);
-  const faq = extra.rich ? [...employerFaq, ...generalFaq.filter(isCandidateQ)] : generalFaq;
+  /* A full page's FAQ is what a company asks before it signs: the sector's own
+     questions (sector-data), then the terms, which repeat the home page and
+     the service pages. Applying and visas are answered on Search Jobs. */
+  const faq: FaqItem[] = extra.rich
+    ? [
+        ...extra.rich.faq,
+        { q: "Who employs the contractors and handles compliance?", a: "We do. We hold the contract with each contractor we place, and run their payroll, tax and worker classification. If you may want to keep someone permanently, those terms are agreed before the contract starts." },
+        { q: "What does it cost?", a: costAnswer },
+        { q: "What happens if a hire doesn\u2019t work out?", a: guaranteeAnswer },
+      ]
+    : generalFaq;
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -220,54 +204,54 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       </section>
     </>
   );
-  const hardSection = (
+  const problemsSection = (
     <>
-      {/* ── WHY IT'S HARD ── the problem, in four cards, each linked to the
-          firm's own article on it. */}
-      <section className="section lt sec-hard">
+      {/* ── PROBLEMS AND ANSWERS ── one card each: what goes wrong, what the
+          firm does about it, and its own article. */}
+      <section className="section sec-why inv" id="why-rivago">
         <div className="wrap">
-          <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>The problem</div>
-          <h2 className="section-h2 gs sec-h">Where {sector} hiring <em>goes wrong.</em></h2>
-          <p className="sec-hard-lede gs">{rich?.hardLede}</p>
-          <div className="sec-hard-grid">
-            {rich?.hard.map((c) => {
+          <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>Why Rivago</div>
+          <h2 className="section-h2 gs sec-h-inv">Where {sector} hiring goes wrong, <em>and what we do.</em></h2>
+          <p className="sec-why-lede gs">{rich?.hardLede}</p>
+          <div className="sec-why-grid">
+            {rich?.hard.map((c, k) => {
               const a = c.article ? articles.find((x) => x.id === c.article) : undefined;
+              const ans = rich.answers[k];
               return (
-                <div className="sec-hard-card gs" key={c.t}>
-                  <h3 className="sec-hard-t">{c.t}</h3>
-                  <p className="sec-hard-d">{c.d}</p>
-                  {a && <Link className="sec-hard-link" href={articleHref(a.id)} aria-label={`Read the guide: ${a.title}`}>Read the guide <Arrow /></Link>}
+                <div className="sec-why-card gs" key={c.t}>
+                  <h3 className="sec-why-p">{c.t}</h3>
+                  <p className="sec-why-pd">{c.d}</p>
+                  {ans && <div className="sec-why-a"><h4 className="sec-why-t">{ans.t}</h4><p className="sec-why-d">{ans.d}</p></div>}
+                  {a && <Link className="sec-why-g" href={articleHref(a.id)} aria-label={`Read the guide: ${a.title}`}>Read the guide <Arrow /></Link>}
                 </div>
               );
             })}
           </div>
-          <a className="sec-hard-next gs" href="#why-rivago">Here&rsquo;s how we handle each one <span aria-hidden="true">↓</span></a>
         </div>
       </section>
     </>
   );
-  const whySection = (
+  const evaluateSection = rich && (
     <>
-      {/* ── WHY RIVAGO ── one answer per problem above, in the same order,
-          each headed by the problem it answers. */}
-      <section className="section sec-why inv" id="why-rivago">
+      {/* ── HOW WE EVALUATE ── one question per role and what a strong answer
+          shows. A real table; on phones each row becomes a block. */}
+      <section className="section lt sec-eval" id="how-we-evaluate">
         <div className="wrap">
-          <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>Why Rivago</div>
-          <h2 className="section-h2 gs sec-h-inv">Four problems, <em>four answers.</em></h2>
-          <div className="sec-why-grid">
-            {rich?.answers.map((c, k) => (
-              <div className="sec-why-card gs" key={c.t}>
-                <p className="sec-why-q">{rich.hard[k]?.t}</p>
-                <h3 className="sec-why-t">{c.t}</h3>
-                <p className="sec-why-d">{c.d}</p>
-              </div>
-            ))}
-          </div>
-          {placed.length > 0 && (
-            <a className="sec-why-proof gs" href="#placed">
-              <b>{placedTotal} {sector} people placed.</b> <span>See {placed.length} of them <span aria-hidden="true">↓</span></span>
-            </a>
-          )}
+          <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>How we evaluate</div>
+          <h2 className="section-h2 gs sec-h">How we evaluate <em>{rich.evaluate.title}</em></h2>
+          <p className="sec-eval-lede gs">{rich.evaluate.lede}</p>
+          <table className="sec-eval-t gs">
+            <thead><tr><th scope="col">Role</th><th scope="col">What we ask</th><th scope="col">What a strong answer shows</th></tr></thead>
+            <tbody>
+              {rich.evaluate.rows.map((r) => (
+                <tr key={r.role}>
+                  <th scope="row">{r.role}</th>
+                  <td className="sec-eval-q">&ldquo;{r.ask}&rdquo;</td>
+                  <td className="sec-eval-g"><span className="sec-eval-l">A strong answer</span>{r.good}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
     </>
@@ -331,6 +315,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       )}
     </>
   );
+  const quote = testimonials.find((t) => t.role.split(" ")[0].toLowerCase() === sector);
   const placedSection = (
     <>
       {/* ── PLACED ── real placements from lib/placements.ts, all in view
@@ -338,12 +323,22 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       {placed.length > 0 && (
         <section className="sj-placed sec-placed inv" id="placed">
           <div className="sj-in">
+            {quote && (
+              <figure className="sec-quote gs">
+                <blockquote>{quote.quote}</blockquote>
+                <figcaption><b>{quote.name}</b>{quote.role}</figcaption>
+              </figure>
+            )}
             <div className="sj-placed-head">
-              <div className="eyb">Placed by Rivago</div>
+              {!quote && <div className="eyb">Placed by Rivago</div>}
               <h2>Engineers <em>we&rsquo;ve placed.</em></h2>
-              <p className="lede">Real people, and the roles we placed them in.</p>
+              <p className="lede">{placed.length} of the {placedTotal} {sector} people we&rsquo;ve placed, and the roles they took.</p>
             </div>
             <PlacedRail people={placed} />
+            <div className="sec-proof-cta gs">
+              <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
+              <p>A partner replies within one business day.</p>
+            </div>
           </div>
         </section>
       )}
@@ -360,7 +355,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
               {/* The firm's five stages, told as what happens for the client at
                   each one. Why we work this way is the Why Rivago section. */}
               <h2 className="section-h2 gs sec-h">How we run a <em>{sector} search.</em></h2>
-              <HiringTimeline steps={rich.steps.map((st, k) => ({ n: String(k + 1), t: st.t, d: st.d }))} />
+              <HiringTimeline steps={rich.steps.map((st, k) => ({ n: String(k + 1), ...st }))} />
             </>
           ) : (
             <>
@@ -381,7 +376,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
           <div className="sj-faq-side">
             <div className="eyebrow ew-light gs">{p.navLabel} FAQ</div>
             <h2 className="section-h2 gs">Questions about <em>{sector} hiring.</em></h2>
-            <p className="sj-faq-lede gs">{rich ? "For hiring teams first, then candidates." : "For hiring teams and candidates alike."}</p>
+            <p className="sj-faq-lede gs">{rich ? "What companies ask before they sign." : "For hiring teams and candidates alike."}</p>
             {rich && (
               <div className="sj-faq-more gs">
                 <span className="sj-faq-more-t">Have another question?</span>
@@ -464,12 +459,11 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
           order. */}
       {rich ? (
         <>
-          {hardSection}
-          {whySection}
           {familiesSection}
+          {problemsSection}
+          {evaluateSection}
           {spineSection}
           {placedSection}
-          {openingsSection}
           {faqSection}
         </>
       ) : (

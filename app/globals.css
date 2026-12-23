@@ -888,6 +888,11 @@ body.theme-dark-nav #nav .btn-cta:focus-visible{outline-color:#3DFF87}
 .pth-step.in .pth-eyb{color:var(--accent-inv)}
 .pth-h{font-size:var(--fz9);font-weight:500;letter-spacing:-.02em;line-height:1.2;color:var(--text-inv-1);margin:0 0 10px}
 .pth-d{font-size:var(--fz5);color:var(--text-inv-2);line-height:1.66;margin:0 auto;max-width:30ch}
+/* A marked step: its text sits on a tinted panel. */
+.pth-step.mark .pth-body{margin:-14px -16px 0;padding:14px 16px 18px;border-radius:16px;background:#FFFFFF;border:1px solid var(--accent-inv)}
+@media(max-width:760px){.pth-step.mark .pth-body{margin:-10px 0 0 -6px}}
+.pth-mark{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;font-size:var(--fz3);font-weight:500;line-height:1.4;color:var(--accent-inv)}
+.pth-mark svg{flex:none;margin-top:1px}
 .pth-get{display:inline-flex;align-items:center;gap:8px;margin-top:15px;padding:7px 14px;border:1px solid var(--rule-inv-1);border-radius:999px;background:rgba(14,92,60,.06);font-size:var(--fz1);line-height:1.1}
 .pth-get-ico{display:inline-flex;color:var(--accent-inv)}
 .pth-get b{font-weight:500;color:var(--text-inv-1)}
@@ -4041,6 +4046,45 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .sec-hard-link:focus-visible{outline:2px solid var(--accent-inv);outline-offset:3px;border-radius:4px}
 .sec-why{background:var(--surface-2)}
 .sec-h-inv{color:var(--text-1);max-width:760px;margin:18px 0 0}
+.sec-why-lede{font-size:var(--fz6);color:var(--text-2);line-height:1.7;max-width:58ch;margin:18px 0 0}
+.sec-why-card{display:flex;flex-direction:column}
+.sec-why-p{margin:0 0 8px;font-size:var(--fz6);font-weight:500;letter-spacing:-.012em;line-height:1.35;color:var(--text-1)}
+.sec-why-pd{margin:0 0 22px;font-size:var(--fz4);line-height:1.62;color:var(--text-3)}
+.sec-why-a{margin-top:auto;padding-top:20px;border-top:1px solid var(--rule-1);min-height:178px}
+.sec-why-g{display:inline-flex;align-items:center;gap:7px;min-height:32px;margin-top:16px;font-size:var(--fz3);font-weight:500;color:var(--text-1);text-decoration:none}
+.sec-why-g:hover{color:var(--accent)}
+.sec-why-g:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media(max-width:1000px){.sec-why-a{min-height:0}}
+/* Proof on a full sector page: the client's words, the people, the button. */
+/* How we evaluate: a ruled table, stacked on phones. */
+.section.lt.sec-eval{background:#fff}
+.sec-eval-lede{font-size:var(--fz6);color:var(--text-2);line-height:1.7;max-width:62ch;margin:18px 0 0}
+.sec-eval-t{width:100%;margin-top:44px;border-collapse:collapse;table-layout:fixed;text-align:left}
+.sec-eval-t thead th{padding:0 28px 14px 0;font-size:var(--fz3);font-weight:500;color:var(--text-3);border-bottom:1px solid var(--accent)}
+.sec-eval-t thead th:first-child{width:23%}.sec-eval-t thead th:nth-child(2){width:39%}
+.sec-eval-t tbody th,.sec-eval-t td{padding:22px 28px 22px 0;vertical-align:baseline;border-bottom:1px solid var(--rule-1);line-height:1.5;text-wrap:balance}
+.sec-eval-t tbody th{font-size:var(--fz5);font-weight:500;color:var(--text-1)}
+.sec-eval-q{font-size:var(--fz6);font-weight:500;letter-spacing:-.012em;color:var(--accent)}
+.sec-eval-g{font-size:var(--fz5);color:var(--text-2)}
+.sec-eval-l{display:none}
+@media(max-width:720px){
+  .sec-eval-t{margin-top:28px;border-top:1px solid var(--accent)}
+  .sec-eval-t,.sec-eval-t tbody,.sec-eval-t tr,.sec-eval-t tbody th,.sec-eval-t td{display:block}
+  .sec-eval-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sec-eval-t tr{padding:20px 0;border-bottom:1px solid var(--rule-1)}
+  .sec-eval-t tbody th,.sec-eval-t td{padding:0;border:0}
+  .sec-eval-t tbody th{font-size:var(--fz4);color:var(--text-3)}
+  .sec-eval-q{margin:6px 0 8px}
+  .sec-eval-l{display:block;font-size:var(--fz3);color:var(--text-3);margin-bottom:2px}
+}
+.sec-quote{max-width:900px;margin:0 auto 64px;padding-bottom:60px;border-bottom:1px solid var(--rule-1);text-align:center}
+.sec-quote blockquote{margin:0;font-size:var(--fz11);font-weight:400;letter-spacing:-.022em;line-height:1.36;color:var(--text-1);text-wrap:balance}
+.sec-quote blockquote::before{content:'\201C'}.sec-quote blockquote::after{content:'\201D'}
+.sec-quote figcaption{margin-top:22px;font-size:var(--fz3);color:var(--text-3)}
+.sec-quote figcaption b{display:block;margin-bottom:3px;font-size:var(--fz5);font-weight:500;color:var(--text-1)}
+.sec-proof-cta{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:44px}
+.sec-proof-cta p{margin:0;font-size:var(--fz4);color:var(--text-2)}
+@media(max-width:640px){.sec-quote{margin-bottom:44px;padding-bottom:40px}.sec-quote blockquote{font-size:var(--fz9)}}
 .sec-why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
 .sec-why-card{background:var(--surface-3);border:1px solid var(--rule-1);border-radius:20px;padding:28px 26px 26px}
 .sec-why-q{font-size:var(--fz3);color:var(--text-3);line-height:1.45;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--rule-1)}
