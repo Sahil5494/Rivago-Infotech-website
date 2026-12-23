@@ -11,6 +11,7 @@ import LogoMarquee from "@/components/LogoMarquee";
 import { testimonials } from "@/lib/testimonials";
 import PlacedRail from "@/app/search-jobs/PlacedRail";
 import Faq, { type FaqItem } from "@/components/Faq";
+import CriteriaWheel from "@/components/CriteriaWheel";
 import HiringTimeline from "@/components/HiringTimeline";
 import { ogBase } from "@/lib/og";
 import { costAnswer, guaranteeAnswer } from "@/lib/terms";
@@ -233,25 +234,17 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   );
   const evaluateSection = rich && (
     <>
-      {/* ── HOW WE EVALUATE ── one question per role and what a strong answer
-          shows. A real table; on phones each row becomes a block. */}
-      <section className="section lt sec-eval" id="how-we-evaluate">
-        <div className="wrap">
-          <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>How we evaluate</div>
-          <h2 className="section-h2 gs sec-h">How we evaluate <em>{rich.evaluate.title}</em></h2>
-          <p className="sec-eval-lede gs">{rich.evaluate.lede}</p>
-          <table className="sec-eval-t gs">
-            <thead><tr><th scope="col">Role</th><th scope="col">What we ask</th><th scope="col">What a strong answer shows</th></tr></thead>
-            <tbody>
-              {rich.evaluate.rows.map((r) => (
-                <tr key={r.role}>
-                  <th scope="row">{r.role}</th>
-                  <td className="sec-eval-q">&ldquo;{r.ask}&rdquo;</td>
-                  <td className="sec-eval-g"><span className="sec-eval-l">A strong answer</span>{r.good}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      {/* ── HOW WE EVALUATE ── the Industries page's circle, in this
+          sector's words. */}
+      <section className="section lt ind-eval" id="how-we-evaluate">
+        <div className="wrap ind-eval-in">
+          <div className="ind-eval-txt">
+            <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>How we evaluate</div>
+            <h2 className="section-h2 gs sec-h">How we evaluate <em>{rich.evaluate.title}</em></h2>
+            {rich.evaluate.lede.map((t) => <p className="ind-lede gs" key={t}>{t}</p>)}
+            <a className="ind-eval-go gs" href="#how-a-search-runs">See how a search runs <span aria-hidden="true">&darr;</span></a>
+          </div>
+          <CriteriaWheel items={rich.evaluate.items} centre={rich.evaluate.centre} />
         </div>
       </section>
     </>
@@ -347,7 +340,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   const spineSection = (
     <>
       {/* ── HOW A SEARCH RUNS ── the firm-wide five stages. */}
-      <section className={`section lt sec-spine${thin || rich ? " alt" : ""}${rich ? " left" : ""}`}>
+      <section className={`section lt sec-spine${thin ? " alt" : ""}${rich ? " left" : ""}`} id="how-a-search-runs">
         <div className="wrap">
           <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>How a search runs</div>
           {rich ? (

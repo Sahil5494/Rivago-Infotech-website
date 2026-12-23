@@ -1,3 +1,5 @@
+import type { Criterion } from "@/components/CriteriaWheel";
+
 /* What the per-sector pages (/industries/[id]) add to the practice data in
    ./data.ts. Kept in its own file so the /industries hub, whose data and
    layout the client asked to keep as they were, is untouched by it.
@@ -43,10 +45,10 @@ export type SectorRich = {
   leadership: string[];
   /* One answer per `hard` card, in the same order. */
   answers: { t: string; d: string }[];
-  /* How candidates are evaluated: what every one is asked, then one question
-     per role family with what a strong answer shows. The firm confirmed on
-     23 December 2026 that these are the questions it asks. */
-  evaluate: { title: string; lede: string; rows: { role: string; ask: string; good: string }[] };
+  /* The seven criteria from the Industries page, in the same order, worded
+     for this sector. Built only from what the firm has confirmed: the coding
+     task and its reviewer, and the questions it asks engineers. */
+  evaluate: { title: string; centre: string; lede: string[]; items: Criterion[] };
   /* `mark` highlights a step and says why it matters. */
   steps: { t: string; d: string; mark?: string }[];
   /* What a company hiring in this sector asks first; the terms follow. */
@@ -110,14 +112,19 @@ export const sectorExtras: Record<string, {
       ],
       evaluate: {
         title: "an engineer.",
-        lede: "We ask every engineer what they built, which part was theirs, and whether they ran it in production. Then we ask about the hard part of their own job.",
-        rows: [
-          { role: "Full-stack & backend", ask: "What broke as more people used it, and how did you fix it?", good: "They can explain the cause, the fix, and what they gave up to get it." },
-          { role: "Data & analytics", ask: "How did you know the numbers were right?", good: "They checked the data itself, not only that the pipeline ran." },
-          { role: "ML & AI", ask: "What happened after the model went live?", good: "They followed how it did with real users, not only in testing." },
-          { role: "DevOps, SRE & cloud", ask: "Tell us about an outage you handled.", good: "They know what they did first, and what they changed so it wouldn\u2019t happen again." },
-          { role: "Security", ask: "Which risk did you fix first, and why?", good: "They weigh the risk to the business, not only the list of alerts." },
-          { role: "QA & test automation", ask: "What did you decide not to automate?", good: "They test what matters most, and can say why the rest can wait." },
+        centre: "Your next engineer",
+        lede: [
+          "We look at the same seven things in every industry. For engineers, we want to know what they built, which part was theirs, and whether they ran it in production.",
+          "We also ask about the hard part of their own job: an outage they handled, a model after it went live, or what they chose not to automate.",
+        ],
+        items: [
+          { t: "Technical competency", d: "A coding task, reviewed by a senior engineer before you meet them.", icon: "checklist" },
+          { t: "Industry experience", d: "What they\u2019ve run in production, and how close it is to yours.", icon: "briefcase" },
+          { t: "Business understanding", d: "Which risk they fixed first, and why it mattered to the business.", icon: "chart" },
+          { t: "Career progression", d: "What they built in each role, and which part was theirs.", icon: "steps" },
+          { t: "Leadership capability", d: "How they\u2019ve led engineers or projects, where the role calls for it.", icon: "flag" },
+          { t: "Communication skills", d: "How clearly they explain what broke and how they fixed it.", icon: "speech" },
+          { t: "Organisational fit", d: "How they like to work, and how your engineers work.", icon: "overlap" },
         ],
       },
       steps: [
