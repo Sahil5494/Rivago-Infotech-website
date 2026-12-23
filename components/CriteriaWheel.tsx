@@ -28,7 +28,7 @@ const ICONS = {
   overlap: <><circle cx="8" cy="11" r="5.2" {...P} /><circle cx="14" cy="11" r="5.2" {...P} /></>,
 };
 
-const Icon = ({ name }: { name: keyof typeof ICONS }) => <svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true">{ICONS[name]}</svg>;
+export const CriterionIcon = ({ name }: { name: keyof typeof ICONS }) => <svg width="24" height="24" viewBox="0 0 22 22" aria-hidden="true">{ICONS[name]}</svg>;
 
 export default function CriteriaWheel({ items, centre }: { items: Criterion[]; centre: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -67,12 +67,12 @@ export default function CriteriaWheel({ items, centre }: { items: Criterion[]; c
       <div className="cw-ring" aria-hidden="true">
         <svg className="cw-ring-line" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" pathLength="1" /></svg>
         <span className="cw-mid">{centre}</span>
-        {items.map((c, i) => <span className={`cw-node${on === i ? " on" : ""}`} style={at(i)} key={c.t} {...point(i)}><Icon name={c.icon} /></span>)}
+        {items.map((c, i) => <span className={`cw-node${on === i ? " on" : ""}`} style={at(i)} key={c.t} {...point(i)}><CriterionIcon name={c.icon} /></span>)}
       </div>
       <ul className="cw-list">
         {items.map((c, i) => (
           <li className={`cw-l ${side(i)}${on === i ? " on" : ""}`} style={at(i)} key={c.t} {...point(i)}>
-            <span className="cw-l-i"><Icon name={c.icon} /></span>
+            <span className="cw-l-i"><CriterionIcon name={c.icon} /></span>
             <div>
               <h3 className="cw-t">{c.t}</h3>
               <p className="cw-d">{c.d}</p>

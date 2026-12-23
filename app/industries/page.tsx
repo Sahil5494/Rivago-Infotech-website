@@ -5,7 +5,7 @@ import { practices, writtenGuarantees } from "./data";
 import { sectorExtras, sectorBlurb } from "./sector-data";
 import { JOBS, regionOf } from "@/app/view-jobs/jobs-data";
 import LogoMarquee from "@/components/LogoMarquee";
-import CriteriaWheel, { type Criterion } from "@/components/CriteriaWheel";
+import CriteriaWheel, { CriterionIcon, type Criterion } from "@/components/CriteriaWheel";
 import IndustrySlider from "@/components/IndustrySlider";
 import Faq, { type FaqItem } from "@/components/Faq";
 import { ogBase } from "@/lib/og";
@@ -57,15 +57,17 @@ const criteria: Criterion[] = [
   { t: "Organisational fit", d: "How they like to work, and how your team works.", icon: "overlap" },
 ];
 
-/* The part that is not. Each line restates that practice's own copy in
-   ./data.ts or its sector page. Finance, supply and people have no row until
-   the firm says what it checks differently there; aerospace waits on the
-   security-clearance question. */
-const differences: { id: string; what: string; why: string }[] = [
-  { id: "technology", what: "What they\u2019ve built and owned", why: "A CV lists tools. It doesn\u2019t say who ran them in production." },
-  { id: "healthcare", what: "Licences and credentials", why: "They shape the timeline as much as the search does, so we raise them at the brief, not at the offer." },
-  { id: "legal", what: "Confidentiality", why: "Some searches run before the person in the seat knows about them." },
-  { id: "sales", what: "Whether they beat the number", why: "Plenty of r\u00e9sum\u00e9s say \u201c100% to plan\u201d. We ask what the plan was." },
+/* Where the benchmark moves: a line any CV might carry, and what gets asked
+   about it. The CV lines are examples, not anyone's. `of` names the dimension
+   on the circle above. Technology and Sales restate those practices' own copy;
+   Healthcare and Legal were drafted for the firm to confirm (December 2026).
+   Confidentiality, which stood here for Legal, is about how a search is run
+   and not how a candidate is judged: it belongs on the Legal page. */
+const differences: { id: string; of: string; says: string; ask: string }[] = [
+  { id: "technology", of: "Technical competency", says: "Kubernetes, AWS, Terraform", ask: "Who ran it in production?" },
+  { id: "healthcare", of: "Industry experience", says: "Registered Nurse, 10 years", ask: "Is the licence current, and valid where the job is?" },
+  { id: "legal", of: "Leadership capability", says: "Advised on major deals", ask: "Which did they lead, and which did they support?" },
+  { id: "sales", of: "Business understanding", says: "100% to plan", ask: "What was the plan?" },
 ];
 
 const MARKET_NAME: Record<string, string> = { US: "the United States", Canada: "Canada", UAE: "the UAE", India: "India" };
@@ -150,15 +152,20 @@ export default function IndustriesPage() {
         <div className="wrap">
           <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What adapts</div>
           <h2 className="section-h2 gs ind-h-inv">What changes <em>between industries.</em></h2>
-          <p className="ind-lede gs">Four examples of where the benchmark moves, and why.</p>
-          <ul className="ind-diffs">
-            {differences.map((x) => (
-              <li className="ind-diff-row gs" key={x.id}>
-                <Link className="ind-diff-n" href={industryHref(x.id)}>{nameOf(x.id)}</Link>
-                <h3 className="ind-diff-w">{x.what}</h3>
-                <p className="ind-diff-y">{x.why}</p>
-              </li>
-            ))}
+          <p className="ind-lede gs">Every CV makes claims. What we ask next depends on the industry.</p>
+          <ul className="ind-asks">
+            {differences.map((x) => {
+              const dim = criteria.find((c) => c.t === x.of);
+              return (
+                <li className="ind-ask gs" key={x.id}>
+                  <h3 className="ind-ask-n">{nameOf(x.id)}</h3>
+                  <p className="ind-ask-of">{dim && <CriterionIcon name={dim.icon} />}{x.of}</p>
+                  <p className="ind-ask-cv"><span>The CV says</span>&ldquo;{x.says}&rdquo;</p>
+                  <p className="ind-ask-q"><span>We ask</span>{x.ask}</p>
+                  <Link className="ind-ask-go" href={industryHref(x.id)}>How we hire in {nameOf(x.id).toLowerCase()} <Arrow /></Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
