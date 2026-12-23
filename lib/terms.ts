@@ -1,5 +1,5 @@
-/* Answers about terms that more than one page's FAQ gives. Kept once, so two
-   pages cannot promise different things. They restate the home page's FAQ and
+/* Answers about terms for the sector pages' FAQs. Kept once, so two pages
+   cannot promise different things. They restate the home page's FAQ and
    the service pages; change those with these. */
 
 export const costAnswer =
