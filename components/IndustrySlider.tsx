@@ -25,7 +25,8 @@ import IndustryIcon from "./IndustryIcon";
  * The first three columns are repeated after the last so the loop has no seam.
  * Once the row comes to rest on a repeat it jumps back to the original. */
 
-export type IndustryCard = { id: string; name: string; blurb: string; href: string; open: number };
+/* `icon` replaces the industry icon; `id` is the card's #anchor. */
+export type IndustryCard = { id: string; name: string; blurb: string; href: string; open: number; icon?: React.ReactNode };
 
 const ROWS = 2;
 const REPEATS = 3 * ROWS;
@@ -34,7 +35,7 @@ const Arrow = ({ back }: { back?: boolean }) => (
   <svg className="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style={back ? { transform: "rotate(180deg)" } : undefined}><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 
-export default function IndustrySlider({ items, children }: { items: IndustryCard[]; children: React.ReactNode }) {
+export default function IndustrySlider({ items, noun = "industries", children }: { items: IndustryCard[]; noun?: string; children: React.ReactNode }) {
   const railRef = useRef<HTMLUListElement>(null);
   const target = useRef<number | null>(null);
   const [page, setPage] = useState({ at: 0, of: 2 });
@@ -152,7 +153,7 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
     return (
     <li key={repeat ? `${x.id}-again` : x.id} id={repeat ? undefined : x.id} className={[repeat && "again", a.cls].filter(Boolean).join(" ") || undefined} style={a.style} aria-hidden={repeat || undefined}>
       <Link className="ind-c" href={x.href} tabIndex={repeat ? -1 : undefined}>
-        <span className="ind-c-i"><IndustryIcon name={x.id} /></span>
+        <span className="ind-c-i">{x.icon ?? <IndustryIcon name={x.id} />}</span>
         <h3 className="ind-c-t">{x.name}</h3>
         <p className="ind-c-d">{x.blurb}</p>
         <span className="ind-c-go">{x.open > 0 ? `${x.open} open role${x.open === 1 ? "" : "s"}` : "Roles we fill"} <Arrow /></span>
@@ -171,13 +172,13 @@ export default function IndustrySlider({ items, children }: { items: IndustryCar
     >
       <div className="ind-s-head">
         <div>{children}</div>
-        <div className="ind-s-ctl" role="group" aria-label="Industry slider">
+        <div className="ind-s-ctl" role="group" aria-label={`Move through the ${noun}`}>
           <span className="ind-s-n" aria-hidden="true">{page.at + 1} / {page.of}</span>
           <button type="button" className="ind-s-btn ind-s-pause" onClick={toggle} aria-label={stopped ? "Start automatic sliding" : "Pause automatic sliding"}>
             <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">{stopped ? <path d="M3 1.5v9l7-4.5z" /> : <path d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z" />}</svg>
           </button>
-          <button type="button" className="ind-s-btn" onClick={() => take(-1)} aria-label="Previous industries"><Arrow back /></button>
-          <button type="button" className="ind-s-btn" onClick={() => take(1)} aria-label="Next industries">
+          <button type="button" className="ind-s-btn" onClick={() => take(-1)} aria-label={`Previous ${noun}`}><Arrow back /></button>
+          <button type="button" className="ind-s-btn" onClick={() => take(1)} aria-label={`Next ${noun}`}>
             {!stopped && (
               <svg key={turn.n} className={`ind-s-ring${hover || focus || !seen ? " held" : ""}`} viewBox="0 0 46 46" aria-hidden="true">
                 <circle cx="23" cy="23" r="22" pathLength="1" onAnimationEnd={auto} />
