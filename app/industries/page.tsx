@@ -5,7 +5,8 @@ import { practices, writtenGuarantees } from "./data";
 import { sectorExtras, sectorBlurb } from "./sector-data";
 import { JOBS, regionOf } from "@/app/view-jobs/jobs-data";
 import LogoMarquee from "@/components/LogoMarquee";
-import CriteriaWheel, { CriterionIcon, type Criterion } from "@/components/CriteriaWheel";
+import CriteriaWheel, { type Criterion } from "@/components/CriteriaWheel";
+import FlipCards, { type FlipCard } from "@/components/FlipCards";
 import IndustrySlider from "@/components/IndustrySlider";
 import Faq, { type FaqItem } from "@/components/Faq";
 import { ogBase } from "@/lib/og";
@@ -57,47 +58,15 @@ const criteria: Criterion[] = [
   { t: "Organisational fit", d: "How they like to work, and how your team works.", icon: "overlap" },
 ];
 
-/* The part that is not the same: four things that move with the industry,
-   each shown in two of them. The examples restate what the site already says
-   — the practices in ./data.ts, the Technology page, how the job board quotes
-   pay — so nothing here is a new claim. */
-const differences: { t: string; d: string; icon: Criterion["icon"]; eg: [string, string][] }[] = [
-  {
-    t: "What counts as proof",
-    d: "The same skill is shown in different ways.",
-    icon: "checklist",
-    eg: [
-      ["technology", "What they\u2019ve built, and who ran it in production."],
-      ["healthcare", "Licences and credentials, raised at the brief and not at the offer."],
-    ],
-  },
-  {
-    t: "How pay is built",
-    d: "Compare it the wrong way and the offer misses.",
-    icon: "pay",
-    eg: [
-      ["sales", "Base plus commission, so we compare on-target earnings."],
-      ["technology", "Contract work is priced by the hour or day, permanent roles by salary."],
-    ],
-  },
-  {
-    t: "Where the people are",
-    d: "Who you can reach depends on who employs them now.",
-    icon: "pool",
-    eg: [
-      ["telecom", "Inside the operators, and inside the suppliers who build for them."],
-      ["automotive", "Carmakers and their suppliers, and now the new mobility companies."],
-    ],
-  },
-  {
-    t: "What loses the hire",
-    d: "Good searches fail for different reasons.",
-    icon: "risk",
-    eg: [
-      ["technology", "A slow process. A faster offer arrives first."],
-      ["legal", "Word getting out before the person in the seat knows."],
-    ],
-  },
+/* The part that is not the same: four things that move with the industry.
+   The examples restate what the site already says — the practices in
+   ./data.ts, the Technology page, how the job board quotes pay — so nothing
+   here is a new claim. */
+const differences: FlipCard[] = [
+  { t: "What counts as proof", icon: "checklist", d: "The same skill is shown in different ways. In technology it\u2019s what someone has built, and whether they ran it in production. In healthcare it starts with licences and credentials, which we raise at the brief, not at the offer." },
+  { t: "How pay is built", icon: "pay", d: "Compare it the wrong way and the offer misses. Sales pay is base plus commission, so we compare on-target earnings. Technology contracts are priced by the hour or day, and permanent roles by salary." },
+  { t: "Where the people are", icon: "pool", d: "Who you can reach depends on who employs them now. In telecom that means the operators and the suppliers who build for them. In automotive it\u2019s carmakers, their suppliers and the new mobility companies." },
+  { t: "What loses the hire", icon: "risk", d: "Good searches fail for different reasons. In technology, a slow process loses people to a faster offer. In legal, the risk is word getting out before the person in the seat knows the search is running." },
 ];
 
 const MARKET_NAME: Record<string, string> = { US: "the United States", Canada: "Canada", UAE: "the UAE", India: "India" };
@@ -117,7 +86,6 @@ const faqJsonLd = {
 };
 
 export default function IndustriesPage() {
-  const nameOf = (id: string) => practices.find((p) => p.id === id)?.navLabel ?? id;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
@@ -183,21 +151,7 @@ export default function IndustriesPage() {
           <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>What adapts</div>
           <h2 className="section-h2 gs ind-h-inv">What changes <em>between industries.</em></h2>
           <p className="ind-lede gs">The framework holds. These four things move with the industry, so we settle them with you at the brief.</p>
-          <ul className="ind-moves">
-            {differences.map((x) => (
-              <li className="ind-move gs" key={x.t}>
-                <span className="ind-move-i"><CriterionIcon name={x.icon} /></span>
-                <h3 className="ind-move-t">{x.t}</h3>
-                <p className="ind-move-d">{x.d}</p>
-                {x.eg.map(([id, line]) => (
-                  <div className="ind-move-eg" key={id}>
-                    <Link href={industryHref(id)}>{nameOf(id)}</Link>
-                    <p>{line}</p>
-                  </div>
-                ))}
-              </li>
-            ))}
-          </ul>
+          <FlipCards items={differences} />
         </div>
       </section>
 
