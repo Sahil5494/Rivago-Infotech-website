@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { CriterionIcon, type Criterion } from "./CriteriaWheel";
 
-/* Cards that turn over: the title on the front, its lines on the back.
+/* Cards that turn over: the title and its point on the front, the
+ * detail on the back.
  *
  * A mouse turns a card by being over it — that is CSS alone. A tap, or Enter
  * on the title, turns it and turns it back, one card at a time; a mouse click
@@ -14,7 +15,7 @@ import { CriterionIcon, type Criterion } from "./CriteriaWheel";
  * flicker. Both faces share one grid cell, so a card is as tall as its
  * longer face. With reduced motion the faces cross-fade instead. */
 
-export type FlipCard = { t: string; d: string; icon: Criterion["icon"] };
+export type FlipCard = { t: string; line: string; d: string; icon: Criterion["icon"] };
 
 export default function FlipCards({ items }: { items: FlipCard[] }) {
   const [on, setOn] = useState<number | null>(null);
@@ -35,7 +36,10 @@ export default function FlipCards({ items }: { items: FlipCard[] }) {
                 <CriterionIcon name={x.icon} />
                 <svg className="fl-turn" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
               </span>
-              <h3 className="fl-t"><button type="button" aria-expanded={on === i} aria-controls={`fl-${i}`}>{x.t}</button></h3>
+              <div>
+                <h3 className="fl-t"><button type="button" aria-expanded={on === i} aria-controls={`fl-${i}`}>{x.t}</button></h3>
+                <p className="fl-l">{x.line}</p>
+              </div>
             </div>
             <div className="fl-b" id={`fl-${i}`}>
               <p className="fl-bt" aria-hidden="true">{x.t}</p>

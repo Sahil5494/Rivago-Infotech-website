@@ -10,6 +10,7 @@ import FlipCards, { type FlipCard } from "@/components/FlipCards";
 import IndustrySlider from "@/components/IndustrySlider";
 import Faq, { type FaqItem } from "@/components/Faq";
 import { ogBase } from "@/lib/og";
+import { costAnswer, guaranteeAnswer } from "@/lib/terms";
 
 /* The index of the ten sector pages. It used to explain every practice in
  * full, a tall section each; those now have pages of their own, so this one
@@ -63,16 +64,34 @@ const criteria: Criterion[] = [
    ./data.ts, the Technology page, how the job board quotes pay — so nothing
    here is a new claim. */
 const differences: FlipCard[] = [
-  { t: "What counts as proof", icon: "checklist", d: "The same skill is shown in different ways. In technology it\u2019s what someone has built, and whether they ran it in production. In healthcare it starts with licences and credentials, which we raise at the brief, not at the offer." },
-  { t: "How pay is built", icon: "pay", d: "Compare it the wrong way and the offer misses. Sales pay is base plus commission, so we compare on-target earnings. Technology contracts are priced by the hour or day, and permanent roles by salary." },
-  { t: "Where the people are", icon: "pool", d: "Who you can reach depends on who employs them now. In telecom that means the operators and the suppliers who build for them. In automotive it\u2019s carmakers, their suppliers and the new mobility companies." },
-  { t: "What loses the hire", icon: "risk", d: "Good searches fail for different reasons. In technology, a slow process loses people to a faster offer. In legal, the risk is word getting out before the person in the seat knows the search is running." },
+  {
+    t: "What counts as proof", icon: "checklist",
+    line: "The same skill is shown in different ways.",
+    d: "In technology it\u2019s what someone has built, and whether they ran it in production. In healthcare it starts with licences and credentials, which we raise at the brief, not at the offer. In sales it\u2019s the number, and what the plan was.",
+  },
+  {
+    t: "How pay is built", icon: "pay",
+    line: "Compare it the wrong way and the offer misses.",
+    d: "Sales pay is base plus commission, so we compare on-target earnings. Technology contracts are priced by the hour or day, and permanent roles by salary. A wrong comparison often shows up only when the offer is turned down.",
+  },
+  {
+    t: "Where the people are", icon: "pool",
+    line: "Who you can reach depends on who employs them now.",
+    d: "In telecom that means the operators and the suppliers who build for them. In automotive it\u2019s carmakers, their suppliers and the new mobility companies. Many aren\u2019t applying anywhere, so your partner approaches them directly.",
+  },
+  {
+    t: "What loses the hire", icon: "risk",
+    line: "Good searches fail for different reasons.",
+    d: "In technology, a slow process loses people to a faster offer, so we schedule the interviews and gather feedback after every round. In legal, the risk is word getting out before the person in the seat knows the search is running.",
+  },
 ];
 
 const MARKET_NAME: Record<string, string> = { US: "the United States", Canada: "Canada", UAE: "the UAE", India: "India" };
 const jobMarkets = sentenceList([...new Set(JOBS.map((j) => regionOf(j.c)))].map((m) => MARKET_NAME[m] || m));
 
 const faq: FaqItem[] = [
+  { q: "What does it cost?", a: costAnswer },
+  { q: "What happens if a hire doesn\u2019t work out?", a: guaranteeAnswer },
   { q: "What if my industry isn\u2019t listed?", a: "Send us the brief anyway. If it is a search we can run well, a partner takes it on. If it isn\u2019t, you will hear that on the first call." },
   { q: "Which countries do you cover?", a: `We recruit into ${marketsSentence()}. The roles open on our job board today are in ${jobMarkets}.` },
   { q: "Do you hire for contract roles as well as permanent ones?", a: "Yes: contract, contract-to-hire and direct hire, in every industry on our job board. Every listing says which it is." },
@@ -179,20 +198,12 @@ export default function IndustriesPage() {
       </section>
 
       {/* FAQ — about the firm across industries; each sector page has its own. */}
-      <section className="faq-sec sj-faq sec-faq alt">
-        <div className="sj-in sj-faq-grid">
-          <div className="sj-faq-side">
-            <div className="eyebrow ew-light gs">FAQ</div>
-            <h2 className="section-h2 gs">Before you <em>send a brief.</em></h2>
-            <p className="sj-faq-lede gs">Each industry&rsquo;s page answers its own questions too.</p>
-            <div className="sj-faq-more gs">
-              <span className="sj-faq-more-t">Have another question?</span>
-              <span className="sj-faq-more-d">Email us at <a className="sj-faq-mail" href="mailto:questions@rivagoinfotech.com">questions@rivagoinfotech.com</a>.</span>
-            </div>
-          </div>
-          <div className="sj-faq-list">
-            <Faq items={faq} />
-          </div>
+      <section className="section lt ind-faq">
+        <div className="ind-faq-in">
+          <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>FAQ</div>
+          <h2 className="section-h2 gs">Before you <em>send a brief.</em></h2>
+          <Faq items={faq} />
+          <p className="ind-faq-more gs">Have another question? Email <a href="mailto:questions@rivagoinfotech.com">questions@rivagoinfotech.com</a>.</p>
         </div>
       </section>
 

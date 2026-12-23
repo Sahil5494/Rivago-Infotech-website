@@ -12,6 +12,7 @@ import PlacedRail from "@/app/search-jobs/PlacedRail";
 import Faq, { type FaqItem } from "@/components/Faq";
 import HiringTimeline from "@/components/HiringTimeline";
 import { ogBase } from "@/lib/og";
+import { costAnswer, guaranteeAnswer } from "@/lib/terms";
 
 /* One page per practice, built at compile time from the same data as the
  * /industries hub — the practice's own copy and roles, its live roles on
@@ -139,11 +140,11 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   const employerFaq: FaqItem[] = [
     {
       q: "What does it cost?",
-      a: "It depends on how you hire. For permanent roles you pay a fee when someone starts. Executive search is retained. Contract work is billed for the time worked. The number is agreed before any work begins.",
+      a: costAnswer,
     },
     {
       q: "What happens if a hire doesn\u2019t work out?",
-      a: "Permanent placements carry a 90-day replacement guarantee, and retained searches up to twelve months. It covers resignation and dismissal for performance. It does not cover redundancy, a cancelled role or a material change to the job, and those exclusions are written into the agreement.",
+      a: guaranteeAnswer,
     },
     {
       q: "Who employs the contractors?",
