@@ -89,13 +89,13 @@ const differences: FlipCard[] = [
 /* What a business asks before it signs: scope, who does what, risk, off-limits
    and confidentiality. Each answer restates a service page — Direct Hire
    (shortlist, agencies, confidentiality), RPO (volume, countries, brand),
-   Contract Staffing (misclassification), Executive Search and Hire Talent
+   Contract Staffing (who employs contractors), Executive Search and Hire Talent
    (off-limits) — so change them there and here together. */
 const faq: FaqItem[] = [
   { q: "What do we actually get for each role?", a: "Three to five candidates, not thirty. Each one is screened against a scorecard you signed off, and comes with written notes on why we recommend them. If the first shortlist isn\u2019t right, we correct the brief and go again instead of sending more CVs." },
   { q: "Can you work alongside our HR team and other agencies?", a: "Yes. Your HR team keeps every hiring decision. We can work exclusively or next to other agencies, and if sharing a role makes it harder to fill, we will tell you." },
   { q: "Can you handle high volumes, or several countries at once?", a: `Yes. From roughly fifty hires a year, a dedicated team usually works out better than separate searches. It works under your brand and in your own hiring system, and one contract can cover ${marketsSentence()}.` },
-  { q: "Who carries the legal risk on contractors?", a: "We do. We are the legal employer for every contractor we place, so we hold the contract, run payroll and tax, and carry employer liability insurance. If a contractor is wrongly classified, we indemnify you." },
+  { q: "Who employs the contractors and handles compliance?", a: "We do. We hold the contract with each contractor we place, and run their payroll, tax and worker classification. Who is responsible for what is set out in the agreement before anyone starts." },
   { q: "Will you approach our own employees?", a: "We agree an off-limits list with you before any sourcing starts. On executive search, the agreement also says we won\u2019t source from your organisation during the engagement and for an agreed period afterwards." },
   { q: "Can you keep a search confidential?", a: "Yes. We sign an NDA on request, approach people directly, and keep your name out of the search until you choose to share it." },
 ];
