@@ -218,27 +218,56 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   );
   const problemsSection = (
     <>
-      {/* ── PROBLEMS AND ANSWERS ── one card each: what goes wrong, what the
-          firm does about it, and its own article. */}
-      <section className="section sec-why inv" id="why-rivago">
+      {/* ── PROBLEMS AND ANSWERS ── one panel, read across: what goes wrong on
+          the white side, what the firm does on the green side. Then why
+          Rivago, as one card. */}
+      <section className="section lt why">
         <div className="wrap">
-          <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>Why Rivago</div>
-          <h2 className="section-h2 gs sec-h-inv">Where {sector} hiring goes wrong, <em>and what we do.</em></h2>
-          <p className="sec-why-lede gs">{rich?.hardLede}</p>
-          <div className="sec-why-grid">
-            {rich?.hard.map((c, k) => {
-              const a = c.article ? articles.find((x) => x.id === c.article) : undefined;
-              const ans = rich.answers[k];
-              return (
-                <div className="sec-why-card gs" key={c.t}>
-                  <h3 className="sec-why-p">{c.t}</h3>
-                  <p className="sec-why-pd">{c.d}</p>
-                  {ans && <div className="sec-why-a"><h4 className="sec-why-t">{ans.t}</h4><p className="sec-why-d">{ans.d}</p></div>}
-                  {a && <Link className="sec-why-g" href={articleHref(a.id)} aria-label={`Read the guide: ${a.title}`}>Read the guide <Arrow /></Link>}
-                </div>
-              );
-            })}
+          <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Common problems</div>
+          <h2 className="section-h2 gs sec-h">Where {sector} hiring goes wrong, <em>and what we do.</em></h2>
+          <p className="ind-lede gs">{rich?.hardLede}</p>
+          <div className="why-panel gs">
+            <div className="why-heads" aria-hidden="true"><span>What goes wrong</span><span>What we do</span></div>
+            <ul className="why-rows">
+              {rich?.hard.map((c, k) => {
+                const a = c.article ? articles.find((x) => x.id === c.article) : undefined;
+                const ans = rich.answers[k];
+                return (
+                  <li className="why-row" key={c.t}>
+                    <div className="why-bad">
+                      <span className="why-l">What goes wrong</span>
+                      <h3>{c.t}</h3>
+                      <p>{c.d}</p>
+                      {a && <Link className="why-g" href={articleHref(a.id)} aria-label={`Read the guide: ${a.title}`}>Read the guide <Arrow /></Link>}
+                    </div>
+                    <div className="why-good">
+                      <span className="why-l">What we do</span>
+                      <span className="why-go" aria-hidden="true"><Arrow /></span>
+                      <h4>{ans.t}</h4>
+                      <p>{ans.d}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
+          {rich && (
+            <div className="why-card gs" id="why-rivago">
+              <div>
+                <p className="why-card-l">Why Rivago</p>
+                <h3>{rich.why.t}</h3>
+                <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
+              </div>
+              <ul>
+                {rich.why.points.map(([t, d]) => (
+                  <li key={t}>
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="currentColor" strokeWidth="1.4" /><path d="M7 11.3l2.7 2.7L15 8.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    <div><b>{t}</b><span>{d}</span></div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
     </>
@@ -247,7 +276,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
     <>
       {/* ── HOW WE EVALUATE ── the Industries page's circle, in this
           sector's words. */}
-      <section className="section lt ind-eval" id="how-we-evaluate">
+      <section className="section lt ind-eval sec-eval" id="how-we-evaluate">
         <div className="wrap ind-eval-in">
           <div className="ind-eval-txt">
             <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>How we evaluate</div>
@@ -351,7 +380,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   const spineSection = (
     <>
       {/* ── HOW A SEARCH RUNS ── the firm-wide five stages. */}
-      <section className={`section lt sec-spine${thin ? " alt" : ""}${rich ? " left" : ""}`} id="how-a-search-runs">
+      <section className={`section lt sec-spine${thin || rich ? " alt" : ""}${rich ? " left" : ""}`} id="how-a-search-runs">
         <div className="wrap">
           <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>How a search runs</div>
           {rich ? (

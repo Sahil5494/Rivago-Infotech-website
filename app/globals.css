@@ -4037,28 +4037,62 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
   .sec-others{padding:22px 20px}
     }
 
-/* Longer sector pages: why it's hard (light cards) and why Rivago (dark,
-   led by a counted figure). */
-.sec-hard{background:#FFFFFF}
-.sec-hard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
-.sec-hard-card{display:flex;flex-direction:column;background:var(--surface-1);border:1px solid var(--rule-inv-1);border-radius:20px;padding:28px 26px 24px}
-.sec-hard-t{font-size:var(--fz6);font-weight:500;color:var(--text-inv-1);letter-spacing:-.012em;line-height:1.3;margin:0 0 10px;text-wrap:balance}
-.sec-hard-d{font-size:var(--fz4);color:var(--text-inv-2);line-height:1.66;margin:0 0 18px}
-.sec-hard-link{margin-top:auto;display:inline-flex;align-items:flex-start;gap:6px;padding-top:14px;border-top:1px solid var(--rule-inv-1);font-size:var(--fz2);font-weight:500;line-height:1.45;color:var(--accent-inv);text-decoration:none}
-.sec-hard-link .arrow{flex-shrink:0;margin-top:3px;transition:transform .2s var(--ease)}
-.sec-hard-link:hover .arrow{transform:translateX(3px)}
-.sec-hard-link:focus-visible{outline:2px solid var(--accent-inv);outline-offset:3px;border-radius:4px}
-.sec-why{background:var(--surface-2)}
 .sec-h-inv{color:var(--text-1);max-width:760px;margin:18px 0 0}
-.sec-why-lede{font-size:var(--fz6);color:var(--text-2);line-height:1.7;max-width:58ch;margin:18px 0 0}
-.sec-why-card{display:flex;flex-direction:column}
-.sec-why-p{margin:0 0 8px;font-size:var(--fz6);font-weight:500;letter-spacing:-.012em;line-height:1.35;color:var(--text-1)}
-.sec-why-pd{margin:0 0 22px;font-size:var(--fz4);line-height:1.62;color:var(--text-3)}
-.sec-why-a{margin-top:auto;padding-top:20px;border-top:1px solid var(--rule-1);min-height:178px}
-.sec-why-g{display:inline-flex;align-items:center;gap:7px;min-height:32px;margin-top:16px;font-size:var(--fz3);font-weight:500;color:var(--text-1);text-decoration:none}
-.sec-why-g:hover{color:var(--accent)}
-.sec-why-g:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-@media(max-width:1000px){.sec-why-a{min-height:0}}
+/* What goes wrong | what we do: one panel read across, the seam marked by an
+   arrow on each row; then the Why Rivago card. On phones each pair is a card. */
+.why{background:var(--surface-1);border-top:1px solid var(--rule-inv-1)}
+.why-panel{margin-top:44px;border-radius:22px;overflow:hidden;border:1px solid var(--rule-inv-1);background:linear-gradient(90deg,#FFFFFF 50%,#0A1A0C 50%)}
+.why-heads{display:grid;grid-template-columns:1fr 1fr;font-size:var(--fz4);font-weight:500}
+.why-heads span{padding:20px 44px;color:var(--text-inv-2);border-bottom:1px solid var(--rule-inv-1)}
+.why-heads span+span{padding-left:60px;color:#3DFF87;border-color:rgba(240,244,240,.14)}
+.why-rows{list-style:none;margin:0;padding:0}
+.why-row{display:grid;grid-template-columns:1fr 1fr}
+.why-bad,.why-good{position:relative;padding:24px 44px}
+.why-good{padding-left:60px;color:#F0F4F0}
+.why-row+.why-row .why-bad{border-top:1px solid var(--rule-inv-1)}
+.why-row+.why-row .why-good{border-top:1px solid rgba(240,244,240,.14)}
+.why-row :is(h3,h4){margin:0 0 8px;font-size:var(--fz7);font-weight:500;letter-spacing:-.014em;line-height:1.3}
+.why-bad h3{color:var(--text-inv-1)}.why-good h4{color:#3DFF87}
+.why-row p{margin:0;font-size:var(--fz4);line-height:1.62;max-width:52ch;color:var(--text-inv-2)}
+.why-good p{color:#D5E2D8}
+.why-l{display:none}
+.why-g{display:inline-flex;align-items:center;gap:7px;min-height:32px;margin-top:8px;font-size:var(--fz3);font-weight:500;color:var(--accent-inv);text-decoration:none}
+.why-g:hover{text-decoration:underline;text-underline-offset:4px}
+.why-g:focus-visible{outline:2px solid var(--accent-inv);outline-offset:3px;border-radius:4px}
+.why-go{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#3DFF87;color:#0A1A0C;box-shadow:0 0 0 6px #0A1A0C}
+.why-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center;margin-top:20px;padding:44px;border-radius:22px;background:#0E5C3C;color:#FFFFFF}
+.why-card-l{margin:0 0 12px;font-size:var(--fz4);font-weight:500;color:#BFF5D6}
+.why-card h3{margin:0 0 28px;font-size:var(--fz11);font-weight:500;letter-spacing:-.022em;line-height:1.22;text-wrap:balance}
+.why-card ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.why-card li{display:grid;grid-template-columns:22px 1fr;gap:16px}
+.why-card li svg{color:#3DFF87;margin-top:1px}
+.why-card b{display:block;font-size:var(--fz6);font-weight:500;line-height:1.35}
+.why-card li span{display:block;margin-top:3px;font-size:var(--fz4);line-height:1.55;color:#DDF0E6;text-wrap:pretty}
+.why-card .btn-prim,.why-card .btn-prim:hover{background:#3DFF87;color:#0A1A0C}
+.why-card .btn:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+@media(max-width:1000px){
+  .why-bad,.why-heads span{padding-left:28px;padding-right:36px}
+  .why-good,.why-heads span+span{padding-left:44px;padding-right:28px}
+  .why-card{grid-template-columns:1fr;gap:32px;padding:36px 32px}
+}
+@media(max-width:700px){
+  .why-panel{margin-top:28px;background:none;border:0;border-radius:0;overflow:visible}
+  .why-heads{display:none}
+  .why-rows{display:grid;gap:14px}
+  .why-row{grid-template-columns:1fr;border:1px solid var(--rule-inv-1);border-radius:18px;overflow:hidden}
+  .why-bad{padding:18px 20px 20px;background:#FFFFFF}
+  .why-good{padding:20px;background:#0A1A0C}
+  .why-bad p,.why-good .why-l{display:none}
+  .why-row h3{margin-bottom:0}.why-g{margin-top:4px}
+  .why-row+.why-row :is(.why-bad,.why-good){border-top:0}
+  .why-bad .why-l{display:block;margin-bottom:4px;font-size:var(--fz3);font-weight:500;color:var(--text-inv-3)}
+  .why-go{left:auto;right:20px;top:0;width:36px;height:36px;transform:translateY(-50%) rotate(90deg);box-shadow:none}
+  .why-card{padding:28px 20px;margin-top:14px}
+  .why-card h3{font-size:var(--fz9)}
+}
+/* The evaluation circle sits on white here, so its breaks in the ring do too. */
+.ind-eval.sec-eval{background:#FFFFFF}
+.ind-eval.sec-eval .cw-node{box-shadow:0 0 0 8px #FFFFFF}
 /* Proof on a full sector page: the client's words, the people, the button. */
 .sec-quote{max-width:900px;margin:0 auto 64px;padding-bottom:60px;border-bottom:1px solid var(--rule-1);text-align:center}
 .sec-quote blockquote{margin:0;font-size:var(--fz11);font-weight:400;letter-spacing:-.022em;line-height:1.36;color:var(--text-1);text-wrap:balance}
@@ -4068,35 +4102,11 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .sec-proof-cta{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:44px}
 .sec-proof-cta p{margin:0;font-size:var(--fz4);color:var(--text-2)}
 @media(max-width:640px){.sec-quote{margin-bottom:44px;padding-bottom:40px}.sec-quote blockquote{font-size:var(--fz9)}}
-.sec-why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
-.sec-why-card{background:var(--surface-3);border:1px solid var(--rule-1);border-radius:20px;padding:28px 26px 26px}
-.sec-why-q{font-size:var(--fz3);color:var(--text-3);line-height:1.45;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--rule-1)}
-.sec-why-t{font-size:var(--fz8);font-weight:500;letter-spacing:-.016em;line-height:1.25;color:var(--accent);margin:0 0 10px}
-.sec-why-proof{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;margin-top:28px;font-size:var(--fz5);color:var(--text-1);text-decoration:none}
-.sec-why-proof b{font-weight:500}
-.sec-why-proof>span{color:var(--accent)}
-.sec-why-proof:hover>span{text-decoration:underline;text-underline-offset:4px}
-.sec-why-proof:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.sec-why-d{font-size:var(--fz4);color:var(--text-2);line-height:1.66;margin:0}
-@media(max-width:1000px){.sec-hard-grid,.sec-why-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){
-  .sec-hard-grid,.sec-why-grid{grid-template-columns:1fr;gap:12px;margin-top:32px}
-  .sec-hard-card,.sec-why-card{padding:24px 22px 22px}
-}
 
 /* The note under a sector hero's figures: they are counted from the board. */
 .sec-meta-note{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font-size:var(--fz1);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
 .sec-live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(61,255,135,.14)}
-.sec-hard-lede{font-size:var(--fz6);color:var(--text-inv-2);line-height:1.7;max-width:58ch;margin:18px 0 0}
-.sec-hard-next{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:28px;font-size:var(--fz4);font-weight:500;color:var(--accent-inv);text-decoration:none}
-.sec-hard-next:hover{text-decoration:underline;text-underline-offset:4px}
-.sec-hard-next:focus-visible{outline:2px solid var(--accent-inv);outline-offset:3px;border-radius:4px}
 /* Phones: a swipe row, as on About's refusals; stacked, the four cards ran ~1,300px. */
-@media(max-width:640px){
-  .sec-hard-grid{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px -20px 0;padding:0 20px 8px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
-  .sec-hard-grid::-webkit-scrollbar{display:none}
-  .sec-hard-card{flex:0 0 84%;scroll-snap-align:start}
-}
 
 /* ── /industries ─────────────────────────────────────────────────────────
    The index of the sector pages. Hero, client marks, timeline and FAQ are
@@ -4368,11 +4378,6 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
   .ind-c-t{font-size:var(--fz6);margin:0}
   .ind-c-d{display:none}
   .ind-c-go{margin:0 0 0 auto;white-space:nowrap}
-}
-@media(max-width:640px){
-  .sec-why-grid{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px -20px 0;padding:0 20px 8px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
-  .sec-why-grid::-webkit-scrollbar{display:none}
-  .sec-why-card{flex:0 0 84%;scroll-snap-align:start}
 }
 /* Role families: four across; on phones a tight list, count on the right. */
 .sec-fams{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}

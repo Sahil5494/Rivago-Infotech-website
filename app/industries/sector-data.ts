@@ -44,6 +44,9 @@ export type SectorRich = {
      for this sector. Built only from what the firm has confirmed: the coding
      task and its reviewer, and the questions it asks engineers. */
   evaluate: { title: string; centre: string; lede: string[]; items: Criterion[] };
+  /* The one-card summary under them. Each point repeats something the site
+     already says elsewhere: the footer, the FAQ, the reply time. */
+  why: { t: string; points: [string, string][] };
   /* `mark` highlights a step and says why it matters. */
   steps: { t: string; d: string; mark?: string }[];
   /* What a company hiring in this sector asks first; the terms follow. */
@@ -95,6 +98,14 @@ export const sectorExtras: Record<string, {
         { t: "We keep it moving", d: "We schedule the interviews and collect feedback after every round, so a good candidate isn\u2019t left waiting." },
         { t: "We settle it first", d: "Contract, contract-to-hire or permanent is decided with you at the brief, by the same partner who runs the search." },
       ],
+      why: {
+        t: "One partner runs your search, from the brief to the signed offer.",
+        points: [
+          ["A short list, not a pile of CVs", "Three to five candidates, each with written notes on why we recommend them."],
+          ["We carry the contractor paperwork", "We hold the contract and run payroll, tax and worker classification."],
+          ["A reply within one business day", "It comes from the partner who will run your search."],
+        ],
+      },
       evaluate: {
         title: "an engineer.",
         centre: "Your next engineer",
