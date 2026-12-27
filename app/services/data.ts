@@ -19,24 +19,7 @@
  * `engagementModels`. The firm's real figures live in `firm` in
  * lib/routes.ts — one copy, supplied by the client.
  *
- * What is left is the two exports the page actually reads. */
-
-// Plotted on the rotating globe in the Global Delivery section. lat/lon are
-// real coordinates — the globe projects them onto the sphere, so they must
-// stay accurate rather than being nudged for visual balance.
-//
-// Four points, three of them offices (see `offices` in lib/routes.ts) and
-// Dubai a served market with no address. The globe shows coverage, not
-// premises, so Dubai belongs here and deliberately does NOT appear in the
-// footer, the contact page or the LocalBusiness schema.
-export type GdHub = { name: string; sub: string; lat: number; lon: number; hq?: boolean };
-
-export const gdHubs: GdHub[] = [
-  { name: "Delaware", sub: "GLOBAL HQ", lat: 39.7, lon: -75.5, hq: true },
-  { name: "Ontario", sub: "CANADA", lat: 43.4, lon: -80.3 },
-  { name: "Dubai", sub: "UAE", lat: 25.2, lon: 55.3 },
-  { name: "Pune", sub: "INDIA", lat: 18.5, lon: 73.8 },
-];
+ * What is left is the industry grid the service pages read. */
 
 // The industry grid shared by the service sub-pages via
 // _components/shared.tsx → IndustriesGrid2Section.

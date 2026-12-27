@@ -1,23 +1,18 @@
-/* eslint-disable @next/next/no-img-element -- local article pictures, sized by CSS */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { routes, firm, offices, numberWord, marketsSentence, industryHref, articleHref } from "@/lib/routes";
+import { routes, firm } from "@/lib/routes";
 import { costAnswer, guaranteeAnswer } from "@/lib/terms";
 import { ogBase } from "@/lib/og";
-import { practices } from "@/app/industries/data";
-import { articles } from "@/app/resources/data";
 import { testimonials } from "@/lib/testimonials";
 import Faq, { type FaqItem } from "@/components/Faq";
 import LogoMarquee from "@/components/LogoMarquee";
 import ProcessTimeline, { type TimelineStep } from "@/components/ProcessTimeline";
-import RoleIcon from "@/components/RoleIcon";
-import GlobeCanvas from "./_components/GlobeCanvas";
-import ServiceFinder, { type Need } from "./ServiceFinder";
+import ServiceExplorer, { type Service } from "./ServiceExplorer";
 
-/* The Services hub. Its own layout, on purpose: the firm asked for it to look
- * different from the industry pages. It is built round one question, "which
- * service do I need?": a finder in the hero, how long each kind of hire
- * lasts, then the seven with their terms.
+/* The Services hub, in the order the firm set on 27 December 2026: top with
+ * three choices, where to start, the services, why Rivago, how we evaluate,
+ * how it works, explore each service, FAQ. Its layout is its own, on purpose:
+ * the firm asked for it to look different from the industry pages.
  *
  * Every term here repeats that service's own page. Change them together. */
 
@@ -33,41 +28,47 @@ export const metadata: Metadata = {
   openGraph: { ...ogBase, type: "website", siteName: "Rivago Infotech", title, description, url: routes.services },
 };
 
-/* `d` describes it. `who`, `pay` and `safe` are its terms: whose
-   payroll the person is on, what the client is billed, and what
-   happens when it doesn't work out. */
-const services: { t: string; d: string; icon: string; href: string; who: string; pay: string; safe: string }[] = [
-  { t: "Direct hire", d: "Permanent people for your own team, at any level.", icon: "recruit", href: routes.directHire, who: "Yours", pay: "A fee when someone starts", safe: "90-day replacement guarantee" },
-  { t: "Contract & contract-to-hire", d: "Skilled people for a fixed term. Keep them if it works out.", icon: "regulatory", href: routes.contractStaffing, who: "Ours", pay: "The hours they work", safe: "Replaced free in the first two weeks" },
-  { t: "Temporary staffing", d: "Extra people for busy seasons, peaks and leave cover.", icon: "plan", href: routes.temporaryStaffing, who: "Ours", pay: "The time they work", safe: "Same-day cover if someone doesn\u2019t arrive" },
-  { t: "Executive search", d: "Confidential searches for VP to C\u2011suite roles.", icon: "target", href: routes.executiveSearch, who: "Yours", pay: "A retainer, usually in three parts", safe: "12-month replacement guarantee" },
-  { t: "Interim leadership", d: "An experienced leader to hold the role while you decide.", icon: "org", href: routes.interimLeadership, who: "Neither. They work on assignment", pay: "The days they work", safe: "Replaced free in the first two weeks" },
-  { t: "Recruitment outsourcing (RPO)", d: "A recruiting team that works inside yours, under your brand.", icon: "people", href: routes.rpo, who: "Yours", pay: "A monthly or project fee", safe: "Targets in writing, reported every week" },
-  { t: "Employer of Record", d: "Hire in a country where you have no company. We employ them.", icon: "globe", href: routes.employerOfRecord, who: "Ours", pay: "A monthly fee per person, plus employer costs", safe: "We handle a lawful exit" },
+/* Each service in full, shown once, in the explorer. `not` repeats what the
+   service pages' FAQs already admit. */
+const services: Service[] = [
+  { t: "Direct hire", d: "Permanent people for your own team, at any level.", icon: "recruit", href: routes.directHire, who: "Yours", pay: "A fee when someone starts", safe: "90-day replacement guarantee", good: ["The work has no end date", "You want them on your team from day one"], not: "The work ends in a few months. Use contract instead." },
+  { t: "Executive search", d: "Confidential searches for VP to C\u2011suite roles.", icon: "target", href: routes.executiveSearch, who: "Yours", pay: "A retainer, usually in three parts", safe: "12-month replacement guarantee", good: ["The role leads part of your company", "The search has to stay confidential"], not: "The seat is empty and can\u2019t wait. Start with interim leadership." },
+  { t: "Contract & contract-to-hire", d: "Skilled people for a fixed term. Keep them if it works out.", icon: "regulatory", href: routes.contractStaffing, who: "Ours", pay: "The hours they work", safe: "Replaced free in the first two weeks", good: ["You have a project with an end", "You want to work together before you commit"], not: "You already know you need them for good. Use direct hire." },
+  { t: "Temporary staffing", d: "Extra people for busy seasons, peaks and leave cover.", icon: "plan", href: routes.temporaryStaffing, who: "Ours", pay: "The time they work", safe: "Same-day cover if someone doesn\u2019t arrive", good: ["You need more hands for days or weeks", "The numbers go up and down"], not: "You need one specialist for months. Use contract." },
+  { t: "Interim leadership", d: "An experienced leader to hold the role while you decide.", icon: "org", href: routes.interimLeadership, who: "Neither. They work on assignment", pay: "The days they work", safe: "Replaced free in the first two weeks", good: ["A leader has left suddenly", "You need senior judgment, but not full-time"], not: "You want advice only. That\u2019s a consultant, and we\u2019ll say so." },
+  { t: "Recruitment outsourcing (RPO)", d: "A recruiting team that works inside yours, under your brand.", icon: "people", href: routes.rpo, who: "Yours", pay: "A monthly or project fee", safe: "Targets in writing, reported every week", good: ["You hire about fifty people a year or more", "Your own recruiters can\u2019t keep up"], not: "You hire fewer than that. Direct hire usually costs less." },
+  { t: "Employer of Record", d: "Hire in a country where you have no company. We employ them.", icon: "globe", href: routes.employerOfRecord, who: "Ours", pay: "A monthly fee per person, plus employer costs", safe: "We handle a lawful exit", good: ["You\u2019ve found the person already", "You have no company in their country"], not: "You\u2019ll have more than about fifteen people there. Your own company usually costs less." },
 ];
 
-/* The finder. Contract and contract-to-hire share a page. */
-const needs: Need[] = [
-  { need: "Fill a permanent role", t: "Direct hire", d: "Three to five screened candidates. You pay a fee when someone starts.", href: routes.directHire },
-  { need: "Add skills to a project", t: "Contract", d: "Skilled people for a fixed term. We employ them and run their payroll.", href: routes.contractStaffing },
-  { need: "Try someone before I commit", t: "Contract-to-hire", d: "They start on contract, then move to your payroll if it works out.", href: routes.contractStaffing },
-  { need: "Cover a busy season or leave", t: "Temporary staffing", d: "Extra people for days or weeks, on our payroll.", href: routes.temporaryStaffing },
-  { need: "Hire a senior leader", t: "Executive search", d: "A confidential search for VP to C\u2011suite roles.", href: routes.executiveSearch },
-  { need: "Fill a leadership gap now", t: "Interim leadership", d: "An experienced leader who holds the role while you decide.", href: routes.interimLeadership },
-  { need: "Hire fifty people or more a year", t: "RPO", d: "A recruiting team that works inside yours, under your brand.", href: routes.rpo },
-  { need: "Hire where we have no company", t: "Employer of Record", d: "You choose the person. We employ them in their country.", href: routes.employerOfRecord },
+/* The three choices in the hero, and the three groups they lead to. */
+const groups: { id: string; ask: string; t: string; d: string; list: [string, string, string][] }[] = [
+  { id: "for-good", ask: "Someone for good", t: "For good", d: "They join your company, and stay on your payroll.", list: [["Direct hire", "For any permanent role", routes.directHire], ["Executive search", "For your most senior roles", routes.executiveSearch]] },
+  { id: "for-a-while", ask: "Someone for a while", t: "For a while", d: "They come for the work, and leave when it\u2019s done.", list: [["Temporary staffing", "Days or weeks", routes.temporaryStaffing], ["Contract & contract-to-hire", "Months, or try before you hire", routes.contractStaffing], ["Interim leadership", "A leader, until you decide", routes.interimLeadership]] },
+  { id: "help-with-hiring", ask: "Help with the hiring itself", t: "Help with hiring", d: "You choose the people. We take on the work around it.", list: [["RPO", "We run your recruiting", routes.rpo], ["Employer of Record", "We employ people for you abroad", routes.employerOfRecord]] },
 ];
 
-/* How long each kind of hire lasts, as columns of the chart: 1 days, 2 weeks,
-   3 months, 4 for good. From the service pages' own descriptions. RPO and
-   Employer of Record aren't about how long, so they sit under it. */
-const spans: { t: string; d: string; from: number; to: number; href: string }[] = [
-  { t: "Temporary staffing", d: "Peaks and leave cover", from: 1, to: 2, href: routes.temporaryStaffing },
-  { t: "Interim leadership", d: "A leader until you decide", from: 2, to: 3, href: routes.interimLeadership },
-  { t: "Contract", d: "A project", from: 3, to: 3, href: routes.contractStaffing },
-  { t: "Contract-to-hire", d: "Try first, then keep", from: 3, to: 4, href: routes.contractStaffing },
-  { t: "Direct hire", d: "Your own team", from: 4, to: 4, href: routes.directHire },
-  { t: "Executive search", d: "Your leaders", from: 4, to: 4, href: routes.executiveSearch },
+const questions: { q: string; d: string; a: [string, string][] }[] = [
+  { q: "How long will the work last?", d: "This one answer rules out most of the list.", a: [["Days or weeks", "Temporary"], ["Months", "Contract or interim"], ["No end date", "Direct hire"]] },
+  { q: "Whose payroll should they be on?", d: "It decides who handles the contract, the tax and the paperwork.", a: [["Yours", "Direct hire"], ["Ours", "Contract, temporary or EOR"]] },
+  { q: "Is it one hire, or many?", d: "Hiring at volume is a different job from filling one role.", a: [["One or a few", "A search for each role"], ["About fifty a year or more", "RPO"]] },
+];
+
+/* The Industries page's seven criteria, as the scorecard they are marked on. */
+const criteria: [string, string][] = [
+  ["Technical competency", "The skills the role needs"],
+  ["Industry experience", "Time in your industry, or one close to it"],
+  ["Business understanding", "How their work affects cost and customers"],
+  ["Career progression", "What they took on, and why they moved"],
+  ["Leadership capability", "Who they\u2019ve led, where the role calls for it"],
+  ["Communication skills", "How clearly they explain their work"],
+  ["Organizational fit", "How they work, and how your team works"],
+];
+
+const reasons: [string, string][] = [
+  ["One partner, start to finish", "The person who takes your brief runs your search."],
+  ["A date, in writing", "Agreed on the first call. If it has to move, you hear from us early."],
+  ["A short list, not a pile of CVs", "Three to five candidates for a permanent role, each with written notes."],
+  ["We\u2019ll tell you if you need less", "If a smaller service is enough, that\u2019s the one we\u2019ll suggest."],
 ];
 
 /* The homepage's timeline, saying who does what instead of its five stages. */
@@ -88,8 +89,7 @@ const faq: FaqItem[] = [
   { q: "What happens if a hire doesn\u2019t work out?", a: guaranteeAnswer },
 ];
 
-const guides = ["contract-vs-permanent", "employer-of-record", "bad-hire-cost"].flatMap((id) => articles.filter((a) => a.id === id));
-const quotes = testimonials.filter((t) => /^(Technology|Professional)/.test(t.badge));
+const quote = testimonials.find((t) => t.badge.startsWith("Banking"));
 
 const jsonLd = [
   {
@@ -125,20 +125,21 @@ export default function ServicesPage() {
     <>
       {jsonLd.map((d) => <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />)}
 
-      {/* ── HERO ── the promise on the left, the finder on the right. */}
+      {/* ── TOP ── one button, three choices. */}
       <header className="page-hero inv svx-hero">
         <div className="svx-hero-in">
           <div>
             <Eyebrow>Staffing services</Eyebrow>
             <h1 className="gs">Staffing for every role, <em>at every level.</em></h1>
-            <p className="lead gs">For good, for a project, or for a busy month. One partner helps you choose, and runs the search.</p>
-            <div className="svx-btns gs">
-              <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
-              <a className="btn btn-ghost" href="#services">See all seven</a>
-            </div>
-            <p className="svx-proof gs"><b>{firm.hiresPlaced}</b> hires placed since {firm.foundedYear}</p>
+            <p className="lead gs">Tell us the work. One partner helps you choose the right way to hire, and runs the search.</p>
+            <div className="svx-btns gs"><button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button></div>
           </div>
-          <ServiceFinder needs={needs} />
+          <div className="svx-doors gs" role="group" aria-label="What do you need?">
+            <p>What do you need?</p>
+            {groups.map((g) => (
+              <a href={`#${g.id}`} key={g.id}><span><b>{g.ask}</b><i>{g.list.map((x) => x[0]).join(", ")}</i></span><Arrow /></a>
+            ))}
+          </div>
         </div>
       </header>
 
@@ -147,115 +148,104 @@ export default function ServicesPage() {
         <LogoMarquee />
       </section>
 
-      {/* ── HOW LONG ── the chart. */}
-      <section className="section lt sec-roles sec-gap" id="how-long">
-        <div className="wrap">
-          <div className="svx-head">
-            <div><Eyebrow>Where to start</Eyebrow><h2 className="section-h2 gs sec-h">How long do you <em>need them?</em></h2></div>
-            <p className="gs">That one answer rules out most of the list. Pick the one that fits, and see how it works.</p>
+      {/* ── WHERE TO START ── */}
+      <section className="section lt sec-roles sec-gap" id="where-to-start">
+        <div className="wrap svx-start">
+          <div>
+            <Eyebrow>Where to start</Eyebrow>
+            <h2 className="section-h2 gs sec-h">Most businesses arrive with <em>the wrong question.</em></h2>
+            <p className="ind-lede gs">They ask, <s>&ldquo;Should we hire contract or permanent?&rdquo;</s></p>
+            <p className="ind-lede gs">That&rsquo;s the last thing to decide, not the first. Ask these three about the work, and the service follows.</p>
           </div>
-          <div className="svx-chart gs">
-            <div className="svx-cols" aria-hidden="true"><span>Days</span><span>Weeks</span><span>Months</span><span>For good</span></div>
-            <ul>
-              {spans.map((x) => (
-                <li key={x.t}><Link href={x.href} className={x.to === 4 ? "keep" : ""} style={{ gridColumn: `${x.from} / ${x.to + 1}` }}>
-                  <span><b>{x.t}</b><i>{x.d}</i><span className="svx-sr">{x.from === 4 ? "For good" : `${["Days", "Weeks", "Months"][x.from - 1]}${x.to > x.from ? ` to ${["weeks", "months", "for good"][x.to - 2]}` : ""}`}</span></span><Arrow />
-                </Link></li>
-              ))}
-            </ul>
-          </div>
-          <div className="svx-two gs">
-            <p><b>Hiring many people?</b> <Link href={routes.rpo}>RPO</Link> puts a recruiting team inside yours. It usually makes sense from about fifty hires a year.</p>
-            <p><b>No company in that country?</b> <Link href={routes.employerOfRecord}>Employer of Record</Link> lets you hire there. We employ the person for you.</p>
-          </div>
+          <ol>
+            {questions.map((x, i) => (
+              <li className="gs" key={x.q}>
+                <span className="svx-q-n" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3>{x.q}</h3><p>{x.d}</p>
+                  <dl>{x.a.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><Arrow />{v}</dd></div>)}</dl>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* ── THE SEVEN ── one row each, with its terms. */}
+      {/* ── THE SERVICES ── three groups; the details wait for the explorer. */}
       <section className="section lt probs sec-gap" id="services">
         <div className="wrap">
           <div className="svx-head">
-            <div><Eyebrow>All services</Eyebrow><h2 className="section-h2 gs sec-h">Seven services, <em>and their terms.</em></h2></div>
-            <p className="gs">Whose payroll they&rsquo;re on, what you pay for, and what happens if it doesn&rsquo;t work out.</p>
+            <div><Eyebrow>The services</Eyebrow><h2 className="section-h2 gs sec-h">Seven services, <em>in three groups.</em></h2></div>
+            <a className="ind-row-all gs" href="#explore">Compare their terms <Arrow /></a>
           </div>
-          <ul className="svx-rows">
-            {services.map((s) => (
-              <li className="gs" key={s.t}>
-                <Link href={s.href}>
-                  <span className="svx-i"><RoleIcon name={s.icon} /></span>
-                  <div className="svx-r-t"><h3>{s.t}</h3><p>{s.d}</p></div>
-                  <dl>
-                    <div><dt>Payroll</dt><dd>{s.who}</dd></div>
-                    <div><dt>You pay for</dt><dd>{s.pay}</dd></div>
-                    <div><dt>If it doesn&rsquo;t work out</dt><dd>{s.safe}</dd></div>
-                  </dl>
-                  <Arrow />
-                </Link>
+          <ul className="svx-groups">
+            {groups.map((g) => (
+              <li className="gs" id={g.id} key={g.id}>
+                <h3>{g.t}</h3><p>{g.d}</p>
+                <ul>{g.list.map(([t, d, href]) => <li key={t}><Link href={href}><span><b>{t}</b><i>{d}</i></span><Arrow /></Link></li>)}</ul>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* ── HOW WE WORK ── the homepage's timeline. */}
+      {/* ── WHY RIVAGO ── a client's words, then four things we do. */}
+      <section className="inv svx-why" id="why-rivago">
+        <div className="wrap">
+          <div>
+            <Eyebrow>Why Rivago</Eyebrow>
+            <h2 className="section-h2 gs">You get a partner, <em>not a middleman.</em></h2>
+            {quote && <figure className="gs"><blockquote>&ldquo;{quote.quote}&rdquo;</blockquote><figcaption><b>{quote.name}</b>{quote.role}</figcaption></figure>}
+          </div>
+          <div>
+            <ul>{reasons.map(([t, d]) => <li className="gs" key={t}><b>{t}</b>{d}</li>)}</ul>
+            <p className="svx-count gs"><b>{firm.hiresPlaced}</b>hires placed since {firm.foundedYear}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── HOW WE EVALUATE ── the scorecard itself. */}
+      <section className="section lt sec-roles sec-gap" id="how-we-evaluate">
+        <div className="wrap svx-eval">
+          <div>
+            <Eyebrow>How we evaluate</Eyebrow>
+            <h2 className="section-h2 gs sec-h">Everyone is marked on <em>the same scorecard.</em></h2>
+            <p className="ind-lede gs">You agree it with us before the search starts. We interview each person against it, and write down why we recommend them.</p>
+            <p className="ind-lede gs">What each line means changes with the job. For engineers, the first one includes a coding task. In healthcare, it starts with licenses.</p>
+            <Link className="ind-eval-go gs" href={routes.industries}>See it for your industry <Arrow /></Link>
+          </div>
+          <div className="svx-card gs">
+            <div className="svx-card-h"><b>Your scorecard</b><span>Agreed at the brief</span></div>
+            <ol>
+              {criteria.map(([t, d]) => (
+                <li key={t}><span className="svx-tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg></span><b>{t}</b><span>{d}</span></li>
+              ))}
+            </ol>
+            <div className="svx-card-f">Written notes come with every candidate we recommend.</div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── HOW IT WORKS ── the homepage's timeline. */}
       <section className="section inv svx-work" id="how-a-search-runs">
         <div className="wrap">
           <div className="apr-head">
-            <Eyebrow>How we work</Eyebrow>
+            <Eyebrow>How it works</Eyebrow>
             <h2 className="section-h2 gs">We do the work. <em>You make the choice.</em></h2>
             <p className="apr-lead gs">The same partner stays with you from the brief to the first day, whichever service you choose.</p>
           </div>
           <ProcessTimeline steps={steps} label="Step" chip="Your part" />
-          <ul className="svx-vows">
-            <li className="gs"><b>A date, in writing</b>Agreed on the first call. If it has to move, you hear from us early.</li>
-            <li className="gs"><b>A short list</b>Three to five candidates for a permanent role, each with written notes.</li>
-            <li className="gs"><b>An honest answer</b>If a smaller service is enough, we&rsquo;ll tell you.</li>
-          </ul>
         </div>
       </section>
 
-      {/* ── CLIENTS ── two real quotes, side by side. */}
-      <section className="section lt sec-roles svx-said" aria-label="What clients say">
-        <div className="wrap">
-          {quotes.map((q) => (
-            <figure className="gs" key={q.name}><blockquote>&ldquo;{q.quote}&rdquo;</blockquote><figcaption><b>{q.name}</b>{q.role}</figcaption></figure>
-          ))}
-        </div>
-      </section>
-
-      <section className="gd inv">
-        <div className="gd-inner">
-          <div className="gd-card">
-            <div className="gd-map gs"><GlobeCanvas /></div>
-            <div className="gd-info gs">
-              <Eyebrow>Where we work</Eyebrow>
-              <h2>Four countries, ten industries, <em>one contract.</em></h2>
-              <p className="gd-lead">We recruit in {marketsSentence()}, from {numberWord(offices.length)} offices in {numberWord(new Set(offices.map((o) => o.country)).size)} countries.</p>
-              <ul className="svx-pills">
-                {practices.map((p) => <li key={p.id}><Link href={industryHref(p.id)}>{p.navLabel.replace("defence", "defense")}</Link></li>)}
-              </ul>
-              <Link className="gd-browse" href={`${routes.about}#offices`}>See our offices <Arrow /></Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section lt probs sec-gap">
+      {/* ── EXPLORE EACH SERVICE ── */}
+      <section className="section lt probs sec-gap" id="explore">
         <div className="wrap">
           <div className="svx-head">
-            <div><Eyebrow>Guides</Eyebrow><h2 className="section-h2 gs sec-h">Read this <em>before you decide.</em></h2></div>
-            <Link className="ind-row-all gs" href={routes.resources}>All guides <Arrow /></Link>
+            <div><Eyebrow>Explore each service</Eyebrow><h2 className="section-h2 gs sec-h">What you pay for, <em>and when it fits.</em></h2></div>
+            <p className="gs">Pick a service to see its terms, when it fits, and when something else is better.</p>
           </div>
-          <ul className="svx-guides">
-            {guides.map((a) => (
-              <li className="gs" key={a.id}>
-                <Link href={articleHref(a.id)}>
-                  {a.image && <img src={a.image.src} alt="" loading="lazy" />}
-                  <span className="svx-g-b"><span className="svx-g-m">{a.categoryLabel} · {a.readTime}</span><h3>{a.title}</h3><p>{a.dek}</p></span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ServiceExplorer services={services} />
         </div>
       </section>
 
