@@ -47,8 +47,10 @@ export type SectorRich = {
   /* The one-card summary under them. Each point repeats something the site
      already says elsewhere: the footer, the FAQ, the reply time. */
   why: { t: string; points: [string, string][] };
-  /* `mark` highlights a step and says why it matters. */
-  steps: { t: string; d: string; mark?: string }[];
+  /* `mark` highlights a step and says why it matters; `you` is what the
+     client does at it. */
+  stepsLede: string;
+  steps: { t: string; d: string; mark?: string; you: string; icon: Criterion["icon"] }[];
   /* What a company hiring in this sector asks first; the terms follow. */
   faq: { q: string; a: string }[];
 };
@@ -123,12 +125,13 @@ export const sectorExtras: Record<string, {
           { t: "Organisational fit", d: "How they like to work, and how your engineers work.", icon: "overlap" },
         ],
       },
+      stepsLede: "One partner looks after your search from start to finish. Here\u2019s what we do at each step, and what we need from you.",
       steps: [
-        { t: "Agree the scorecard", d: "You and your partner agree the stack, the level and the must-haves before the search starts." },
-        { t: "Build the longlist", d: "Your partner approaches engineers who fit. You see the first profiles early, so the brief can be corrected." },
-        { t: "Coding task", d: "Every engineer completes one before you meet them. You don\u2019t spend time on people who can\u2019t build.", mark: "Reviewed by a senior engineer" },
-        { t: "Meet the shortlist", d: "You meet the engineers who passed. We handle the scheduling and gather feedback after every round." },
-        { t: "Offer to start date", d: "We handle the offer and any counter-offer, through to the day they start." },
+        { t: "Agree the scorecard", d: "We agree the stack, level and must-haves with you before we search.", you: "One sixty-minute call with your hiring manager.", icon: "checklist" },
+        { t: "Build the longlist", d: "Your partner approaches engineers who fit, and shows you the first profiles early.", you: "Look at those profiles and tell us what to correct.", icon: "pool" },
+        { t: "Coding task", d: "Every engineer completes one before you meet them.", mark: "Reviewed by a senior engineer", you: "Nothing. You only meet the engineers who pass.", icon: "code" },
+        { t: "Meet the shortlist", d: "We schedule the interviews and gather feedback after every round.", you: "Interview the engineers and choose who to hire.", icon: "speech" },
+        { t: "Offer to start date", d: "We handle the offer and any counter-offer, through to the day they start.", you: "Approve the offer and welcome them on day one.", icon: "flag" },
       ],
       faq: [
         { q: "What do we actually get for each role?", a: "Three to five candidates, not thirty. Each one is screened against a scorecard you signed off, and comes with written notes on why we recommend them. If the first shortlist isn\u2019t right, we correct the brief and go again instead of sending more CVs." },

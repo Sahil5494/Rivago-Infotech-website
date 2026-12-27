@@ -15,6 +15,7 @@ import CriteriaWheel from "@/components/CriteriaWheel";
 import RoleIcon from "@/components/RoleIcon";
 import { familyOf } from "@/lib/role-families";
 import HiringTimeline from "@/components/HiringTimeline";
+import StepStairs from "@/components/StepStairs";
 import { ogBase } from "@/lib/og";
 import { costAnswer, guaranteeAnswer } from "@/lib/terms";
 
@@ -377,25 +378,28 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       )}
     </>
   );
-  const spineSection = (
+  const spineSection = rich ? (
+    <>
+      {/* ── HOW A SEARCH RUNS ── the sector's own steps, as a staircase, with
+          what the client does at each one. */}
+      <section className="section lt sec-spine alt" id="how-a-search-runs">
+        <div className="wrap">
+          <StepStairs steps={rich.steps}>
+            <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>How a search runs</div>
+            <h2 className="section-h2 gs sec-h">How we run a <em>{sector} search.</em></h2>
+            <p className="ind-lede gs">{rich.stepsLede}</p>
+          </StepStairs>
+        </div>
+      </section>
+    </>
+  ) : (
     <>
       {/* ── HOW A SEARCH RUNS ── the firm-wide five stages. */}
-      <section className={`section lt sec-spine${thin || rich ? " alt" : ""}${rich ? " left" : ""}`} id="how-a-search-runs">
+      <section className={`section lt sec-spine${thin ? " alt" : ""}`} id="how-a-search-runs">
         <div className="wrap">
           <div className="eyebrow ew-light gs" style={{ display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>How a search runs</div>
-          {rich ? (
-            <>
-              {/* The firm's five stages, told as what happens for the client at
-                  each one. Why we work this way is the Why Rivago section. */}
-              <h2 className="section-h2 gs sec-h">How we run a <em>{sector} search.</em></h2>
-              <HiringTimeline steps={rich.steps.map((st, k) => ({ n: String(k + 1), ...st }))} />
-            </>
-          ) : (
-            <>
-              <h2 className="section-h2 gs sec-h">The same five stages, <em>in every practice.</em></h2>
-              <HiringTimeline steps={spine.map(([, t, d], k) => ({ n: String(k + 1), t, d }))} />
-            </>
-          )}
+          <h2 className="section-h2 gs sec-h">The same five stages, <em>in every practice.</em></h2>
+          <HiringTimeline steps={spine.map(([, t, d], k) => ({ n: String(k + 1), t, d }))} />
         </div>
       </section>
     </>

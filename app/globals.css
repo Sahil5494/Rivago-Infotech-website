@@ -4014,6 +4014,51 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .sec-logos{padding:52px 0 48px;background:var(--surface-1)}
 .sec-logos .clients-label{margin-bottom:22px}
 .sec-spine.alt{background:var(--surface-1)}
+/* A search as a staircase (StepStairs). */
+.stairs-l{list-style:none;margin:0;padding:0}
+.stair{--ink:var(--text-inv-1);--soft:var(--text-inv-2);--tone:var(--accent-inv);--line:rgba(14,92,60,.22);display:flex;flex-direction:column;padding:24px;border-radius:20px;color:var(--ink)}
+.stair.s1{background:#FFFFFF}
+.stair.s2{background:#DCEFE4}
+.stair.s3{background:#B4DEC6;--soft:#24382C;--line:rgba(14,92,60,.34)}
+.stair.s4{background:#0E5C3C}
+.stair.s5{background:#0A1A0C}
+.stair:is(.s4,.s5){--ink:#F0F4F0;--soft:#D5E2D8;--tone:#3DFF87;--line:rgba(240,244,240,.24)}
+.stair-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;color:var(--tone)}
+.stair-top svg{width:30px;height:30px}
+.stair-n{font-size:var(--fz12);font-weight:500;letter-spacing:-.03em;line-height:1}
+.stair h3{margin:0 0 8px;font-size:var(--fz7);font-weight:500;letter-spacing:-.014em;line-height:1.3}
+.stair p{margin:0;font-size:var(--fz4);line-height:1.58;color:var(--soft);text-wrap:pretty}
+.stair .stair-mark{display:flex;gap:8px;margin-top:12px;font-size:var(--fz3);font-weight:500;line-height:1.4;color:var(--tone)}
+.stair-mark svg{flex:none;margin-top:1px}
+.stair-you{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.stair-you b{display:block;margin-bottom:4px;font-size:var(--fz3);font-weight:500;color:var(--tone)}
+.stair-you p{color:var(--ink);line-height:1.5}
+@media(min-width:1001px){
+  .stairs{display:grid}
+  .stairs-head,.stairs-l{grid-area:1/1}
+  .stairs-head{align-self:start;width:calc(40% - 24px)}
+  .stairs-l{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end;padding-top:140px}
+  /* Each step 54px over the last; the lowest has to hold its own text. */
+  .stair{--low:336px;min-height:calc(var(--low) + var(--k)*54px)}
+  .stair.s1{--k:0}.stair.s2{--k:1}.stair.s3{--k:2}.stair.s4{--k:3}.stair.s5{--k:4}
+  .stair-b{padding-bottom:20px}
+  .stair-you{min-height:88px}
+}
+@media(min-width:1001px) and (max-width:1300px){
+  .stairs-l{padding-top:200px}
+  .stair{--low:404px;padding:22px 20px}
+  .stair-you{min-height:110px}
+}
+@media(max-width:1000px){
+  .stairs-l{display:grid;gap:10px;margin-top:36px}
+  .stair-you{margin-top:20px}
+  .stair-top{margin-bottom:14px}
+}
+@media(min-width:701px) and (max-width:1000px){
+  .stair{display:grid;grid-template-columns:96px 1fr 1fr;gap:28px}
+  .stair-top{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;margin:0}
+  .stair-you{margin:0;padding:0 0 0 28px;border-top:0;border-left:1px solid var(--line)}
+}
 /* Left-aligned timeline: each step's text starts under its own node. */
 @media(min-width:761px){
   .sec-spine.left .pth-step{align-items:flex-start;text-align:left}
