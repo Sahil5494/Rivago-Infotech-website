@@ -4135,6 +4135,7 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
    sits the same distance above its heading. */
 .page-hero.hero-big h1{font-size:clamp(38px,4.9vw,70px);line-height:1.04}
 .hero-big h1 em{display:block;text-wrap:balance}
+.hero-big .lead{text-wrap:balance}
 .section.sec-gap .eyebrow,.sec-faq.sec-gap .sj-faq-side .eyebrow{margin-bottom:24px}
 .sec-gap .sec-h{margin-top:0}
 .ways-l{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -4498,9 +4499,10 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .sec-fams>li>.ind-c{min-height:234px;padding:24px 24px 22px}
 .sec-fam-lead{font-size:var(--fz5);color:var(--text-inv-2);line-height:1.7;max-width:78ch;margin:30px 0 0}
 .sec-fam-lead b{font-weight:500;color:var(--text-inv-1)}
-@media(max-width:1000px){.sec-fams{grid-template-columns:1fr 1fr}}
+.sec-fams.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1000px){.sec-fams,.sec-fams.three{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
-  .sec-fams{grid-template-columns:1fr;gap:0;margin-top:28px;border-top:1px solid var(--rule-inv-1)}
+  .sec-fams,.sec-fams.three{grid-template-columns:1fr;gap:0;margin-top:28px;border-top:1px solid var(--rule-inv-1)}
   .sec-fams>li>.ind-c{min-height:60px;padding:12px 0}
   .sec-fams .ind-c-t{font-size:var(--fz6)}
 }

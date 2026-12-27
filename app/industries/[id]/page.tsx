@@ -199,7 +199,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
             </div>
             <Link className="ind-row-all gs" href={allHref}>See all {jobs.length} open roles <Arrow /></Link>
           </div>
-          <ul className="sec-fams">
+          <ul className={`sec-fams${families.length % 4 ? " three" : ""}`}>
             {families.map((f) => (
               <li className="gs" key={f.id}>
                 <Link className="ind-c" href={boardLink([["fam", f.id]])}>
@@ -348,13 +348,13 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       )}
     </>
   );
-  const quote = testimonials.find((t) => t.role.split(" ")[0].toLowerCase() === sector);
+  const quote = testimonials.find((t) => (rich?.quoteFrom ? t.badge.startsWith(rich.quoteFrom) : t.role.split(" ")[0].toLowerCase() === sector));
   const placedSection = (
     <>
       {/* ── PROOF ── a client's words, then everyone placed, sliding past in
           two rows. Real placements from lib/placements.ts; the firm confirmed
           on 27 December 2026 that they can be named. */}
-      {people.length > 0 && (
+      {(people.length > 0 || (rich && quote)) && (
         <section className="section flow inv" id="placed">
           <div className="wrap">
             {quote && <figure className="flow-q gs">
@@ -363,14 +363,14 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
                 <figcaption><b>{quote.name}</b>{quote.role}</figcaption>
               </figure>}
           </div>
-          <div className="flow-r gs">
+          {people.length > 0 && <div className="flow-r gs">
             <h2>{people.length} people we&rsquo;ve placed <em>across the US and Canada.</em></h2>
             {[0, 1].map((r) => (
               <div className={`flow-row r${r}`} key={r}>
                 {[0, 1].map((copy) => <ul key={copy} aria-hidden={copy === 1 || undefined}>{people.filter((_, k) => k % 2 === r).map((x) => <li key={x.name}><b>{x.role}</b><span>{x.name}{x.country && <i>{x.country}</i>}<i>{x.fullTime ? "Full-time" : "Contract"}</i></span></li>)}</ul>)}
               </div>
             ))}
-          </div>
+          </div>}
         </section>
       )}
     </>
@@ -461,7 +461,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
             <Link href={routes.industries}>Industries</Link><span className="crumbs-sep">/</span>
             <span>{p.navLabel}</span>
           </div>
-          <div className="eyebrow ew-light gs" style={{ marginBottom: 28, display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>{rich ? `IT & ${sector} staffing` : `Industries · ${p.navLabel}`}</div>
+          <div className="eyebrow ew-light gs" style={{ marginBottom: 28, display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>{rich ? `${p.id === "technology" ? "IT & " : ""}${sector} staffing` : `Industries · ${p.navLabel}`}</div>
           <h1 className="gs">
             {extra.title ? (
               <>{extra.title.top}{rich ? " " : <br />}<em>{extra.title.em}</em></>
@@ -493,6 +493,13 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
               <div className="page-hero-meta-row"><span>How</span><strong>Contract &amp; full-time</strong></div>
               <div className="page-hero-meta-row"><span>Permanent hires</span><strong>90-day guarantee</strong></div>
             </div>
+          ) : rich ? (
+            <div className="page-hero-meta sec-meta sec-facts gs">
+              <div className="page-hero-meta-row"><span>Open roles</span><strong>{jobs.length}</strong></div>
+              <div className="page-hero-meta-row"><span>Where</span><strong>{markets.join(", ").replace(/, ([^,]*)$/, " & $1")}</strong></div>
+              <div className="page-hero-meta-row"><span>How</span><strong>Contract &amp; full-time</strong></div>
+              <div className="page-hero-meta-row"><span>Permanent hires</span><strong>90-day guarantee</strong></div>
+            </div>
           ) : jobs.length > 0 ? (
             <div className="page-hero-meta sec-meta gs">
               <div className="page-hero-meta-row"><span>Open roles</span><strong>{jobs.length}</strong></div>
@@ -501,7 +508,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
               <div className="page-hero-meta-row"><span>Direct hire</span><strong>{direct}</strong></div>
             </div>
           ) : null}
-          {rich && people.length > 0 ? null : jobs.length > 0 ? (
+          {rich ? null : jobs.length > 0 ? (
             <p className="sec-meta-note gs"><span className="sec-live-dot" aria-hidden="true" />Live from our job board</p>
           ) : (
             <div className="page-hero-meta sec-meta gs">
@@ -552,7 +559,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
                 <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
                 {jobs.length > 0 && <p className="close-seek">Looking for a job? <Link href={allHref}>See our open roles</Link></p>}
               </div>
-              <RoleOrbit />
+              <RoleOrbit icons={rich.orbit} />
             </div>
           </div>
         </section>

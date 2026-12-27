@@ -54,6 +54,11 @@ export type SectorRich = {
   steps: { t: string; d: string; mark?: string; you: string; icon: Criterion["icon"] }[];
   /* The ways to hire in this sector, each linking to its service page. */
   ways: { t: string; d: string; href: string; icon: Criterion["icon"] }[];
+  /* The closing card's icons: inner ring, outer ring. */
+  orbit: readonly [string[], string[]];
+  /* Where the sector has no client quote or named placements yet, the badge
+     of the quote to show instead, under its own industry. */
+  quoteFrom?: string;
   /* What a company hiring in this sector asks first; the terms follow. */
   faq: { q: string; a: string }[];
 };
@@ -138,6 +143,7 @@ export const sectorExtras: Record<string, {
         { t: "Meet the shortlist", d: "We schedule the interviews and gather feedback after every round.", you: "Interview the engineers and choose who to hire.", icon: "speech" },
         { t: "Offer to start date", d: "We handle the offer and any counter-offer, through to the day they start.", you: "Approve the offer and welcome them on day one.", icon: "flag" },
       ],
+      orbit: [["backend", "ai", "security"], ["data", "cloud", "frontend", "product", "qa"]],
       ways: [
         { t: "Contract", d: "Engineers for a fixed term. We employ them and run their payroll.", href: routes.contractStaffing, icon: "briefcase" },
         { t: "Contract-to-hire", d: "They start on contract, then move to your payroll if it works out.", href: routes.contractStaffing, icon: "steps" },
@@ -168,7 +174,80 @@ export const sectorExtras: Record<string, {
       "Product managers & designers",
     ],
   },
+  /* The licensing lines repeat what the site already says: the practice's own
+     lede (raised at the brief, not the offer), Services ("Licensure verified,
+     checked before a candidate reaches you") and the UAE licensing article.
+     The firm confirmed on 27 December 2026 that it checks licenses in the US
+     and Canada too, before a client meets a candidate. */
   healthcare: {
+    title: { top: "Healthcare hires", em: "who can actually start." },
+    lede: "We find and place nursing, clinical research, regulatory and quality people. Licenses come up at the brief, not after the offer.",
+    seo: {
+      title: "Healthcare Staffing in the US, Canada and UAE | Rivago",
+      description: "Healthcare staffing for nursing, clinical research, clinical data, regulatory and quality roles in the US, Canada and the UAE. Contract, contract-to-hire or permanent.",
+    },
+    rich: {
+      hardLede: "Healthcare searches usually go wrong in one of these four places.",
+      hard: [
+        { t: "The license isn\u2019t ready", d: "A strong candidate can accept your offer and still not be allowed to start work.", article: "uae-licensing" },
+        { t: "Good clinicians aren\u2019t applying", d: "They already have jobs, and little time to look. A posting reaches the few who are searching.", article: "anti-portal" },
+        { t: "One title, many jobs", d: "A nurse manager in a hospital and one in a small clinic do very different work.", article: "job-brief" },
+        { t: "Slow decisions leave a gap", d: "Each extra interview round is more time with a shift or a study uncovered.", article: "interview-rounds" },
+      ],
+      leadership: ["Chief Medical Officer", "Chief Nursing Officer", "Director of Clinical Operations", "VP of Regulatory Affairs", "Head of Quality"],
+      answers: [
+        { t: "We raise it first", d: "We go through licenses and credentials with you at the brief, so the start date you plan for is a real one." },
+        { t: "We go to them", d: "Your partner builds the list from their own network and approaches people directly, not from a job-board pull." },
+        { t: "We define the job first", d: "We agree the setting, the duties and the must-haves with you, and write the scorecard before the search starts." },
+        { t: "We keep it moving", d: "We schedule the interviews and collect feedback after every round, so a good candidate isn\u2019t left waiting." },
+      ],
+      why: {
+        t: "One partner runs your search, from the brief to the signed offer.",
+        points: [
+          ["Licenses come up first", "At the brief, when there is still time to plan around them."],
+          ["A short list, not a pile of CVs", "Three to five candidates, each with written notes on why we recommend them."],
+          ["We carry the contractor paperwork", "We hold the contract and run payroll, tax and worker classification."],
+        ],
+      },
+      evaluate: {
+        title: "a healthcare hire.",
+        centre: "Your next hire",
+        lede: [
+          "We look at the same seven things in every industry. In healthcare, the first question is whether the person is licensed to do the job where you are.",
+          "Then we look at the work itself: the setting they know, the patients or the studies, and what they were responsible for.",
+        ],
+        items: [
+          { t: "Technical competency", d: "Licenses and credentials first, then the skills on your scorecard.", icon: "license" },
+          { t: "Industry experience", d: "Which settings they know, and how close those are to yours.", icon: "briefcase" },
+          { t: "Business understanding", d: "How their work affects patients, compliance and cost.", icon: "chart" },
+          { t: "Career progression", d: "What they took on in each role, and why they moved.", icon: "steps" },
+          { t: "Leadership capability", d: "How they\u2019ve led a unit, a site or a study, where the role calls for it.", icon: "flag" },
+          { t: "Communication skills", d: "How clearly they explain their work and decisions.", icon: "speech" },
+          { t: "Organizational fit", d: "How they like to work, and how your team works.", icon: "overlap" },
+        ],
+      },
+      stepsLede: "One partner looks after your search from start to finish. Here\u2019s what we do at each step, and what we need from you.",
+      steps: [
+        { t: "Agree the scorecard", d: "We agree the role, the setting and the licenses it needs before we search.", you: "One sixty-minute call with your hiring manager.", icon: "checklist" },
+        { t: "Build the first list", d: "Your partner approaches people who fit, and shows you the first profiles early.", you: "Look at those profiles and tell us what to correct.", icon: "pool" },
+        { t: "Check and interview", d: "We interview each person against your scorecard.", mark: "Licenses checked before you meet them", you: "Nothing. You only meet the people who pass.", icon: "license" },
+        { t: "Meet the shortlist", d: "We schedule the interviews and gather feedback after every round.", you: "Interview them and choose who to hire.", icon: "speech" },
+        { t: "Offer to start date", d: "We handle the offer and any counter-offer, through to the day they start.", you: "Approve the offer and welcome them on day one.", icon: "flag" },
+      ],
+      orbit: [["nursing", "gmp"], ["trials", "clindata", "regulatory", "safety"]],
+      quoteFrom: "Financial services",
+      ways: [
+        { t: "Contract", d: "People for a fixed term. We employ them and run their payroll.", href: routes.contractStaffing, icon: "briefcase" },
+        { t: "Contract-to-hire", d: "They start on contract, then move to your payroll if it works out.", href: routes.contractStaffing, icon: "steps" },
+        { t: "Full-time", d: "Permanent people, on a fee you pay only when you hire.", href: routes.directHire, icon: "flag" },
+        { t: "Hiring at volume", d: "A dedicated recruiting team that works under your brand.", href: routes.rpo, icon: "pool" },
+      ],
+      faq: [
+        { q: "Do you check licenses and credentials?", a: "Yes. We raise them with you at the brief and check them before a candidate reaches you. In the UAE that includes DHA and equivalent registrations, which run on their own timetable." },
+        { q: "What do we actually get for each role?", a: "Three to five candidates, not thirty. Each one is screened against a scorecard you signed off, and comes with written notes on why we recommend them. If the first shortlist isn\u2019t right, we correct the brief and go again instead of sending more CVs." },
+        { q: "Where do you hire healthcare people?", a: "Our open healthcare roles are in the United States, Canada and the UAE. The job board lists them by city, with the work style and the type of contract." },
+      ],
+    },
     jobDepts: ["Healthcare"],
     core: [
       "Nurse managers & clinical nurse specialists",

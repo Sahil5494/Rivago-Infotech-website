@@ -21,6 +21,17 @@ const FAMILIES: { depts: readonly string[]; list: RoleFamily[] }[] = [
       { id: "product", t: "Product & design", eg: "Product managers and owners, product designers and UX researchers.", match: /Product|Design|UX/ },
     ],
   },
+  {
+    depts: ["Healthcare"],
+    list: [
+      { id: "nursing", t: "Nursing", eg: "Nurse managers, clinical nurse specialists, case managers and directors of nursing.", match: /Nurs|\bRN\b/ },
+      { id: "clindata", t: "Clinical data & biostatistics", eg: "Clinical data managers and biostatisticians.", match: /Data|Biostat/ },
+      { id: "regulatory", t: "Regulatory affairs", eg: "Regulatory affairs managers and specialists.", match: /Regulatory/ },
+      { id: "gmp", t: "Quality & GMP", eg: "QA and GMP managers.", match: /GMP|\bQA\b/ },
+      { id: "safety", t: "Drug safety", eg: "Pharmacovigilance specialists.", match: /Pharmacovigilance/ },
+      { id: "trials", t: "Clinical research & trials", eg: "Clinical research associates, trial coordinators and clinical project managers.", match: /Clinical/ },
+    ],
+  },
 ];
 
 export const familyOf = (j: BoardJob): RoleFamily | undefined =>
