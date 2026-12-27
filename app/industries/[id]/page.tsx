@@ -12,6 +12,7 @@ import { testimonials } from "@/lib/testimonials";
 import Faq, { type FaqItem } from "@/components/Faq";
 import CriteriaWheel from "@/components/CriteriaWheel";
 import RoleIcon from "@/components/RoleIcon";
+import RoleOrbit from "@/components/RoleOrbit";
 import { familyOf } from "@/lib/role-families";
 import HiringTimeline from "@/components/HiringTimeline";
 import StepStairs from "@/components/StepStairs";
@@ -544,16 +545,18 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
         </>
       )}
 
-      {/* ── CTA ── one message and one button: the staircase above has already
-          said what happens next. */}
+      {/* ── CTA ── one message and one button, beside the page's roles. */}
       {rich ? (
-        <section className="section close inv">
+        <section className="section close">
           <div className="wrap">
-            <div className="close-txt gs">
-              <h2>Tell us who <em>you need.</em></h2>
-              <p>A short form is enough to start.<br />A partner replies within one business day.</p>
-              <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
-              {jobs.length > 0 && <p className="close-seek">Looking for a job? <Link href={allHref}>See our open roles</Link></p>}
+            <div className="close-card inv gs">
+              <div className="close-txt">
+                <h2>Tell us who <em>you need.</em></h2>
+                <p>A short form is enough to start. A partner replies within one business day.</p>
+                <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
+                {jobs.length > 0 && <p className="close-seek">Looking for a job? <Link href={allHref}>See our open roles</Link></p>}
+              </div>
+              <RoleOrbit />
             </div>
           </div>
         </section>
