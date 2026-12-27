@@ -1,4 +1,5 @@
 import type { Criterion } from "@/components/CriteriaWheel";
+import { routes } from "@/lib/routes";
 
 /* What the per-sector pages (/industries/[id]) add to the practice data in
    ./data.ts. Kept in its own file so the /industries hub, whose data and
@@ -51,6 +52,8 @@ export type SectorRich = {
      client does at it. */
   stepsLede: string;
   steps: { t: string; d: string; mark?: string; you: string; icon: Criterion["icon"] }[];
+  /* The ways to hire in this sector, each linking to its service page. */
+  ways: { t: string; d: string; href: string }[];
   /* What a company hiring in this sector asks first; the terms follow. */
   faq: { q: string; a: string }[];
 };
@@ -61,6 +64,8 @@ export const sectorExtras: Record<string, {
   placed?: string[];
   title?: { top: string; em: string };
   lede?: string;
+  /* What search results show, where the page's own words are not what people search for. */
+  seo?: { title: string; description: string };
   rich?: SectorRich;
 }> = {
   technology: {
@@ -133,6 +138,12 @@ export const sectorExtras: Record<string, {
         { t: "Meet the shortlist", d: "We schedule the interviews and gather feedback after every round.", you: "Interview the engineers and choose who to hire.", icon: "speech" },
         { t: "Offer to start date", d: "We handle the offer and any counter-offer, through to the day they start.", you: "Approve the offer and welcome them on day one.", icon: "flag" },
       ],
+      ways: [
+        { t: "Contract", d: "Engineers for a fixed term. We employ them and run their payroll.", href: routes.contractStaffing },
+        { t: "Contract-to-hire", d: "They start on contract, then move to your payroll if it works out.", href: routes.contractStaffing },
+        { t: "Full-time", d: "Permanent engineers, on a fee you pay only when you hire.", href: routes.directHire },
+        { t: "Hiring at volume", d: "A dedicated recruiting team that works under your brand.", href: routes.rpo },
+      ],
       faq: [
         { q: "What do we actually get for each role?", a: "Three to five candidates, not thirty. Each one is screened against a scorecard you signed off, and comes with written notes on why we recommend them. If the first shortlist isn\u2019t right, we correct the brief and go again instead of sending more CVs." },
         { q: "Can you hire a whole team, not just one engineer?", a: "Yes. For a project, we can set up and run a contract team for you, with one contract and one point of contact. For steady hiring at volume, a dedicated team can work under your brand and in your own hiring system." },
@@ -140,7 +151,11 @@ export const sectorExtras: Record<string, {
       ],
     },
     title: { top: "Engineers who build,", em: "not CVs that match." },
-    lede: "Full-stack, data, cloud, AI and QA engineers on contract, contract-to-hire or permanent terms \u2014 screened on what they\u2019ve built, by one named partner.",
+    lede: "We find, test and place full-stack, data, cloud, AI and QA engineers. On contract, contract-to-hire or permanent terms, with one partner from start to finish.",
+    seo: {
+      title: "IT & Technology Staffing in the US and Canada | Rivago",
+      description: "IT staffing for full-stack, data, cloud, AI, QA and security engineers in the US and Canada. Contract, contract-to-hire or permanent. Every engineer is tested first.",
+    },
     jobDepts: ["Technology", "Product", "Design"],
     core: [
       "Full-stack & backend engineers",

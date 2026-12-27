@@ -46,8 +46,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const p = find(id);
   if (!p) return {};
-  const title = `${p.navLabel} recruitment · Rivago Infotech`;
-  const description = sectorExtras[p.id]?.lede ?? p.lede;
+  const title = sectorExtras[p.id]?.seo?.title ?? `${p.navLabel} recruitment · Rivago Infotech`;
+  const description = sectorExtras[p.id]?.seo?.description ?? sectorExtras[p.id]?.lede ?? p.lede;
   const url = `${BASE}${industryHref(p.id)}`;
   return {
     title,
@@ -404,6 +404,25 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       </section>
     </>
   );
+  const waysSection = rich && (
+    <>
+      {/* ── WAYS TO HIRE ── the Industries page's row, in this sector's words. */}
+      <section className="section lt ind-ways sec-ways" id="ways-to-hire">
+        <div className="wrap">
+          <div className="ind-row-head">
+            <div>
+              <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Ways to hire</div>
+              <h2 className="section-h2 gs sec-h">Hire the way <em>the work needs.</em></h2>
+            </div>
+            <Link className="ind-row-all gs" href={routes.services}>All services <Arrow /></Link>
+          </div>
+          <ul className="ind-ways-l gs">
+            {rich.ways.map((w) => <li key={w.t}><Link href={w.href}><h3>{w.t} <Arrow /></h3><p>{w.d}</p></Link></li>)}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
   const faqSection = (
     <>
       {/* ── FAQ ── two columns like Search Jobs: heading on the left,
@@ -445,7 +464,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
             <Link href={routes.industries}>Industries</Link><span className="crumbs-sep">/</span>
             <span>{p.navLabel}</span>
           </div>
-          <div className="eyebrow ew-light gs" style={{ marginBottom: 28, display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>Industries · {p.navLabel}</div>
+          <div className="eyebrow ew-light gs" style={{ marginBottom: 28, display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>{rich ? `IT & ${sector} staffing` : `Industries · ${p.navLabel}`}</div>
           <h1 className="gs">
             {extra.title ? (
               <>{extra.title.top}<br /><em>{extra.title.em}</em></>
@@ -460,13 +479,24 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
           <p className="lead gs" style={{ marginTop: 24 }}>{lede}</p>
           <div className="sec-hero-btns gs">
             <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
-            {jobs.length > 0 ? (
+            {rich && people.length > 0 ? (
+              <a className="btn btn-ghost" href="#placed">See who we&rsquo;ve placed</a>
+            ) : jobs.length > 0 ? (
               <Link className="btn btn-ghost" href={allHref}>See {plural(jobs.length, "open role")}</Link>
             ) : (
               <Link className="btn btn-ghost" href={routes.industries}>All industries</Link>
             )}
           </div>
-          {jobs.length > 0 ? (
+          {/* A rich page speaks to companies, so its figures are proof and
+              terms; how many roles are open is on the role cards below. */}
+          {rich && people.length > 0 ? (
+            <div className="page-hero-meta sec-meta sec-facts gs">
+              <div className="page-hero-meta-row"><span>People placed</span><strong>{people.length}</strong></div>
+              <div className="page-hero-meta-row"><span>Where</span><strong>US &amp; Canada</strong></div>
+              <div className="page-hero-meta-row"><span>How</span><strong>Contract &amp; full-time</strong></div>
+              <div className="page-hero-meta-row"><span>First reply</span><strong>1 business day</strong></div>
+            </div>
+          ) : jobs.length > 0 ? (
             <div className="page-hero-meta sec-meta gs">
               <div className="page-hero-meta-row"><span>Open roles</span><strong>{jobs.length}</strong></div>
               <div className="page-hero-meta-row"><span>Remote</span><strong>{remote}</strong></div>
@@ -474,7 +504,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
               <div className="page-hero-meta-row"><span>Direct hire</span><strong>{direct}</strong></div>
             </div>
           ) : null}
-          {jobs.length > 0 ? (
+          {rich && people.length > 0 ? null : jobs.length > 0 ? (
             <p className="sec-meta-note gs"><span className="sec-live-dot" aria-hidden="true" />Live from our job board</p>
           ) : (
             <div className="page-hero-meta sec-meta gs">
@@ -501,6 +531,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
           {evaluateSection}
           {spineSection}
           {placedSection}
+          {waysSection}
           {faqSection}
         </>
       ) : (
@@ -518,15 +549,21 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
         {rich ? <h2>Tell us who <em>you need.</em></h2> : <h2>Hiring in <em>{sector}?</em></h2>}
         <p>
           {rich
-            ? `A short form is enough to start. A ${sector} partner reads it and replies within one business day.`
+            ? "A short form is enough to start. Here\u2019s what happens next."
             : `Send the brief. A partner in our ${sector} practice reads it and replies within one business day.`}
         </p>
+        {rich && (
+          <ol className="sec-next">
+            <li><b>You send a brief</b><span>Who you need, and by when.</span></li>
+            <li><b>A partner replies</b><span>Within one business day.</span></li>
+            <li><b>We agree the scorecard</b><span>One sixty-minute call, then the search starts.</span></li>
+          </ol>
+        )}
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
-          {rich && jobs.length > 0
-            ? <Link className="btn btn-ghost" href={allHref}>See open roles</Link>
-            : <Link className="btn btn-ghost" href={routes.industries}>All industries</Link>}
+          {!rich && <Link className="btn btn-ghost" href={routes.industries}>All industries</Link>}
         </div>
+        {rich && jobs.length > 0 && <p className="sec-seek">Looking for a job? <Link href={allHref}>See our open roles</Link></p>}
       </section>
 
       {/* ── OTHER PRACTICES ── a slim row above the footer, so the page
