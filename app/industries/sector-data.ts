@@ -1,5 +1,6 @@
 import type { Criterion } from "@/components/CriteriaWheel";
 import { routes } from "@/lib/routes";
+import * as rich from "./sector-rich";
 
 /* What the per-sector pages (/industries/[id]) add to the practice data in
    ./data.ts. Kept in its own file so the /industries hub, whose data and
@@ -9,14 +10,9 @@ import { routes } from "@/lib/routes";
    (app/view-jobs/jobs-data.ts), so a sector page can count and list its
    live roles and link to the board filtered to them.
 
-   `core` groups the board's actual job titles in those departments into
-   families. Nothing here is written from scratch: every family is a cluster
-   of titles that are on the board today.
-
-   Aerospace, telecom and automotive have no roles on the board, so they
-   get no departments and no core list — their pages show the leadership
-   roles the practice already claimed and nothing the board does not
-   support. */
+   Aerospace, telecom and automotive have no roles on the board, so they get
+   no departments; their role cards come from `rich.roles` instead and open
+   the brief form. */
 /* `placed` names who the placed-people row shows, in order. Names must match
    lib/placements.ts exactly. Every placement there is a technology hire, so
    only technology sets it.
@@ -34,6 +30,8 @@ import { routes } from "@/lib/routes";
    Each "hard" card links to the firm's own article on that problem. */
 export type SectorCard = { t: string; d: string; article?: string };
 export type SectorRich = {
+  /* Role cards for a practice with no jobs on the board. */
+  roles?: { t: string; d: string; icon: string }[];
   /* One line under the "where hiring goes wrong" heading. */
   hardLede: string;
   hard: SectorCard[];
@@ -65,13 +63,15 @@ export type SectorRich = {
 
 export const sectorExtras: Record<string, {
   jobDepts: readonly string[];
-  core: readonly string[];
+  /* What the page calls the practice, where the hub's label doesn't read
+     well in a sentence. */
+  name?: string;
   placed?: string[];
-  title?: { top: string; em: string };
-  lede?: string;
+  title: { top: string; em: string };
+  lede: string;
   /* What search results show, where the page's own words are not what people search for. */
-  seo?: { title: string; description: string };
-  rich?: SectorRich;
+  seo: { title: string; description: string };
+  rich: SectorRich;
 }> = {
   technology: {
     placed: [
@@ -163,16 +163,6 @@ export const sectorExtras: Record<string, {
       description: "IT staffing for full-stack, data, cloud, AI, QA and security engineers in the US and Canada. Contract, contract-to-hire or permanent. Every engineer is tested first.",
     },
     jobDepts: ["Technology", "Product", "Design"],
-    core: [
-      "Full-stack & backend engineers",
-      "Frontend & mobile engineers",
-      "Data & analytics engineers",
-      "ML / AI engineers",
-      "DevOps, SRE & cloud",
-      "QA & test automation",
-      "Security engineers",
-      "Product managers & designers",
-    ],
   },
   /* The licensing lines repeat what the site already says: the practice's own
      lede (raised at the brief, not the offer), Services ("Licensure verified,
@@ -249,43 +239,89 @@ export const sectorExtras: Record<string, {
       ],
     },
     jobDepts: ["Healthcare"],
-    core: [
-      "Nurse managers & clinical nurse specialists",
-      "Clinical research associates",
-      "Clinical data managers",
-      "Regulatory affairs",
-      "QA / GMP",
-      "Pharmacovigilance",
-    ],
   },
   legal: {
+    title: { top: "In-house legal hires,", em: "right for your jurisdiction." },
+    lede: "We find and place in-house counsel, privacy, contracts and paralegal people. Where they\u2019re admitted comes up at the brief, not after the offer.",
+    seo: {
+      title: "Legal Staffing & In-House Counsel Recruitment | Rivago",
+      description: "Legal staffing for in-house teams: corporate, commercial and privacy counsel, contracts managers and paralegals, up to General Counsel.",
+    },
+    rich: rich.legal,
     jobDepts: ["Legal"],
-    core: ["Corporate & commercial counsel", "Privacy counsel", "Contracts managers", "Paralegals"],
   },
   finance: {
+    title: { top: "Finance hires,", em: "screened before you meet them." },
+    lede: "We find and place FP&A, accounting, compliance, treasury and audit people. Pay, notice period and right to work are checked before you meet anyone.",
+    seo: {
+      title: "Finance & Accounting Staffing in the US, Canada and UAE | Rivago",
+      description: "Finance staffing for FP&A, accounting, compliance, AML, treasury and audit roles in the US, Canada and the UAE. Contract, contract-to-hire or permanent.",
+    },
+    rich: rich.finance,
     jobDepts: ["Finance"],
-    core: ["FP&A analysts & managers", "Controllers & accountants", "Compliance & AML", "Treasury analysts", "Internal audit"],
   },
-  aerospace: { jobDepts: [], core: [] },
-  telecom: { jobDepts: [], core: [] },
-  automotive: { jobDepts: [], core: [] },
+  aerospace: {
+    name: "Aerospace & defense",
+    title: { top: "Aerospace hires", em: "who can work on the program." },
+    lede: "We find engineers, quality people and program leaders for aerospace and defense companies and their suppliers. Clearance comes up at the brief, not after the offer.",
+    seo: {
+      title: "Aerospace & Defense Staffing and Recruitment | Rivago",
+      description: "Aerospace and defense recruitment for systems, avionics, structures, RF, quality and program roles. Clearance needs are settled at the brief.",
+    },
+    rich: rich.aerospace,
+    jobDepts: [],
+  },
+  telecom: {
+    title: { top: "Telecom hires from", em: "both sides of the market." },
+    lede: "We find network, 5G, RF and field operations people, for operators and for the suppliers who build for them.",
+    seo: {
+      title: "Telecom Staffing & Network Engineer Recruitment | Rivago",
+      description: "Telecom recruitment for network architects, 5G core, RF, SDN/NFV, OSS/BSS and field operations roles, for operators and suppliers.",
+    },
+    rich: rich.telecom,
+    jobDepts: [],
+  },
+  automotive: {
+    title: { top: "Automotive people", em: "for the software and the line." },
+    lede: "We find software, battery, safety and manufacturing people for carmakers, their suppliers and new mobility companies.",
+    seo: {
+      title: "Automotive Staffing & Engineering Recruitment | Rivago",
+      description: "Automotive recruitment for vehicle software, ADAS, battery, powertrain, functional safety and plant roles, for carmakers and suppliers.",
+    },
+    rich: rich.automotive,
+    jobDepts: [],
+  },
   supply: {
+    name: "Supply chain",
+    title: { top: "People who keep", em: "your operation moving." },
+    lede: "We find and place supply chain, logistics, warehouse, plant and procurement people. We compare the size of the site, not just the job title.",
+    seo: {
+      title: "Supply Chain & Logistics Staffing | US, Canada, UAE | Rivago",
+      description: "Supply chain and operations staffing for logistics, distribution, plant, engineering, planning and procurement roles in the US, Canada and the UAE.",
+    },
+    rich: rich.supply,
     jobDepts: ["Operations"],
-    core: [
-      "Supply chain & demand planning",
-      "Logistics & transportation",
-      "Distribution centre & plant managers",
-      "Manufacturing, process & quality engineers",
-      "Procurement",
-    ],
   },
   sales: {
+    title: { top: "Sales and marketing hires", em: "with results you can check." },
+    lede: "We find and place account executives, customer success, sales engineering and marketing people. We ask what the target was, and how much of it was theirs.",
+    seo: {
+      title: "Sales & Marketing Staffing in the US, Canada and UAE | Rivago",
+      description: "Sales and marketing staffing for account executives, customer success, demand generation, product marketing and sales engineers in the US, Canada and the UAE.",
+    },
+    rich: rich.sales,
     jobDepts: ["Sales & Marketing"],
-    core: ["Account executives", "Customer success", "Demand generation & product marketing", "Sales engineers & implementation"],
   },
   people: {
+    name: "HR",
+    title: { top: "HR hires for the team", em: "behind your team." },
+    lede: "We find and place HR business partners, recruiters, talent leaders, and pay and training specialists. For good, or for one hiring push.",
+    seo: {
+      title: "HR & Recruiter Staffing in the US, Canada and UAE | Rivago",
+      description: "HR staffing for HR business partners, HR managers, recruiters, sourcers, talent acquisition, compensation and L&D roles in the US, Canada and the UAE.",
+    },
+    rich: rich.people,
     jobDepts: ["People"],
-    core: ["HR business partners & managers", "Technical recruiters & sourcers", "Talent acquisition managers", "Compensation & benefits", "L&D"],
   },
 };
 
