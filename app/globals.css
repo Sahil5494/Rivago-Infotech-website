@@ -4136,18 +4136,13 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 @media(max-width:640px){.sec-facts .page-hero-meta-row{padding:14px 10px}.sec-facts strong{font-size:var(--fz5)}}
 .ind-ways.sec-ways{background:var(--surface-1)}
 .sec-ways .ind-ways-l a:hover{background:#FFFFFF}
-/* Closing: one card in the staircase's soft green, one message, one button. */
+/* Closing: one message, one button, on the dark ground. */
 .close{background:var(--grad-glow),var(--surface-1)}
-.close-card{display:flex;align-items:center;justify-content:space-between;gap:40px 64px;padding:76px 64px;border-radius:28px;background:#DCEFE4;color:#0A1A0C}
-.close-card h2{margin:0;max-width:9ch;font-size:clamp(46px,5.6vw,80px);font-weight:500;letter-spacing:-.045em;line-height:1;color:#0A1A0C}
-.close-act{flex:none}
-.close-act .btn{padding:20px 34px;border-radius:999px;background:#0E5C3C;color:#FFFFFF;font-size:var(--fz7)}
-.close-act .btn:hover{background:#0A1A0C;color:#FFFFFF}
-.close-act .btn:focus-visible{outline:3px solid #0A1A0C;outline-offset:4px}
-.close-act p{margin:16px 0 0;font-size:var(--fz5);color:#24382C;text-wrap:balance}
-.close-seek{margin:28px 0 0;text-align:center;font-size:var(--fz4);color:var(--text-2)}
+.close-txt{text-align:center}
+.close-txt h2{margin:0;font-size:clamp(42px,4.6vw,64px);font-weight:500;letter-spacing:-.04em;line-height:1.04;color:var(--text-1);text-wrap:balance}
+.close-txt p{margin:22px auto 32px;max-width:40ch;font-size:var(--fz7);line-height:1.6;color:var(--text-2);text-wrap:balance}
+.close-txt .close-seek{margin:26px auto 0;font-size:var(--fz4)}
 .close-seek a{color:var(--text-1);text-decoration:underline;text-underline-offset:4px}
-@media(max-width:760px){.close-card{flex-direction:column;align-items:flex-start;padding:40px 28px 36px;border-radius:24px}}
 /* Proof on a sector page: a client's words, then the people placed, sliding
    past in two rows. They pause under the pointer; with reduced motion they
    stand still, wrapped. */

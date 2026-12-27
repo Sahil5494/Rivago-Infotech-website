@@ -549,14 +549,12 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       {rich ? (
         <section className="section close inv">
           <div className="wrap">
-            <div className="close-card gs">
-              <h2>Tell us who you need.</h2>
-              <div className="close-act">
-                <button type="button" className="btn" data-hire>Submit a brief <Arrow /></button>
-                <p>A partner replies within one business day.</p>
-              </div>
+            <div className="close-txt gs">
+              <h2>Tell us who <em>you need.</em></h2>
+              <p>A short form is enough to start.<br />A partner replies within one business day.</p>
+              <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
+              {jobs.length > 0 && <p className="close-seek">Looking for a job? <Link href={allHref}>See our open roles</Link></p>}
             </div>
-            {jobs.length > 0 && <p className="close-seek gs">Looking for a job? <Link href={allHref}>See our open roles</Link></p>}
           </div>
         </section>
       ) : (
