@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
-import { Geist, Geist_Mono } from "next/font/google";
+import { preload } from "react-dom";
+import "./fonts.css";
 import "./globals.css";
 import { SiteNav, SiteFooter, SitePageNav } from "@/components/SiteChrome";
 import HireModal from "@/components/HireModal";
@@ -10,18 +11,9 @@ import ScrollReveals from "@/components/ScrollReveals";
 /* Geist is the only text face. The reference sets everything in one family
    (Euclid Circular A, which is licensed) at just three weights — 400, 500
    and 700 — so those are the three loaded here. There is no serif: the
-   italic accent the hero used has been folded into this family. */
-const geist = Geist({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
+   italic accent the hero used has been folded into this family.
+   The files are ours: see fonts.css. These two are on every page. */
+const FONTS = ["/fonts/geist-latin.woff2", "/fonts/geist-mono-latin.woff2"];
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -50,13 +42,14 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  FONTS.forEach((f) => preload(f, { as: "font", type: "font/woff2", crossOrigin: "anonymous" }));
   return (
     /* data-scroll-behavior tells Next that <html> scrolls smoothly, so it
        switches that off while changing page. Without it every link glided
        towards the top of the new page, ScrollTrigger.refresh() (ScrollReveals)
        cut in part-way, and the page opened stuck where the last one had been
        scrolled to. */
-    <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <SiteNav />
         {children}
