@@ -60,6 +60,7 @@ const PATHS: Record<string, React.ReactNode> = {
   battery: <><rect x="2.5" y="6.5" width="15" height="9" rx="2" {...P} /><path d="M19.5 9.5v3M10.8 8.3L8.3 11.3h3.4l-2.5 3" {...P} /></>,
   car: <><path d="M4.3 15.5H2.5v-3.8l2.2-.9L7 6.5h7.3l3 4.3 2.2.8v3.9h-1.8M8.1 15.5h5.8M4.7 10.8h12.6M10.7 6.5v4.3" {...P} /><circle cx="6.2" cy="15.6" r="1.9" {...P} /><circle cx="15.8" cy="15.6" r="1.9" {...P} /></>,
   eye: <><path d="M2.5 11S5.5 5.5 11 5.5 19.5 11 19.5 11 16.5 16.5 11 16.5 2.5 11 2.5 11z" {...P} /><circle cx="11" cy="11" r="2.6" {...P} /></>,
+  globe: <><circle cx="11" cy="11" r="7.8" {...P} /><path d="M3.2 11h15.6M11 3.2c2.3 2.2 3.4 4.8 3.4 7.8s-1.1 5.6-3.4 7.8c-2.3-2.2-3.4-4.8-3.4-7.8S8.7 5.4 11 3.2z" {...P} /></>,
 };
 
 export default function RoleIcon({ name }: { name: string }) {

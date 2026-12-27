@@ -1,647 +1,287 @@
-/* eslint-disable @next/next/no-img-element --
-   The client-logo marquee sizes each mark with an inline max-height that
-   next/image would fight, and the logos are small pre-optimised PNGs served
-   from /public. Every one carries real alt text. */
+/* eslint-disable @next/next/no-img-element -- local article pictures, sized by CSS */
 import type { Metadata } from "next";
 import Link from "next/link";
-import ServicesClient from "./ServicesClient";
-import GlobeCanvas from "./_components/GlobeCanvas";
-import { STAGES } from "@/lib/process";
-import { firm, numberWord, offices } from "@/lib/routes";
-import "./services.css";
+import { routes, firm, offices, numberWord, marketsSentence, industryHref, articleHref } from "@/lib/routes";
+import { costAnswer, guaranteeAnswer } from "@/lib/terms";
 import { ogBase } from "@/lib/og";
+import { practices } from "@/app/industries/data";
+import { articles } from "@/app/resources/data";
+import { testimonials } from "@/lib/testimonials";
+import Faq, { type FaqItem } from "@/components/Faq";
+import LogoMarquee from "@/components/LogoMarquee";
+import RoleIcon from "@/components/RoleIcon";
+import GlobeCanvas from "./_components/GlobeCanvas";
+import ServiceFinder, { type Need } from "./ServiceFinder";
 
-/* The Staffing Solutions page, ported from the supplied reference.
-   Its stylesheet is the reference's own, scoped under .svc2 in
-   ./services.css so its overrides do not reach the other pages. */
+/* The Services hub. Its own layout, on purpose: the firm asked for it to look
+ * different from the industry pages. It is built round one question, "which
+ * service do I need?": a finder in the hero, how long each kind of hire
+ * lasts, then the seven with their terms.
+ *
+ * Every term here repeats that service's own page. Change them together. */
+
+const BASE = "https://rivagoinfotech.com";
+const title = "Staffing & Recruitment Services | Rivago Infotech";
+const description =
+  "Seven ways to hire: direct hire, contract, temporary, executive search, RPO, interim leadership and Employer of Record, across the US, Canada, the UAE and India.";
 
 export const metadata: Metadata = {
-  title: "Staffing Solutions & Recruitment Services | Rivago Infotech",
-  description:
-    "Contract, contract-to-hire and direct hire across four countries. A specialist partner runs the search end to end — and stays on the line for every role after it.",
-  alternates: { canonical: "https://rivagoinfotech.com/services" },
-  openGraph: {
-    ...ogBase,
-    type: "website",
-    siteName: "Rivago Infotech",
-    title: "Staffing Solutions & Recruitment Services | Rivago Infotech",
-    description:
-      "Contract, contract-to-hire and direct hire across four countries. A specialist partner runs the search end to end — and stays on the line for every role after it.",
-    url: "/services",
-  },
+  title,
+  description,
+  alternates: { canonical: `${BASE}${routes.services}` },
+  openGraph: { ...ogBase, type: "website", siteName: "Rivago Infotech", title, description, url: routes.services },
 };
+
+/* `d` describes it. `who`, `pay` and `safe` are its terms: whose
+   payroll the person is on, what the client is billed, and what
+   happens when it doesn't work out. */
+const services: { t: string; d: string; icon: string; href: string; who: string; pay: string; safe: string }[] = [
+  { t: "Direct hire", d: "Permanent people for your own team, at any level.", icon: "recruit", href: routes.directHire, who: "Yours", pay: "A fee when someone starts", safe: "90-day replacement guarantee" },
+  { t: "Contract & contract-to-hire", d: "Skilled people for a fixed term. Keep them if it works out.", icon: "regulatory", href: routes.contractStaffing, who: "Ours", pay: "The hours they work", safe: "Replaced free in the first two weeks" },
+  { t: "Temporary staffing", d: "Extra people for busy seasons, peaks and leave cover.", icon: "plan", href: routes.temporaryStaffing, who: "Ours", pay: "The time they work", safe: "Same-day cover if someone doesn\u2019t arrive" },
+  { t: "Executive search", d: "Confidential searches for VP to C\u2011suite roles.", icon: "target", href: routes.executiveSearch, who: "Yours", pay: "A retainer, usually in three parts", safe: "12-month replacement guarantee" },
+  { t: "Interim leadership", d: "An experienced leader to hold the role while you decide.", icon: "org", href: routes.interimLeadership, who: "Neither. They work on assignment", pay: "The days they work", safe: "Replaced free in the first two weeks" },
+  { t: "Recruitment outsourcing (RPO)", d: "A recruiting team that works inside yours, under your brand.", icon: "people", href: routes.rpo, who: "Yours", pay: "A monthly or project fee", safe: "Targets in writing, reported every week" },
+  { t: "Employer of Record", d: "Hire in a country where you have no company. We employ them.", icon: "globe", href: routes.employerOfRecord, who: "Ours", pay: "A monthly fee per person, plus employer costs", safe: "We handle a lawful exit" },
+];
+
+/* The finder. Contract and contract-to-hire share a page. */
+const needs: Need[] = [
+  { need: "Fill a permanent role", t: "Direct hire", d: "Three to five screened candidates. You pay a fee when someone starts.", href: routes.directHire },
+  { need: "Add skills to a project", t: "Contract", d: "Skilled people for a fixed term. We employ them and run their payroll.", href: routes.contractStaffing },
+  { need: "Try someone before I commit", t: "Contract-to-hire", d: "They start on contract, then move to your payroll if it works out.", href: routes.contractStaffing },
+  { need: "Cover a busy season or leave", t: "Temporary staffing", d: "Extra people for days or weeks, on our payroll.", href: routes.temporaryStaffing },
+  { need: "Hire a senior leader", t: "Executive search", d: "A confidential search for VP to C\u2011suite roles.", href: routes.executiveSearch },
+  { need: "Fill a leadership gap now", t: "Interim leadership", d: "An experienced leader who holds the role while you decide.", href: routes.interimLeadership },
+  { need: "Hire fifty people or more a year", t: "RPO", d: "A recruiting team that works inside yours, under your brand.", href: routes.rpo },
+  { need: "Hire where we have no company", t: "Employer of Record", d: "You choose the person. We employ them in their country.", href: routes.employerOfRecord },
+];
+
+/* How long each kind of hire lasts, as columns of the chart: 1 days, 2 weeks,
+   3 months, 4 for good. From the service pages' own descriptions. RPO and
+   Employer of Record aren't about how long, so they sit under it. */
+const spans: { t: string; d: string; from: number; to: number; href: string }[] = [
+  { t: "Temporary staffing", d: "Peaks and leave cover", from: 1, to: 2, href: routes.temporaryStaffing },
+  { t: "Interim leadership", d: "A leader until you decide", from: 2, to: 3, href: routes.interimLeadership },
+  { t: "Contract", d: "A project", from: 3, to: 3, href: routes.contractStaffing },
+  { t: "Contract-to-hire", d: "Try first, then keep", from: 3, to: 4, href: routes.contractStaffing },
+  { t: "Direct hire", d: "Your own team", from: 4, to: 4, href: routes.directHire },
+  { t: "Executive search", d: "Your leaders", from: 4, to: 4, href: routes.executiveSearch },
+];
+
+const lanes: { t: string; we: string; you: string }[] = [
+  { t: "Brief", we: "Agree the must-haves, the date and the right service.", you: "One sixty-minute call." },
+  { t: "First profiles", we: "Approach people directly and show you a few early.", you: "Tell us what to correct." },
+  { t: "Screening", we: "Interview each person and write up our notes.", you: "Nothing." },
+  { t: "Interviews", we: "Schedule every round and collect the feedback.", you: "Meet the shortlist and choose." },
+  { t: "First day", we: "Handle the offer and any counter-offer.", you: "Approve the offer. Welcome them." },
+];
+
+const faq: FaqItem[] = [
+  { q: "What\u2019s the difference between contract, contract-to-hire and direct hire?", a: "With contract, the person works for you for a fixed term and stays on our payroll. Contract-to-hire starts the same way, and you can move them to your payroll later. With direct hire, they join your payroll from the first day." },
+  { q: "How quickly can you find people?", a: "It depends on the role. A clear contract role moves faster than an executive search. On the first call we agree a delivery date in writing, and if it has to move, you hear from us early." },
+  { q: "We already have a staffing partner. Can we still work with you?", a: "Yes. We can work next to other agencies or exclusively. If sharing a role makes it harder to fill, we\u2019ll tell you." },
+  { q: "Can you hire a whole team?", a: "Yes. For a project, we can set up and run a contract team for you, with one contract and one point of contact. For steady hiring at volume, a dedicated team can work under your brand and in your own hiring system." },
+  { q: "What does it cost?", a: costAnswer },
+  { q: "What happens if a hire doesn\u2019t work out?", a: guaranteeAnswer },
+];
+
+const guides = ["contract-vs-permanent", "employer-of-record", "bad-hire-cost"].flatMap((id) => articles.filter((a) => a.id === id));
+const quotes = testimonials.filter((t) => /^(Technology|Professional)/.test(t.badge));
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${BASE}/` },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${BASE}${routes.services}` },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Staffing and recruitment services",
+    itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.t, url: `${BASE}${s.href}` })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+
+const Arrow = () => (
+  <svg className="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+const Eyebrow = ({ children }: { children: React.ReactNode }) => (
+  <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>{children}</div>
+);
 
 export default function ServicesPage() {
   return (
     <>
-      <div className="svc2">
-        <section className="svh inv">
-          <div className="svh-inner">
-            <div className="svh-eyb rv"><span className="dot"></span>Staffing Solutions · How Rivago engages</div>
-            <h1 className="rv rv2">Staffing for every role,<br />at <em>every level.</em></h1>
-            <p className="rv rv3">Contract, contract-to-hire and direct hire across four countries. A specialist partner runs the search end to end — and stays on the line for every role after it.</p>
-            <div className="svh-cta rv rv4">
-              <a className="btn btn--primary btn--lg" href="/hire-talent#intake" data-help>Let&apos;s Talk <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="#030C05" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
-              <Link className="btn btn--secondary btn--lg" href="/resources">Read our hiring guides</Link>
+      {jsonLd.map((d) => <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />)}
+
+      {/* ── HERO ── the promise on the left, the finder on the right. */}
+      <header className="page-hero inv svx-hero">
+        <div className="svx-hero-in">
+          <div>
+            <Eyebrow>Staffing services</Eyebrow>
+            <h1 className="gs">Staffing for every role, <em>at every level.</em></h1>
+            <p className="lead gs">For good, for a project, or for a busy month. One partner helps you choose, and runs the search.</p>
+            <div className="svx-btns gs">
+              <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
+              <a className="btn btn-ghost" href="#services">See all seven</a>
+            </div>
+            <p className="svx-proof gs"><b>{firm.hiresPlaced}</b> hires placed since {firm.foundedYear}</p>
+          </div>
+          <ServiceFinder needs={needs} />
+        </div>
+      </header>
+
+      <section className="sec-logos" aria-label="Trusted by teams including">
+        <div className="clients-label">Trusted by teams including</div>
+        <LogoMarquee />
+      </section>
+
+      {/* ── HOW LONG ── the chart. */}
+      <section className="section lt sec-roles sec-gap" id="how-long">
+        <div className="wrap">
+          <div className="svx-head">
+            <div><Eyebrow>Where to start</Eyebrow><h2 className="section-h2 gs sec-h">How long do you <em>need them?</em></h2></div>
+            <p className="gs">That one answer rules out most of the list. Pick the one that fits, and see how it works.</p>
+          </div>
+          <div className="svx-chart gs">
+            <div className="svx-cols" aria-hidden="true"><span>Days</span><span>Weeks</span><span>Months</span><span>For good</span></div>
+            <ul>
+              {spans.map((x) => (
+                <li key={x.t}><Link href={x.href} className={x.to === 4 ? "keep" : ""} style={{ gridColumn: `${x.from} / ${x.to + 1}` }}>
+                  <span><b>{x.t}</b><i>{x.d}</i><span className="svx-sr">{x.from === 4 ? "For good" : `${["Days", "Weeks", "Months"][x.from - 1]}${x.to > x.from ? ` to ${["weeks", "months", "for good"][x.to - 2]}` : ""}`}</span></span><Arrow />
+                </Link></li>
+              ))}
+            </ul>
+          </div>
+          <div className="svx-two gs">
+            <p><b>Hiring many people?</b> <Link href={routes.rpo}>RPO</Link> puts a recruiting team inside yours. It usually makes sense from about fifty hires a year.</p>
+            <p><b>No company in that country?</b> <Link href={routes.employerOfRecord}>Employer of Record</Link> lets you hire there. We employ the person for you.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── THE SEVEN ── one row each, with its terms. */}
+      <section className="section lt probs sec-gap" id="services">
+        <div className="wrap">
+          <div className="svx-head">
+            <div><Eyebrow>All services</Eyebrow><h2 className="section-h2 gs sec-h">Seven services, <em>and their terms.</em></h2></div>
+            <p className="gs">Whose payroll they&rsquo;re on, what you pay for, and what happens if it doesn&rsquo;t work out.</p>
+          </div>
+          <ul className="svx-rows">
+            {services.map((s) => (
+              <li className="gs" key={s.t}>
+                <Link href={s.href}>
+                  <span className="svx-i"><RoleIcon name={s.icon} /></span>
+                  <div className="svx-r-t"><h3>{s.t}</h3><p>{s.d}</p></div>
+                  <dl>
+                    <div><dt>Payroll</dt><dd>{s.who}</dd></div>
+                    <div><dt>You pay for</dt><dd>{s.pay}</dd></div>
+                    <div><dt>If it doesn&rsquo;t work out</dt><dd>{s.safe}</dd></div>
+                  </dl>
+                  <Arrow />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── WHO DOES WHAT ── two lanes: ours, and the client's. */}
+      <section className="section inv svx-work" id="how-a-search-runs">
+        <div className="wrap">
+          <div className="svx-head">
+            <div><Eyebrow>How we work</Eyebrow><h2 className="section-h2 gs sec-h">We do the work. <em>You make the choice.</em></h2></div>
+            <p className="gs">The same partner stays with you from the brief to the first day, whichever service you choose.</p>
+          </div>
+          <ol className="svx-lanes gs">
+            {lanes.map((l) => (
+              <li key={l.t}><h3>{l.t}</h3><p className="we"><b>We</b>{l.we}</p><p className="you"><b>You</b>{l.you}</p></li>
+            ))}
+          </ol>
+          <ul className="svx-vows">
+            <li className="gs"><b>A date, in writing</b>Agreed on the first call. If it has to move, you hear from us early.</li>
+            <li className="gs"><b>A short list</b>Three to five candidates for a permanent role, each with written notes.</li>
+            <li className="gs"><b>An honest answer</b>If a smaller service is enough, we&rsquo;ll tell you.</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* ── CLIENTS ── two real quotes, side by side. */}
+      <section className="section lt sec-roles svx-said" aria-label="What clients say">
+        <div className="wrap">
+          {quotes.map((q) => (
+            <figure className="gs" key={q.name}><blockquote>&ldquo;{q.quote}&rdquo;</blockquote><figcaption><b>{q.name}</b>{q.role}</figcaption></figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="gd inv">
+        <div className="gd-inner">
+          <div className="gd-card">
+            <div className="gd-map gs"><GlobeCanvas /></div>
+            <div className="gd-info gs">
+              <Eyebrow>Where we work</Eyebrow>
+              <h2>Four countries, ten industries, <em>one contract.</em></h2>
+              <p className="gd-lead">We recruit in {marketsSentence()}, from {numberWord(offices.length)} offices in {numberWord(new Set(offices.map((o) => o.country)).size)} countries.</p>
+              <ul className="svx-pills">
+                {practices.map((p) => <li key={p.id}><Link href={industryHref(p.id)}>{p.navLabel.replace("defence", "defense")}</Link></li>)}
+              </ul>
+              <Link className="gd-browse" href={`${routes.about}#offices`}>See our offices <Arrow /></Link>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="cli">
-          <div className="cli-lab">Trusted by the teams we hire for</div>
-          <div className="cli-mask">
-            <div className="cli-track"><span className="cli-chip"><img src="/assets/clients/w-hexaware.png" alt="Hexaware" style={{maxHeight: "43px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-synechron.png" alt="Synechron" style={{maxHeight: "25px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-saama.png" alt="Saama" style={{maxHeight: "31px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-infovision.png" alt="InfoVision" style={{maxHeight: "54px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-genpact.png" alt="Genpact" style={{maxHeight: "35px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-persistent.png" alt="Persistent" style={{maxHeight: "54px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-albert-mackenzie.png" alt="Albert & Mackenzie" style={{maxHeight: "20px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-deutsch-kerrigan.png" alt="Deutsch Kerrigan" style={{maxHeight: "23px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-vibrantcare.png" alt="VibrantCare" style={{maxHeight: "35px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-hcl.png" alt="HCL" style={{maxHeight: "15px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-hexaware.png" alt="Hexaware" style={{maxHeight: "43px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-synechron.png" alt="Synechron" style={{maxHeight: "25px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-saama.png" alt="Saama" style={{maxHeight: "31px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-infovision.png" alt="InfoVision" style={{maxHeight: "54px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-genpact.png" alt="Genpact" style={{maxHeight: "35px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-persistent.png" alt="Persistent" style={{maxHeight: "54px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-albert-mackenzie.png" alt="Albert & Mackenzie" style={{maxHeight: "20px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-deutsch-kerrigan.png" alt="Deutsch Kerrigan" style={{maxHeight: "23px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-vibrantcare.png" alt="VibrantCare" style={{maxHeight: "35px"}} decoding="async" /></span><span className="cli-chip"><img src="/assets/clients/w-hcl.png" alt="HCL" style={{maxHeight: "15px"}} decoding="async" /></span></div>
+      <section className="section lt probs sec-gap">
+        <div className="wrap">
+          <div className="svx-head">
+            <div><Eyebrow>Guides</Eyebrow><h2 className="section-h2 gs sec-h">Read this <em>before you decide.</em></h2></div>
+            <Link className="ind-row-all gs" href={routes.resources}>All guides <Arrow /></Link>
           </div>
-        </section>
+          <ul className="svx-guides">
+            {guides.map((a) => (
+              <li className="gs" key={a.id}>
+                <Link href={articleHref(a.id)}>
+                  {a.image && <img src={a.image.src} alt="" loading="lazy" />}
+                  <span className="svx-g-b"><span className="svx-g-m">{a.categoryLabel} · {a.readTime}</span><h3>{a.title}</h3><p>{a.dek}</p></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
+      <section className="section lt sec-roles sec-gap svx-faq">
+        <div className="wrap">
+          <Eyebrow>FAQ</Eyebrow>
+          <h2 className="section-h2 gs sec-h">What companies ask <em>before they sign.</em></h2>
+          <Faq items={faq} />
+          <p className="svx-mail gs">Have another question? Email <a href="mailto:questions@rivagoinfotech.com">questions@rivagoinfotech.com</a></p>
+        </div>
+      </section>
 
-
-
-
-
-
-
-        <section className="why">
-          <div className="why-inner">
-            <div className="why-top">
-              <div>
-                <div className="why-eyb rv">Why Rivago</div>
-                <h2 className="rv">Staffing, done the way<br />it <em>should be.</em></h2>
-                <p className="why-lead rv rv2">Most agencies sell volume and hand your role to a junior. We do the opposite — one senior partner owns the search end to end, sources the people who never apply, and puts the commitments that matter in writing before you sign.</p>
-              </div>
-              <div className="why-numsr rv rv2">
-                {/* Was 48h median shortlist and a 94% offer-accept rate over
-                    "the last 12 months" — neither measured. The third read
-                    "10 specialist practices" and matched nothing on the site:
-                    this page carries nine sector rails and industriesList has
-                    eight. It is no longer a count. */}
-                <div className="why-numr"><div className="v t">A date in writing</div><h3>Agreed on the intake call</h3><p>Not a range, and not revised quietly if it slips.</p></div>
-                <div className="why-numr"><div className="v t">One partner</div><h3>Brief to placement</h3><p>Whoever takes the brief runs the search.</p></div>
-                <div className="why-numr"><div className="v t">Every sector</div><h3>Specialist practices</h3><p>A named lead in each market we cover.</p></div>
-                <div className="why-numr"><div className="v">4</div><h3>Countries covered</h3><p>US, Canada, the UAE and India.</p></div>
-              </div>
-            </div>
-            <div className="why-grid">
-              <div className="why-card rv"><div className="why-ico"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2l2.2 4.4 4.8.7-3.5 3.4.8 4.8L11 13l-4.3 2.3.8-4.8L4 7.1l4.8-.7z" stroke="var(--accent)" strokeWidth="1.5" strokeLinejoin="round" /></svg></div><h3>Senior recruiters only</h3><p>Every search is run by a specialist with 7+ years in your field — no juniors learning on your role.</p></div>
-              <div className="why-card rv rv2"><div className="why-ico"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="9" cy="9" r="6" stroke="var(--accent)" strokeWidth="1.5" /><path d="M14 14l5 5" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" /></svg></div><h3>Access to hidden talent</h3><p>A private network of senior operators who never touch a job board — reached directly, on your behalf.</p></div>
-              <div className="why-card rv rv3"><div className="why-ico"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="7" cy="8" r="3" stroke="var(--accent)" strokeWidth="1.5" /><circle cx="15" cy="8" r="3" stroke="var(--accent)" strokeWidth="1.5" /><path d="M2 18c0-2.5 2-4.5 4.5-4.5M20 18c0-2.5-2-4.5-4.5-4.5" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" /></svg></div><h3>Inclusive shortlists</h3><p>Calibrated scorecards and diverse, fairly-assessed slates on every role — bias designed out from the brief.</p></div>
-              <div className="why-card rv rv4"><div className="why-ico"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 19s-7-4.2-7-9a4 4 0 017-2.6A4 4 0 0118 10c0 4.8-7 9-7 9z" stroke="var(--accent)" strokeWidth="1.5" strokeLinejoin="round" /></svg></div><h3>Care past the offer</h3><p>Structured check-ins at 3, 6 and 12 months — we stay invested long after the placement is made.</p></div>
-            </div>
-          </div>
-        </section>
-
-        <section className="eng">
-          <div className="eng-inner">
-            <div className="eng-eyb rv">How we engage</div>
-            <h2 className="rv">Three ways to put a<br />partner on <em>the role.</em></h2>
-            <p className="eng-lead rv rv2">One quality bar across all three. Tell us the role and your partner will recommend the right structure before you commit — no pressure to over-buy.</p>
-            <div className="eng-grid">
-              <div className="eng-card rv">
-                <div className="eng-num">01</div>
-                <h3>Direct hire</h3>
-                <p>Permanent placements across every function and level. Pay only on a hire that sticks past the guarantee window — fast, low-risk, no retainer.</p>
-                <ul className="eng-list"><li><svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6l4 4L13 1" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>Delivery date agreed in writing</li><li><svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6l4 4L13 1" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>90-day replacement guarantee</li><li><svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6l4 4L13 1" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>No upfront fee</li></ul>
-              </div>
-              <div className="eng-card feat lt rv rv2">
-                <span className="eng-tag">Most popular</span>
-                <div className="eng-num">02</div>
-                <h3>Contract &amp; contract-to-hire</h3>
-                <p>Skilled professionals on flexible terms — scale up, trial before you commit, or convert to permanent. We run payroll and compliance.</p>
-                <ul className="eng-list"><li><svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6l4 4L13 1" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>A date agreed upfront</li><li><svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6l4 4L13 1" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>Payroll &amp; compliance handled</li><li><svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6l4 4L13 1" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>Convert to permanent anytime</li></ul>
-              </div>
-              <div className="eng-card rv rv3">
-                <div className="eng-num">03</div>
-                <h3>Temporary staffing</h3>
-                <p>On-demand professionals for peaks, seasonal spikes and leave cover. Deployed fast, fully compliant, scaled up or down as the work changes.</p>
-                <ul className="eng-list"><li><svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6l4 4L13 1" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>Deployed in days, not weeks</li><li><svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6l4 4L13 1" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>Payroll &amp; compliance handled</li><li><svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6l4 4L13 1" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>Scale up or down anytime</li></ul>
-              </div>
+      {/* ── CTA ── a full-width band. */}
+      <section className="inv svx-end">
+        <div className="wrap">
+          <h2 className="gs">Not sure which one? <em>Just tell us the work.</em></h2>
+          <div className="gs">
+            <p>We&rsquo;ll recommend a service and say why. The partner who reads your brief runs the search.</p>
+            <div className="svx-btns">
+              <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
+              <Link className="btn btn-ghost" href={routes.viewJobs}>I&rsquo;m looking for a job</Link>
             </div>
           </div>
-        </section>
-
-        <section className="rls lt">
-          <div className="rls-inner">
-            <div className="rls-eyb rv">Roles we fill</div>
-            <h2 className="rv">Specialists, not <em>generalists.</em></h2>
-            <p className="rls-lead rv rv2">Pick a domain. Every partner runs one practice and has placed inside it for years — so they know the titles, the org charts and the people who never apply through a portal. Here is a sample of the roles we fill, and what it looks like when we do.</p>
-            <div className="rls-tabs rv rv2"><button className="rls-tab on" data-rls="tech">Technology</button><button className="rls-tab" data-rls="health">Healthcare</button><button className="rls-tab" data-rls="legal">Legal</button><button className="rls-tab" data-rls="fin">Finance</button><button className="rls-tab" data-rls="aero">Aerospace & Defence</button><button className="rls-tab" data-rls="telecom">Telecom</button><button className="rls-tab" data-rls="auto">Automotive</button><button className="rls-tab" data-rls="supply">Supply & Operations</button><button className="rls-tab" data-rls="sales">Sales & Marketing</button></div>
-            <div className="rls-panel on" data-rls-panel="tech">
-              <div className="rls-head"><h3>Technology</h3><span className="cnt">Roles we fill in this sector</span></div>
-              <p style={{fontSize: "var(--fz6)", color: "var(--text2)", lineHeight: 1.7, fontWeight: 400, maxWidth: "680px", marginBottom: "26px"}}>AI, data and platform engineering talent — from ML and LLM engineers to the leaders who build the teams around them — across cloud-native and enterprise stacks.</p>
-              <div className="rls-ind">
-                <div>
-                  <div className="rls-illabel">Roles we fill in this sector</div>
-                  <div className="rls-irlist">
-                    <div className="rls-ir"><span className="nm">VP of AI / ML Engineering</span></div>
-                    <div className="rls-ir"><span className="nm">Principal Software Architect</span></div>
-                    <div className="rls-ir"><span className="nm">Senior Data Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">Senior Java Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">AI / LLM Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">MLOps / Platform Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">Data Scientist</span></div>
-                    <div className="rls-ir"><span className="nm">GCP AI Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">Java Microservices Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">React / Frontend Engineer</span></div>
-                  </div>
-                </div>
-                <div className="rls-panelR">
-                  <div className="rls-note">
-
-                    <div className="rls-note-tag">What makes this market hard</div>
-
-                    <p>The strongest platform and ML engineers are rarely on the market for more than a fortnight, and almost none of them apply. A search that waits for inbound applications is choosing from the people every other employer passed on first.</p>
-
-                  </div>
-                  <div className="rls-statgrid">
-                    <div className="rls-stat"><div className="v t">Scorecard first</div><div className="l">Agreed before a single approach is made</div></div>
-                    <div className="rls-stat"><div className="v t">Passive-first</div><div className="l">Most of this market is not on a job board</div></div>
-                    <div className="rls-stat"><div className="v t">Screened on the stack</div><div className="l">Not on the keywords in a CV</div></div>
-                    <div className="rls-stat"><div className="v t">One partner</div><div className="l">Whoever took the brief runs the search</div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-              <div className="rls-panel" data-rls-panel="health">
-              <div className="rls-head"><h3>Healthcare</h3><span className="cnt">Roles we fill in this sector</span></div>
-              <p style={{fontSize: "var(--fz6)", color: "var(--text2)", lineHeight: 1.7, fontWeight: 400, maxWidth: "680px", marginBottom: "26px"}}>Provider, payer and life-sciences senior hires — clinical, regulatory and quality leaders, held to the highest credential bar in the firm.</p>
-              <div className="rls-ind">
-                <div>
-                  <div className="rls-illabel">Roles we fill in this sector</div>
-                  <div className="rls-irlist">
-                    <div className="rls-ir"><span className="nm">Chief Medical Officer</span></div>
-                    <div className="rls-ir"><span className="nm">VP of Clinical Development</span></div>
-                    <div className="rls-ir"><span className="nm">Director of Clinical Operations</span></div>
-                    <div className="rls-ir"><span className="nm">VP of Regulatory Affairs</span></div>
-                    <div className="rls-ir"><span className="nm">Director of Medical Affairs</span></div>
-                    <div className="rls-ir"><span className="nm">Head of Quality & 510(k)</span></div>
-                    <div className="rls-ir"><span className="nm">Clinical Research Associate</span></div>
-                    <div className="rls-ir"><span className="nm">Pharmacovigilance Manager</span></div>
-                    <div className="rls-ir"><span className="nm">Biostatistician</span></div>
-                    <div className="rls-ir"><span className="nm">Medical Science Liaison</span></div>
-                  </div>
-                </div>
-                <div className="rls-panelR">
-                  <div className="rls-note">
-
-                    <div className="rls-note-tag">What makes this market hard</div>
-
-                    <p>A clinical leader who is perfect on paper can still be unable to start. Licensure, DHA registration and credentialing run on their own timetable — checked at shortlist they cost a week, checked at offer they cost the search.</p>
-
-                  </div>
-                  <div className="rls-statgrid">
-                    <div className="rls-stat"><div className="v t">Licensure verified</div><div className="l">Checked before a candidate reaches you</div></div>
-                    <div className="rls-stat"><div className="v t">Scope confirmed</div><div className="l">Clinical remit agreed, never assumed</div></div>
-                    <div className="rls-stat"><div className="v t">Scorecard first</div><div className="l">Signed off by the hiring panel</div></div>
-                    <div className="rls-stat"><div className="v t">Replacement guarantee</div><div className="l">Terms agreed upfront, in writing</div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-              <div className="rls-panel" data-rls-panel="legal">
-              <div className="rls-head"><h3>Legal</h3><span className="cnt">Roles we fill in this sector</span></div>
-              <p style={{fontSize: "var(--fz6)", color: "var(--text2)", lineHeight: 1.7, fontWeight: 400, maxWidth: "680px", marginBottom: "26px"}}>First-GC searches, deputy succession and lateral hires for in-house teams scaling across jurisdictions.</p>
-              <div className="rls-ind">
-                <div>
-                  <div className="rls-illabel">Roles we fill in this sector</div>
-                  <div className="rls-irlist">
-                    <div className="rls-ir"><span className="nm">General Counsel</span></div>
-                    <div className="rls-ir"><span className="nm">Deputy General Counsel</span></div>
-                    <div className="rls-ir"><span className="nm">Compliance Director</span></div>
-                    <div className="rls-ir"><span className="nm">Head of Commercial / Privacy</span></div>
-                    <div className="rls-ir"><span className="nm">IP / Patent Counsel</span></div>
-                    <div className="rls-ir"><span className="nm">Regulatory Counsel</span></div>
-                    <div className="rls-ir"><span className="nm">Corporate Counsel</span></div>
-                    <div className="rls-ir"><span className="nm">Contracts Manager</span></div>
-                    <div className="rls-ir"><span className="nm">Data Privacy Counsel</span></div>
-                    <div className="rls-ir"><span className="nm">Employment Counsel</span></div>
-                  </div>
-                </div>
-                <div className="rls-panelR">
-                  <div className="rls-note">
-
-                    <div className="rls-note-tag">What makes this market hard</div>
-
-                    <p>In-house legal hires fail on jurisdiction more often than on ability. Admission, conflicts and the right to advise in the market where the role actually sits are the first three questions, not the last.</p>
-
-                  </div>
-                  <div className="rls-statgrid">
-                    <div className="rls-stat"><div className="v t">Jurisdiction checked</div><div className="l">Admission confirmed where the role sits</div></div>
-                    <div className="rls-stat"><div className="v t">Conflicts raised early</div><div className="l">Before an approach, not after an offer</div></div>
-                    <div className="rls-stat"><div className="v t">Board-level brief</div><div className="l">Taken with the GC or the board itself</div></div>
-                    <div className="rls-stat"><div className="v t">One partner</div><div className="l">No handoff after signature</div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-              <div className="rls-panel" data-rls-panel="fin">
-              <div className="rls-head"><h3>Finance</h3><span className="cnt">Roles we fill in this sector</span></div>
-              <p style={{fontSize: "var(--fz6)", color: "var(--text2)", lineHeight: 1.7, fontWeight: 400, maxWidth: "680px", marginBottom: "26px"}}>CFO succession, treasury, FP&A and the long bench beneath — in markets where we know the comp committees by name.</p>
-              <div className="rls-ind">
-                <div>
-                  <div className="rls-illabel">Roles we fill in this sector</div>
-                  <div className="rls-irlist">
-                    <div className="rls-ir"><span className="nm">Chief Financial Officer</span></div>
-                    <div className="rls-ir"><span className="nm">Head of Treasury</span></div>
-                    <div className="rls-ir"><span className="nm">VP of FP&A</span></div>
-                    <div className="rls-ir"><span className="nm">Head of Risk & Compliance</span></div>
-                    <div className="rls-ir"><span className="nm">Tax Director</span></div>
-                    <div className="rls-ir"><span className="nm">Director of Internal Audit</span></div>
-                    <div className="rls-ir"><span className="nm">Financial Controller</span></div>
-                    <div className="rls-ir"><span className="nm">Head of Financial Reporting</span></div>
-                    <div className="rls-ir"><span className="nm">Fund / Portfolio Accountant</span></div>
-                    <div className="rls-ir"><span className="nm">Quant Analyst</span></div>
-                  </div>
-                </div>
-                <div className="rls-panelR">
-                  <div className="rls-note">
-
-                    <div className="rls-note-tag">What makes this market hard</div>
-
-                    <p>Finance loses more accepted offers to counter-offers than any other function. The conversation about what their employer will do the day they resign belongs at the start of the process, not the week the paperwork goes out.</p>
-
-                  </div>
-                  <div className="rls-statgrid">
-                    <div className="rls-stat"><div className="v t">Regulator-ready</div><div className="l">Screened for the approvals the role needs</div></div>
-                    <div className="rls-stat"><div className="v t">Counter-offer planned</div><div className="l">Discussed before the offer goes out</div></div>
-                    <div className="rls-stat"><div className="v t">Committee-aligned</div><div className="l">The brief agreed with everyone who signs off</div></div>
-                    <div className="rls-stat"><div className="v t">A date in writing</div><div className="l">Agreed on the intake call</div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-              <div className="rls-panel" data-rls-panel="aero">
-              <div className="rls-head"><h3>Aerospace & Defence</h3><span className="cnt">Roles we fill in this sector</span></div>
-              <p style={{fontSize: "var(--fz6)", color: "var(--text2)", lineHeight: 1.7, fontWeight: 400, maxWidth: "680px", marginBottom: "26px"}}>Tier-1 OEMs, defence primes and the supplier ecosystem beneath — cleared talent pre-vetted through Rivago’s cleared-talent program.</p>
-              <div className="rls-ind">
-                <div>
-                  <div className="rls-illabel">Roles we fill in this sector</div>
-                  <div className="rls-irlist">
-                    <div className="rls-ir"><span className="nm">Director of Manufacturing</span></div>
-                    <div className="rls-ir"><span className="nm">Director, Cleared Cybersecurity</span></div>
-                    <div className="rls-ir"><span className="nm">Principal Systems Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">Programme Manager (Cleared)</span></div>
-                    <div className="rls-ir"><span className="nm">Quality / AS9100 Manager</span></div>
-                    <div className="rls-ir"><span className="nm">Head of FAR/AR & Compliance</span></div>
-                    <div className="rls-ir"><span className="nm">Avionics Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">Stress / Structures Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">Propulsion Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">RF / Radar Systems Engineer</span></div>
-                  </div>
-                </div>
-                <div className="rls-panelR">
-                  <div className="rls-note">
-
-                    <div className="rls-note-tag">What makes this market hard</div>
-
-                    <p>Clearance is the timeline. A cleared candidate can start in weeks and an uncleared one needing sponsorship can take most of a year — and ITAR or EAR eligibility can rule someone out after everybody has agreed they are the right hire.</p>
-
-                  </div>
-                  <div className="rls-statgrid">
-                    <div className="rls-stat"><div className="v t">Clearance confirmed</div><div className="l">Status verified before submission</div></div>
-                    <div className="rls-stat"><div className="v t">Export control</div><div className="l">ITAR and EAR eligibility checked upfront</div></div>
-                    <div className="rls-stat"><div className="v t">Programme context</div><div className="l">Screened on the programme, not the title</div></div>
-                    <div className="rls-stat"><div className="v t">A date in writing</div><div className="l">With clearance realities built into it</div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-              <div className="rls-panel" data-rls-panel="telecom">
-              <div className="rls-head"><h3>Telecom</h3><span className="cnt">Roles we fill in this sector</span></div>
-              <p style={{fontSize: "var(--fz6)", color: "var(--text2)", lineHeight: 1.7, fontWeight: 400, maxWidth: "680px", marginBottom: "26px"}}>5G core, fibre rollout and MSO leadership — staffed on both the operator and supplier side, with pricing intelligence across the table.</p>
-              <div className="rls-ind">
-                <div>
-                  <div className="rls-illabel">Roles we fill in this sector</div>
-                  <div className="rls-irlist">
-                    <div className="rls-ir"><span className="nm">VP of Network Operations</span></div>
-                    <div className="rls-ir"><span className="nm">Head of 5G Core Engineering</span></div>
-                    <div className="rls-ir"><span className="nm">Principal Network Architect</span></div>
-                    <div className="rls-ir"><span className="nm">Director, Field Operations</span></div>
-                    <div className="rls-ir"><span className="nm">SDN / NFV Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">Telecom Product Manager</span></div>
-                    <div className="rls-ir"><span className="nm">RF Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">Core Network Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">OSS / BSS Specialist</span></div>
-                    <div className="rls-ir"><span className="nm">Transport / Backhaul Engineer</span></div>
-                  </div>
-                </div>
-                <div className="rls-panelR">
-                  <div className="rls-note">
-
-                    <div className="rls-note-tag">What makes this market hard</div>
-
-                    <p>Operators and their vendors hire from one pool and sit on opposite sides of the same negotiation. A recruiter who only knows one side is working half the market and quoting the wrong rate to both.</p>
-
-                  </div>
-                  <div className="rls-statgrid">
-                    <div className="rls-stat"><div className="v t">Operator and vendor</div><div className="l">Both sides of the market covered</div></div>
-                    <div className="rls-stat"><div className="v t">Passive-first</div><div className="l">The strongest network leaders are not looking</div></div>
-                    <div className="rls-stat"><div className="v t">Scorecard first</div><div className="l">Agreed before sourcing starts</div></div>
-                    <div className="rls-stat"><div className="v t">One partner</div><div className="l">From brief to placement</div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-              <div className="rls-panel" data-rls-panel="auto">
-              <div className="rls-head"><h3>Automotive</h3><span className="cnt">Roles we fill in this sector</span></div>
-              <p style={{fontSize: "var(--fz6)", color: "var(--text2)", lineHeight: 1.7, fontWeight: 400, maxWidth: "680px", marginBottom: "26px"}}>OEM, tier-1 supplier and the new mobility entrants — battery, ADAS and software-defined vehicle talent, sourced before it hits the market.</p>
-              <div className="rls-ind">
-                <div>
-                  <div className="rls-illabel">Roles we fill in this sector</div>
-                  <div className="rls-irlist">
-                    <div className="rls-ir"><span className="nm">VP of Software (SDV)</span></div>
-                    <div className="rls-ir"><span className="nm">Head of Battery Engineering</span></div>
-                    <div className="rls-ir"><span className="nm">ADAS / Autonomy Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">Functional Safety (ISO 26262) Lead</span></div>
-                    <div className="rls-ir"><span className="nm">Head of Supply Quality</span></div>
-                    <div className="rls-ir"><span className="nm">Plant / Production Manager</span></div>
-                    <div className="rls-ir"><span className="nm">Powertrain Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">Embedded Systems Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">Manufacturing Process Engineer</span></div>
-                    <div className="rls-ir"><span className="nm">Vehicle Integration Engineer</span></div>
-                  </div>
-                </div>
-                <div className="rls-panelR">
-                  <div className="rls-note">
-
-                    <div className="rls-note-tag">What makes this market hard</div>
-
-                    <p>Software-defined vehicle work needs people who understand a release cycle and a production line, and there are not many of them. Relocation decides more of these searches than compensation does.</p>
-
-                  </div>
-                  <div className="rls-statgrid">
-                    <div className="rls-stat"><div className="v t">Relocation handled</div><div className="l">Raised on the first call, not at offer</div></div>
-                    <div className="rls-stat"><div className="v t">OEM and supplier</div><div className="l">Both sides of the market covered</div></div>
-                    <div className="rls-stat"><div className="v t">Scorecard first</div><div className="l">Agreed before a single approach</div></div>
-                    <div className="rls-stat"><div className="v t">Replacement guarantee</div><div className="l">Terms agreed upfront, in writing</div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-              <div className="rls-panel" data-rls-panel="supply">
-              <div className="rls-head"><h3>Supply & Operations</h3><span className="cnt">Roles we fill in this sector</span></div>
-              <p style={{fontSize: "var(--fz6)", color: "var(--text2)", lineHeight: 1.7, fontWeight: 400, maxWidth: "680px", marginBottom: "26px"}}>From distribution-centre leadership to global head-of-supply roles — the people who keep the operation moving when everything else is on fire.</p>
-              <div className="rls-ind">
-                <div>
-                  <div className="rls-illabel">Roles we fill in this sector</div>
-                  <div className="rls-irlist">
-                    <div className="rls-ir"><span className="nm">Chief Operating Officer</span></div>
-                    <div className="rls-ir"><span className="nm">VP of Supply Chain</span></div>
-                    <div className="rls-ir"><span className="nm">Director, S&OP</span></div>
-                    <div className="rls-ir"><span className="nm">Procurement Director</span></div>
-                    <div className="rls-ir"><span className="nm">Head of Distribution</span></div>
-                    <div className="rls-ir"><span className="nm">Continuous Improvement Lead</span></div>
-                    <div className="rls-ir"><span className="nm">Logistics Manager</span></div>
-                    <div className="rls-ir"><span className="nm">Demand Planning Analyst</span></div>
-                    <div className="rls-ir"><span className="nm">Warehouse / DC Manager</span></div>
-                    <div className="rls-ir"><span className="nm">Inventory / Materials Manager</span></div>
-                  </div>
-                </div>
-                <div className="rls-panelR">
-                  <div className="rls-note">
-
-                    <div className="rls-note-tag">What makes this market hard</div>
-
-                    <p>Two people with the same title can be doing entirely different jobs — one runs a sixty-person site, the other six hundred across three shifts. The org chart will not tell you which, so the brief has to.</p>
-
-                  </div>
-                  <div className="rls-statgrid">
-                    <div className="rls-stat"><div className="v t">Site-level detail</div><div className="l">Screened on the operation, not the org chart</div></div>
-                    <div className="rls-stat"><div className="v t">Relocation handled</div><div className="l">Raised before a shortlist is built</div></div>
-                    <div className="rls-stat"><div className="v t">Scorecard first</div><div className="l">Agreed with the operating lead</div></div>
-                    <div className="rls-stat"><div className="v t">A date in writing</div><div className="l">Agreed on the intake call</div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-              <div className="rls-panel" data-rls-panel="sales">
-              <div className="rls-head"><h3>Sales & Marketing</h3><span className="cnt">Roles we fill in this sector</span></div>
-              <p style={{fontSize: "var(--fz6)", color: "var(--text2)", lineHeight: 1.7, fontWeight: 400, maxWidth: "680px", marginBottom: "26px"}}>CRO succession, first-VP-of-marketing hires and demand-gen leadership — we know the OTE patterns and which “100% to plan” résumé actually beat the number.</p>
-              <div className="rls-ind">
-                <div>
-                  <div className="rls-illabel">Roles we fill in this sector</div>
-                  <div className="rls-irlist">
-                    <div className="rls-ir"><span className="nm">Chief Revenue Officer</span></div>
-                    <div className="rls-ir"><span className="nm">VP of Marketing</span></div>
-                    <div className="rls-ir"><span className="nm">Sales Director</span></div>
-                    <div className="rls-ir"><span className="nm">Head of Demand Gen</span></div>
-                    <div className="rls-ir"><span className="nm">Product Marketing Lead</span></div>
-                    <div className="rls-ir"><span className="nm">Head of Growth</span></div>
-                    <div className="rls-ir"><span className="nm">Enterprise Account Executive</span></div>
-                    <div className="rls-ir"><span className="nm">RevOps Manager</span></div>
-                    <div className="rls-ir"><span className="nm">Brand / Content Manager</span></div>
-                    <div className="rls-ir"><span className="nm">Field Marketing Manager</span></div>
-                  </div>
-                </div>
-                <div className="rls-panelR">
-                  <div className="rls-note">
-
-                    <div className="rls-note-tag">What makes this market hard</div>
-
-                    <p>Almost every revenue CV says 100% to plan. The questions worth asking are what the plan was, how many people carried it, and whether the number came from new business or a renewal book.</p>
-
-                  </div>
-                  <div className="rls-statgrid">
-                    <div className="rls-stat"><div className="v t">Quota history checked</div><div className="l">In the conversation, not just the CV</div></div>
-                    <div className="rls-stat"><div className="v t">Passive-first</div><div className="l">The strongest sellers are not applying</div></div>
-                    <div className="rls-stat"><div className="v t">Board-level brief</div><div className="l">Taken with the CEO or the board</div></div>
-                    <div className="rls-stat"><div className="v t">One partner</div><div className="l">From brief to placement</div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-
-        <section className="proc2">
-          <div className="proc2-inner">
-            <div className="proc2-top">
-              <div>
-                <div className="proc2-eyb rv">What we actually do</div>
-                <h2 className="rv">Every engagement runs {numberWord(STAGES.length)} stages.<br />None of them are <em>a portal.</em></h2>
-              </div>
-              <p className="proc2-lead rv rv2">One partner owns every stage — permanent, contract, temporary or retained. Pace varies by engagement; each service page states its own timeline.</p>
-            </div>
-            <div className="proc2-tl rv rv2">
-              <div className="proc2-line"></div>
-              <div className="proc2-row">{STAGES.map((st, i) => (
-                <div className={`proc2-step${i === STAGES.length - 1 ? " done" : ""} rv${["", " rv2", " rv3", " rv4", " rv4"][i]}`} key={st.n}>
-                  <div className="proc2-node">{st.n}</div>
-                  <div className="proc2-card">
-                    <span className="proc2-day">Stage {st.n}</span>
-                    <h3>{st.name}</h3>
-                    <p>{st.long}</p>
-                    <div className="proc2-deliver">
-                      <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="var(--accent)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                      <div><span className="proc2-deliver-l">You get</span><span className="proc2-deliver-v">{st.deliverable}</span></div>
-                    </div>
-                  </div>
-                </div>
-              ))}</div>
-            </div>
-            <div className="proc2-foot rv rv3"><span className="dot"></span>{numberWord(STAGES.length).replace(/^./, (c) => c.toUpperCase())} stages. <strong>One partner runs all of them.</strong></div>
-          </div>
-        </section>
-
-
-
-        <section className="gd inv">
-          <div className="gd-inner">
-            <div className="gd-card">
-              <div className="gd-map rv">
-                <GlobeCanvas />
-                <div className="gd-sun"><span className="d"></span>Follow-the-sun delivery · <strong>pipeline moves around the clock</strong></div>
-              </div>
-              <div className="gd-info rv rv2">
-                <div className="gd-eyb">Global delivery</div>
-                <h2>Four markets. <em>One handshake.</em></h2>
-                <p className="gd-lead">Wherever the role sits, a local partner runs it — backed by a centralised research and sourcing team. You get regional fluency and round-the-clock pipeline, on a single contract.</p>
-                {/* Four facts, every one of them from lib/routes.ts.
-                    This grid used to read "1,000+ Placements to date" and
-                    "10+ Years of global staffing". The client's own figure is
-                    500+ hires and a 2019 founding, so both were roughly
-                    double the truth — and the first contradicted four
-                    service pages that each separately claimed 600+. */}
-                <div className="gd-stats">
-                  <div className="gd-stat"><div className="v">{offices.length}</div><div className="l">Offices, in {numberWord(new Set(offices.map((o) => o.country)).size)} countries</div></div>
-                  <div className="gd-stat"><div className="v">1</div><div className="l">Central delivery hub, Pune</div></div>
-                  <div className="gd-stat"><div className="v">{firm.hiresPlaced}</div><div className="l">Hires placed to date</div></div>
-                  <div className="gd-stat"><div className="v">{firm.foundedYear}</div><div className="l">In global staffing since</div></div>
-                </div>
-                <a className="gd-browse" href="/about#offices">Browse all offices &amp; delivery centers <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="indg lt">
-          <div className="indg-inner">
-            <div className="indg-top">
-              <div>
-                <div className="indg-eyb rv">Industries</div>
-                <h2 className="rv">Ten practices. <em>Real depth in each.</em></h2>
-              </div>
-              <Link className="indg-link rv rv2" href="/industries">Explore all industries <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></Link>
-            </div>
-            <div className="ind-grid2">
-              <Link className="ind-card2" href="/industries/technology">
-                <span className="ico">💻</span>
-                <div className="t">Technology</div>
-                <div className="d">Software engineering, cloud infrastructure, data, cybersecurity, AI/ML, product management and digital transformation from startup to enterprise.</div>
-                <div className="tags"><span className="tag">Engineering</span><span className="tag">Cloud</span><span className="tag">Data</span><span className="tag">AI/ML</span></div>
-              </Link>
-              <Link className="ind-card2" href="/industries/finance">
-                <span className="ico">🏦</span>
-                <div className="t">Finance & Banking</div>
-                <div className="d">Investment banking, risk, compliance, financial planning, treasury and accounting across global financial institutions and fintech firms.</div>
-                <div className="tags"><span className="tag">Risk</span><span className="tag">Compliance</span><span className="tag">FP&amp;A</span><span className="tag">Treasury</span></div>
-              </Link>
-              <Link className="ind-card2" href="/industries/healthcare">
-                <span className="ico">🏥</span>
-                <div className="t">Healthcare</div>
-                <div className="d">Clinical, nursing, allied health, pharmaceutical and healthcare administration across hospitals, clinics and life-sciences organisations.</div>
-                <div className="tags"><span className="tag">Clinical</span><span className="tag">Pharma</span><span className="tag">Allied Health</span></div>
-              </Link>
-              <Link className="ind-card2" href="/industries/legal">
-                <span className="ico">⚖️</span>
-                <div className="t">Legal</div>
-                <div className="d">In-house counsel, contracts, privacy, compliance officers and legal operations professionals across corporate and private practice.</div>
-                <div className="tags"><span className="tag">In-house</span><span className="tag">Contracts</span><span className="tag">Compliance</span></div>
-              </Link>
-              <Link className="ind-card2" href="/industries/aerospace">
-                <span className="ico">✈️</span>
-                <div className="t">Aerospace & Defence</div>
-                <div className="d">Tier-1 OEMs, defence primes and the supplier ecosystem — cleared engineering, systems and programme talent, pre-vetted for clearance.</div>
-                <div className="tags"><span className="tag">Systems</span><span className="tag">Cleared</span><span className="tag">Programme</span></div>
-              </Link>
-              <Link className="ind-card2" href="/industries/supply">
-                <span className="ico">🏭</span>
-                <div className="t">Supply & Operations</div>
-                <div className="d">Supply chain, procurement, logistics and plant leadership for companies scaling their physical and digital operations globally.</div>
-                <div className="tags"><span className="tag">Supply Chain</span><span className="tag">Procurement</span><span className="tag">Logistics</span></div>
-              </Link>
-              <Link className="ind-card2" href="/industries/sales">
-                <span className="ico">📈</span>
-                <div className="t">Sales & Marketing</div>
-                <div className="d">B2B and B2C sales, demand generation, brand, growth, customer success and revenue operations across all markets.</div>
-                <div className="tags"><span className="tag">Sales</span><span className="tag">Growth</span><span className="tag">Brand</span><span className="tag">CX</span></div>
-              </Link>
-              <Link className="ind-card2" href="/industries/people">
-                <span className="ico">👥</span>
-                <div className="t">People & HR</div>
-                <div className="d">HR business partners, talent acquisition, L&amp;D, reward and employee relations from coordinator to CHRO across every sector.</div>
-                <div className="tags"><span className="tag">HR BP</span><span className="tag">TA</span><span className="tag">L&amp;D</span><span className="tag">Reward</span></div>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-
-        {/* The CUSTOMER STORY section stood here, headed "Proof, not
-            promises." It was one: a US healthcare provider opening a second
-            hospital, a Chief Nursing Officer quote, and three metrics — 16
-            clinical leaders placed in a quarter, 90 days brief-to-staffed,
-            100% retained at 12 months. No such engagement took place and none
-            of the figures were measured.
-
-            Removed with the nine case studies on /resources, for the same
-            reason: Rivago has written work to show, and does not yet have a
-            client who has signed off on a published engagement. */}
-
-
-        <section className="persp">
-          <div className="persp-inner">
-            <div className="persp-top">
-              <div>
-                <div className="persp-eyb rv">Recent perspectives</div>
-                <h2 className="rv">Notes from the <em>front line.</em></h2>
-              </div>
-              <Link className="persp-link rv rv2" href="/resources">Read our articles <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></Link>
-            </div>
-            <div className="persp-grid">
-              <Link className="persp-card rv" href="/resources">
-                <div className="persp-img" style={{background: "linear-gradient(135deg,#0F2A1B,#0A7040)"}}><span className="persp-cat">Hiring playbook</span></div>
-                <div className="persp-body"><h3>What a real scorecard looks like in 2026</h3><p>The one-page framework our partners use to calibrate a search before a single name is sourced.</p><div className="persp-meta">8 min read · Hiring</div></div>
-              </Link>
-              <Link className="persp-card rv rv2" href="/resources">
-                <div className="persp-img" style={{background: "linear-gradient(135deg,#12332A,#00A882)"}}><span className="persp-cat">Cost analysis</span></div>
-                <div className="persp-body"><h3>Contract vs. permanent: the true cost math</h3><p>A clear-eyed model for when flexible talent beats a permanent hire — and when it quietly costs you more.</p><div className="persp-meta">6 min read · Strategy</div></div>
-              </Link>
-              <Link className="persp-card rv rv3" href="/resources">
-                <div className="persp-img" style={{background: "linear-gradient(135deg,#0B1F14,#3DFF87)"}}><span className="persp-cat">Global hiring</span></div>
-                <div className="persp-body"><h3>Hiring across the US, Canada and the UAE without tripping compliance</h3><p>Work authorisation, EOR and payroll, decoded for teams scaling into three regions at once.</p><div className="persp-meta">9 min read · Global</div></div>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="faq lt">
-          <div className="faq-inner">
-            <div className="faq-eyb rv">FAQ</div>
-            <h2 className="rv">The questions we get on<br />the <em>first call.</em></h2>
-            <div className="faq-list">
-              <div className="faq-item"><button className="faq-q">What’s the difference between contract, contract-to-hire, and direct hire staffing?<span className="faq-ico"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg></span></button><div className="faq-a"><div className="faq-a-inner">Contract staffing places a professional on our payroll for a fixed term — you get the skills without the headcount commitment, and we handle payroll, compliance and classification. Contract-to-hire is the same, with the option to convert the person to a permanent employee once they’ve proven the fit. Direct hire is a permanent placement from day one, sourced on a contingent fee and backed by a replacement guarantee. Not sure which fits? Your partner will recommend the right structure on the first call — no pressure to over-buy.</div></div></div>
-              <div className="faq-item"><button className="faq-q">How quickly can you get us qualified candidates?<span className="faq-ico"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg></span></button><div className="faq-a"><div className="faq-a-inner">It depends on the role, and we will not pretend otherwise — a well-scoped contract requirement moves faster than a cleared or executive search. What is the same on every brief: you get a realistic delivery date in writing on the first call, and you hear from us early if it is going to move. A date we can hold is worth more than a fast one we cannot.</div></div></div>
-              <div className="faq-item"><button className="faq-q">We already have a staffing partner. Do we have to replace them to work with you?<span className="faq-ico"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg></span></button><div className="faq-a"><div className="faq-a-inner">No. Plenty of our clients bring us in alongside an incumbent — often on the roles they’re struggling to fill, or in a market where we have deeper reach. We’re happy to prove ourselves on a single hard requisition before you consolidate anything. If we earn more of your work, great; if not, you’ve lost nothing.</div></div></div>
-              <div className="faq-item"><button className="faq-q">What happens if a placement doesn’t work out?<span className="faq-ico"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg></span></button><div className="faq-a"><div className="faq-a-inner">Every permanent placement carries a replacement guarantee — 90 days on contingent direct hires, up to 12 months on retained searches. If someone leaves inside the window, we restart the search at no additional fee. On contract, we replace a poor-fit worker fast and you only pay for time worked.</div></div></div>
-              <div className="faq-item"><button className="faq-q">We don’t just need bodies. We need a team to own a project. Can you do that?<span className="faq-ico"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg></span></button><div className="faq-a"><div className="faq-a-inner">Yes — that’s our Recruitment Process Outsourcing and team build-out work. Rather than filling one seat, we stand up an entire function or project pod — engineering, clinical, operations — with one partner owning the outcome end to end. We’ve built plant leadership teams, AI platform teams and 40-person cohorts on a single contract, and stayed accountable for retention long after.</div></div></div>
-              <div className="faq-item"><button className="faq-q">How do you stay on top of specialized skills like AI, cybersecurity, or grid modernization?<span className="faq-ico"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg></span></button><div className="faq-a"><div className="faq-a-inner">Every Rivago partner runs a single practice and has placed inside it for years — so they know the tools, the certifications and the people before a brief ever lands. For fast-moving fields like AI/ML, cleared cybersecurity and energy-grid modernization, we maintain live talent maps and a private network of specialists who never touch a job board, and we localise comp benchmarks continuously across our four markets.</div></div></div>
-            </div>
-          </div>
-        </section>
-
-        <section className="svcta inv">
-          <div className="svcta-inner rv">
-            <h2>Tell us the role.<br />We&rsquo;ll be back <em>tomorrow.</em></h2>
-            <p>A 30-minute scoping call with a partner — not a portal — and a written shortlist plan within one business day.</p>
-            <div style={{display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap"}}>
-              <a className="btn-dark" href="/hire-talent#intake" data-help>Let&apos;s Talk <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="#030C05" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
-              <a className="btn-darkghost" href="/contact-us">Talk to us</a>
-            </div>
-          </div>
-        </section>
-      </div>
-      <ServicesClient />
+        </div>
+      </section>
     </>
   );
 }
