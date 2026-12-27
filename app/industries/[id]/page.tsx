@@ -9,7 +9,6 @@ import { articles } from "@/app/resources/data";
 import { placements } from "@/lib/placements";
 import LogoMarquee from "@/components/LogoMarquee";
 import { testimonials } from "@/lib/testimonials";
-import PlacedRail from "@/app/search-jobs/PlacedRail";
 import Faq, { type FaqItem } from "@/components/Faq";
 import CriteriaWheel from "@/components/CriteriaWheel";
 import RoleIcon from "@/components/RoleIcon";
@@ -90,12 +89,11 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   const direct = count((j) => j.e === "Direct hire");
   const markets = [...new Set(jobs.map((j) => regionOf(j.c)))];
 
-  /* Placed people: the ones chosen for this page, in its order. The total is
-     everyone on the firm's list whose role we know. */
-  const placed = (extra.placed ?? [])
-    .map((n) => placements.find((x) => x.name === n))
-    .filter((x): x is (typeof placements)[number] => Boolean(x));
-  const placedTotal = placements.filter((x) => x.role).length;
+  /* Placed people: the full-time hires and the ones the firm chose first, then
+     everyone else on its list whose role we know. */
+  const named = extra.placed ?? [];
+  const rank = (x: (typeof placements)[number]) => (x.fullTime ? -1 : named.includes(x.name) ? named.indexOf(x.name) : named.length);
+  const people = named.length ? placements.filter((x) => x.role).sort((a, b) => rank(a) - rank(b)) : [];
 
   /* FAQ — each answer is a count from the board or an answer the site
      already gives (Search Jobs FAQ, the brief form's reply time). */
@@ -178,7 +176,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   /* Bands alternate light/dark. With no openings and no placements between
      them, roles and the timeline would both be white, so the lower half
      shifts to the pale ground. */
-  const thin = latest.length === 0 && placed.length === 0;
+  const thin = latest.length === 0 && people.length === 0;
   const rich = extra.rich;
 
   /* Each board job counted once, in its family; a card opens the board on
@@ -352,27 +350,29 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   const quote = testimonials.find((t) => t.role.split(" ")[0].toLowerCase() === sector);
   const placedSection = (
     <>
-      {/* ── PLACED ── real placements from lib/placements.ts, all in view
-          on wide screens and swiped on phones. Only where the practice has them. */}
-      {placed.length > 0 && (
-        <section className="sj-placed sec-placed inv" id="placed">
-          <div className="sj-in">
-            {quote && (
-              <figure className="sec-quote gs">
-                <blockquote>{quote.quote}</blockquote>
+      {/* ── PROOF ── a client's words, then everyone placed, sliding past in
+          two rows. Real placements from lib/placements.ts; the firm confirmed
+          on 27 December 2026 that they can be named. */}
+      {people.length > 0 && (
+        <section className="section flow inv" id="placed">
+          <div className="wrap">
+            {quote && <figure className="flow-q gs">
+                <svg width="52" height="40" viewBox="0 0 44 34" fill="currentColor" aria-hidden="true"><path d="M0 34V20.4C0 8.6 6 1.8 17.4 0l1.8 5C13 6.8 10 10.4 9.6 16H18v18H0zm25 0V20.4C25 8.6 31 1.8 42.4 0l1.6 5c-6.2 1.8-9.2 5.4-9.6 11H43v18H25z" /></svg>
+                <blockquote>{quote.quote.replaceAll("'", "\u2019")}</blockquote>
                 <figcaption><b>{quote.name}</b>{quote.role}</figcaption>
-              </figure>
-            )}
-            <div className="sj-placed-head">
-              {!quote && <div className="eyb">Placed by Rivago</div>}
-              <h2>Engineers <em>we&rsquo;ve placed.</em></h2>
-              <p className="lede">{placed.length} of the {placedTotal} {sector} people we&rsquo;ve placed, and the roles they took.</p>
-            </div>
-            <PlacedRail people={placed} />
-            <div className="sec-proof-cta gs">
+              </figure>}
+          </div>
+          <div className="flow-r gs">
+            <h2>{people.length} people we&rsquo;ve placed in {sector} roles <em>across the US and Canada.</em></h2>
+            {[0, 1].map((r) => (
+              <div className={`flow-row r${r}`} key={r}>
+                {[0, 1].map((copy) => <ul key={copy} aria-hidden={copy === 1 || undefined}>{people.filter((_, k) => k % 2 === r).map((x) => <li key={x.name}><b>{x.role}</b><span>{x.name}{x.country && <i>{x.country}</i>}<i>{x.fullTime ? "Full-time" : "Contract"}</i></span></li>)}</ul>)}
+              </div>
+            ))}
+          </div>
+          <div className="flow-cta gs">
               <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
               <p>A partner replies within one business day.</p>
-            </div>
           </div>
         </section>
       )}
