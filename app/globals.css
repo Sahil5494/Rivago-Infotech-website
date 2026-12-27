@@ -4134,22 +4134,20 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 /* Full sector page: hero facts, ways to hire, and what happens after a brief. */
 .sec-facts strong{font-size:var(--fz6);white-space:nowrap}
 @media(max-width:640px){.sec-facts .page-hero-meta-row{padding:14px 10px}.sec-facts strong{font-size:var(--fz5)}}
-.clients-cta:has(.sec-next) :is(h2,p){text-wrap:balance}
 .ind-ways.sec-ways{background:var(--surface-1)}
 .sec-ways .ind-ways-l a:hover{background:#FFFFFF}
-.sec-next{list-style:none;counter-reset:nx;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:980px;margin:0 auto 40px;padding:0;text-align:left}
-.sec-next li{counter-increment:nx;padding:24px;border:1px solid var(--rule-1);border-radius:18px;background:#0A1A0C}
-.sec-next li::before{content:counter(nx);display:block;margin-bottom:16px;font-size:var(--fz10);font-weight:500;line-height:1;letter-spacing:-.02em;color:var(--accent)}
-.sec-next b{display:block;font-size:var(--fz7);font-weight:500;letter-spacing:-.014em;line-height:1.3;color:var(--text-1)}
-.sec-next span{display:block;margin-top:5px;font-size:var(--fz4);line-height:1.55;color:var(--text-2)}
-.clients-cta .sec-seek{margin:26px auto 0;font-size:var(--fz4)}
-.sec-seek a{color:var(--text-1);text-decoration:underline;text-underline-offset:4px}
-@media(max-width:760px){
-  .sec-next{grid-template-columns:1fr;gap:10px}
-  .sec-next li{display:grid;grid-template-columns:34px 1fr;padding:18px}
-  .sec-next li::before{grid-row:1/3;margin:0}
-  .sec-next span{margin-top:3px}
-}
+/* Closing: one card in the staircase's soft green, one message, one button. */
+.close{background:var(--grad-glow),var(--surface-1)}
+.close-card{display:flex;align-items:center;justify-content:space-between;gap:40px 64px;padding:76px 64px;border-radius:28px;background:#DCEFE4;color:#0A1A0C}
+.close-card h2{margin:0;max-width:9ch;font-size:clamp(46px,5.6vw,80px);font-weight:500;letter-spacing:-.045em;line-height:1;color:#0A1A0C}
+.close-act{flex:none}
+.close-act .btn{padding:20px 34px;border-radius:999px;background:#0E5C3C;color:#FFFFFF;font-size:var(--fz7)}
+.close-act .btn:hover{background:#0A1A0C;color:#FFFFFF}
+.close-act .btn:focus-visible{outline:3px solid #0A1A0C;outline-offset:4px}
+.close-act p{margin:16px 0 0;font-size:var(--fz5);color:#24382C;text-wrap:balance}
+.close-seek{margin:28px 0 0;text-align:center;font-size:var(--fz4);color:var(--text-2)}
+.close-seek a{color:var(--text-1);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.close-card{flex-direction:column;align-items:flex-start;padding:40px 28px 36px;border-radius:24px}}
 /* Proof on a sector page: a client's words, then the people placed, sliding
    past in two rows. They pause under the pointer; with reduced motion they
    stand still, wrapped. */

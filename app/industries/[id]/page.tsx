@@ -544,27 +544,31 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
         </>
       )}
 
-      {/* ── CTA ── */}
-      <section className="clients-cta gs inv">
-        {rich ? <h2>Tell us who <em>you need.</em></h2> : <h2>Hiring in <em>{sector}?</em></h2>}
-        <p>
-          {rich
-            ? "A short form is enough to start. Here\u2019s what happens next."
-            : `Send the brief. A partner in our ${sector} practice reads it and replies within one business day.`}
-        </p>
-        {rich && (
-          <ol className="sec-next">
-            <li><b>You send a brief</b><span>Who you need, and by when.</span></li>
-            <li><b>A partner replies</b><span>Within one business day.</span></li>
-            <li><b>We agree the scorecard</b><span>One sixty-minute call, then the search starts.</span></li>
-          </ol>
-        )}
-        <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-          <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
-          {!rich && <Link className="btn btn-ghost" href={routes.industries}>All industries</Link>}
-        </div>
-        {rich && jobs.length > 0 && <p className="sec-seek">Looking for a job? <Link href={allHref}>See our open roles</Link></p>}
-      </section>
+      {/* ── CTA ── one message and one button: the staircase above has already
+          said what happens next. */}
+      {rich ? (
+        <section className="section close inv">
+          <div className="wrap">
+            <div className="close-card gs">
+              <h2>Tell us who you need.</h2>
+              <div className="close-act">
+                <button type="button" className="btn" data-hire>Submit a brief <Arrow /></button>
+                <p>A partner replies within one business day.</p>
+              </div>
+            </div>
+            {jobs.length > 0 && <p className="close-seek gs">Looking for a job? <Link href={allHref}>See our open roles</Link></p>}
+          </div>
+        </section>
+      ) : (
+        <section className="clients-cta gs inv">
+          <h2>Hiring in <em>{sector}?</em></h2>
+          <p>{`Send the brief. A partner in our ${sector} practice reads it and replies within one business day.`}</p>
+          <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+            <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
+            <Link className="btn btn-ghost" href={routes.industries}>All industries</Link>
+          </div>
+        </section>
+      )}
 
       {/* ── OTHER PRACTICES ── a slim row above the footer, so the page
           ends on the call to action rather than on navigation. */}
