@@ -46,14 +46,14 @@ export type SectorRich = {
      task and its reviewer, and the questions it asks engineers. */
   evaluate: { title: string; centre: string; lede: string[]; items: Criterion[] };
   /* The one-card summary under them. Each point repeats something the site
-     already says elsewhere: the footer, the FAQ, the reply time. */
+     already says elsewhere: the footer, the FAQ, the firm's search stages. */
   why: { t: string; points: [string, string][] };
   /* `mark` highlights a step and says why it matters; `you` is what the
      client does at it. */
   stepsLede: string;
   steps: { t: string; d: string; mark?: string; you: string; icon: Criterion["icon"] }[];
   /* The ways to hire in this sector, each linking to its service page. */
-  ways: { t: string; d: string; href: string }[];
+  ways: { t: string; d: string; href: string; icon: Criterion["icon"] }[];
   /* What a company hiring in this sector asks first; the terms follow. */
   faq: { q: string; a: string }[];
 };
@@ -87,7 +87,7 @@ export const sectorExtras: Record<string, {
           article: "skills-based-hiring",
         },
         {
-          t: "Slow loops lose people",
+          t: "Slow interviews lose people",
           d: "Good engineers rarely have one process running. Every extra round gives a faster offer time to land.",
           article: "interview-rounds",
         },
@@ -100,7 +100,7 @@ export const sectorExtras: Record<string, {
       leadership: ["VP / SVP of Engineering", "CTO", "Director of Platform / SRE", "Head of Security", "Head of AI / ML Platform"],
       /* "We settle it first" was confirmed by the firm on 21 December 2026. */
       answers: [
-        { t: "We go to them", d: "Your partner builds the longlist from their own network and the teams working on the same stack, not from a job-board pull." },
+        { t: "We go to them", d: "Your partner builds the list from their own network and the teams working on the same stack, not from a job-board pull." },
         { t: "We ask, then we test", d: "We screen every candidate on what they have built and owned. Engineers also complete a coding task before you meet them." },
         { t: "We keep it moving", d: "We schedule the interviews and collect feedback after every round, so a good candidate isn\u2019t left waiting." },
         { t: "We settle it first", d: "Contract, contract-to-hire or permanent is decided with you at the brief, by the same partner who runs the search." },
@@ -110,7 +110,7 @@ export const sectorExtras: Record<string, {
         points: [
           ["A short list, not a pile of CVs", "Three to five candidates, each with written notes on why we recommend them."],
           ["We carry the contractor paperwork", "We hold the contract and run payroll, tax and worker classification."],
-          ["A reply within one business day", "It comes from the partner who will run your search."],
+          ["You see the first profiles early", "So we can correct the brief before the shortlist is set."],
         ],
       },
       evaluate: {
@@ -127,22 +127,22 @@ export const sectorExtras: Record<string, {
           { t: "Career progression", d: "What they built in each role, and which part was theirs.", icon: "steps" },
           { t: "Leadership capability", d: "How they\u2019ve led engineers or projects, where the role calls for it.", icon: "flag" },
           { t: "Communication skills", d: "How clearly they explain what broke and how they fixed it.", icon: "speech" },
-          { t: "Organisational fit", d: "How they like to work, and how your engineers work.", icon: "overlap" },
+          { t: "Organizational fit", d: "How they like to work, and how your engineers work.", icon: "overlap" },
         ],
       },
       stepsLede: "One partner looks after your search from start to finish. Here\u2019s what we do at each step, and what we need from you.",
       steps: [
         { t: "Agree the scorecard", d: "We agree the stack, level and must-haves with you before we search.", you: "One sixty-minute call with your hiring manager.", icon: "checklist" },
-        { t: "Build the longlist", d: "Your partner approaches engineers who fit, and shows you the first profiles early.", you: "Look at those profiles and tell us what to correct.", icon: "pool" },
+        { t: "Build the first list", d: "Your partner approaches engineers who fit, and shows you the first profiles early.", you: "Look at those profiles and tell us what to correct.", icon: "pool" },
         { t: "Coding task", d: "Every engineer completes one before you meet them.", mark: "Reviewed by a senior engineer", you: "Nothing. You only meet the engineers who pass.", icon: "code" },
         { t: "Meet the shortlist", d: "We schedule the interviews and gather feedback after every round.", you: "Interview the engineers and choose who to hire.", icon: "speech" },
         { t: "Offer to start date", d: "We handle the offer and any counter-offer, through to the day they start.", you: "Approve the offer and welcome them on day one.", icon: "flag" },
       ],
       ways: [
-        { t: "Contract", d: "Engineers for a fixed term. We employ them and run their payroll.", href: routes.contractStaffing },
-        { t: "Contract-to-hire", d: "They start on contract, then move to your payroll if it works out.", href: routes.contractStaffing },
-        { t: "Full-time", d: "Permanent engineers, on a fee you pay only when you hire.", href: routes.directHire },
-        { t: "Hiring at volume", d: "A dedicated recruiting team that works under your brand.", href: routes.rpo },
+        { t: "Contract", d: "Engineers for a fixed term. We employ them and run their payroll.", href: routes.contractStaffing, icon: "briefcase" },
+        { t: "Contract-to-hire", d: "They start on contract, then move to your payroll if it works out.", href: routes.contractStaffing, icon: "steps" },
+        { t: "Full-time", d: "Permanent engineers, on a fee you pay only when you hire.", href: routes.directHire, icon: "flag" },
+        { t: "Hiring at volume", d: "A dedicated recruiting team that works under your brand.", href: routes.rpo, icon: "pool" },
       ],
       faq: [
         { q: "What do we actually get for each role?", a: "Three to five candidates, not thirty. Each one is screened against a scorecard you signed off, and comes with written notes on why we recommend them. If the first shortlist isn\u2019t right, we correct the brief and go again instead of sending more CVs." },

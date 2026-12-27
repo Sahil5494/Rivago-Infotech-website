@@ -10,7 +10,7 @@ import { placements } from "@/lib/placements";
 import LogoMarquee from "@/components/LogoMarquee";
 import { testimonials } from "@/lib/testimonials";
 import Faq, { type FaqItem } from "@/components/Faq";
-import CriteriaWheel from "@/components/CriteriaWheel";
+import CriteriaWheel, { CriterionIcon } from "@/components/CriteriaWheel";
 import RoleIcon from "@/components/RoleIcon";
 import RoleOrbit from "@/components/RoleOrbit";
 import { familyOf } from "@/lib/role-families";
@@ -190,7 +190,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   const familiesSection = (
     <>
       {/* ── ROLES, for a rich page ── families counted from the board. */}
-      <section className="section lt sec-roles">
+      <section className="section lt sec-roles sec-gap">
         <div className="wrap">
           <div className="ind-row-head">
             <div>
@@ -221,7 +221,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       {/* ── PROBLEMS AND ANSWERS ── one panel, read across: what goes wrong on
           the white side, what the firm does on the green side. Then why
           Rivago, as one card. */}
-      <section className="section lt probs">
+      <section className="section lt probs sec-gap">
         <div className="wrap">
           <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Common problems</div>
           <h2 className="section-h2 gs sec-h">Where {sector} hiring goes wrong, <em>and what we do.</em></h2>
@@ -276,7 +276,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
     <>
       {/* ── HOW WE EVALUATE ── the Industries page's circle, in this
           sector's words. */}
-      <section className="section lt ind-eval sec-eval" id="how-we-evaluate">
+      <section className="section lt ind-eval sec-eval sec-gap" id="how-we-evaluate">
         <div className="wrap ind-eval-in">
           <div className="ind-eval-txt">
             <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>How we evaluate</div>
@@ -364,16 +364,12 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
               </figure>}
           </div>
           <div className="flow-r gs">
-            <h2>{people.length} people we&rsquo;ve placed in {sector} roles <em>across the US and Canada.</em></h2>
+            <h2>{people.length} people we&rsquo;ve placed <em>across the US and Canada.</em></h2>
             {[0, 1].map((r) => (
               <div className={`flow-row r${r}`} key={r}>
                 {[0, 1].map((copy) => <ul key={copy} aria-hidden={copy === 1 || undefined}>{people.filter((_, k) => k % 2 === r).map((x) => <li key={x.name}><b>{x.role}</b><span>{x.name}{x.country && <i>{x.country}</i>}<i>{x.fullTime ? "Full-time" : "Contract"}</i></span></li>)}</ul>)}
               </div>
             ))}
-          </div>
-          <div className="flow-cta gs">
-              <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
-              <p>A partner replies within one business day.</p>
           </div>
         </section>
       )}
@@ -383,7 +379,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
     <>
       {/* ── HOW A SEARCH RUNS ── the sector's own steps, as a staircase, with
           what the client does at each one. */}
-      <section className="section lt sec-spine alt" id="how-a-search-runs">
+      <section className="section lt sec-spine alt sec-gap" id="how-a-search-runs">
         <div className="wrap">
           <StepStairs steps={rich.steps}>
             <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>How a search runs</div>
@@ -408,7 +404,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
   const waysSection = rich && (
     <>
       {/* ── WAYS TO HIRE ── the Industries page's row, in this sector's words. */}
-      <section className="section lt ind-ways sec-ways" id="ways-to-hire">
+      <section className="section lt ind-ways sec-ways sec-gap" id="ways-to-hire">
         <div className="wrap">
           <div className="ind-row-head">
             <div>
@@ -417,8 +413,8 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
             </div>
             <Link className="ind-row-all gs" href={routes.services}>All services <Arrow /></Link>
           </div>
-          <ul className="ind-ways-l gs">
-            {rich.ways.map((w) => <li key={w.t}><Link href={w.href}><h3>{w.t} <Arrow /></h3><p>{w.d}</p></Link></li>)}
+          <ul className="ways-l">
+            {rich.ways.map((w) => <li className="gs" key={w.t}><Link href={w.href}><span className="ways-i"><CriterionIcon name={w.icon} /></span><h3>{w.t}</h3><p>{w.d}</p><span className="ways-go">How it works <Arrow /></span></Link></li>)}
           </ul>
         </div>
       </section>
@@ -428,10 +424,10 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
     <>
       {/* ── FAQ ── two columns like Search Jobs: heading on the left,
           questions on the right. */}
-      <section className={`faq-sec sj-faq sec-faq${thin || rich ? " alt" : ""}`}>
+      <section className={`faq-sec sj-faq sec-faq${thin || rich ? " alt" : ""}${rich ? " sec-gap" : ""}`}>
         <div className="sj-in sj-faq-grid">
           <div className="sj-faq-side">
-            <div className="eyebrow ew-light gs">{p.navLabel} FAQ</div>
+            <div className={`eyebrow ew-light gs${rich ? " ind-eyb" : ""}`}>{rich && <span className="eyebrow-dot"></span>}{p.navLabel} FAQ</div>
             <h2 className="section-h2 gs">Questions about <em>{sector} hiring.</em></h2>
             <p className="sj-faq-lede gs">{rich ? "What companies ask before they sign." : "For hiring teams and candidates alike."}</p>
             {rich && (
@@ -458,7 +454,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
 
       {/* ── HERO ── with the practice's own figures where the board has
           them; the firm's markets and offices where it does not. */}
-      <header className="page-hero inv">
+      <header className={`page-hero inv${rich ? " hero-big" : ""}`}>
         <div className="page-hero-inner">
           <div className="crumbs">
             <Link href={routes.home}>Home</Link><span className="crumbs-sep">/</span>
@@ -468,7 +464,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
           <div className="eyebrow ew-light gs" style={{ marginBottom: 28, display: "inline-flex", alignItems: "center", gap: 7 }}><span className="eyebrow-dot"></span>{rich ? `IT & ${sector} staffing` : `Industries · ${p.navLabel}`}</div>
           <h1 className="gs">
             {extra.title ? (
-              <>{extra.title.top}<br /><em>{extra.title.em}</em></>
+              <>{extra.title.top}{rich ? " " : <br />}<em>{extra.title.em}</em></>
             ) : (
               <>
                 {p.titleTop}<br />
@@ -495,7 +491,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
               <div className="page-hero-meta-row"><span>People placed</span><strong>{people.length}</strong></div>
               <div className="page-hero-meta-row"><span>Where</span><strong>US &amp; Canada</strong></div>
               <div className="page-hero-meta-row"><span>How</span><strong>Contract &amp; full-time</strong></div>
-              <div className="page-hero-meta-row"><span>First reply</span><strong>1 business day</strong></div>
+              <div className="page-hero-meta-row"><span>Permanent hires</span><strong>90-day guarantee</strong></div>
             </div>
           ) : jobs.length > 0 ? (
             <div className="page-hero-meta sec-meta gs">
@@ -552,7 +548,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
             <div className="close-card inv gs">
               <div className="close-txt">
                 <h2>Tell us who <em>you need.</em></h2>
-                <p>A short form is enough to start. A partner replies within one business day.</p>
+                <p>A short form is enough to start. The partner who reads it runs your search.</p>
                 <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
                 {jobs.length > 0 && <p className="close-seek">Looking for a job? <Link href={allHref}>See our open roles</Link></p>}
               </div>

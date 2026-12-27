@@ -4098,7 +4098,7 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .why-g:hover{text-decoration:underline;text-underline-offset:4px}
 .why-g:focus-visible{outline:2px solid var(--accent-inv);outline-offset:3px;border-radius:4px}
 .why-go{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#3DFF87;color:#0A1A0C;box-shadow:0 0 0 6px #0A1A0C}
-.why-sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center;margin-top:20px;padding:44px;border-radius:22px;background:#0E5C3C;color:#FFFFFF}
+.why-sum{display:grid;grid-template-columns:minmax(0,1fr) calc(50% - 22px);gap:44px;align-items:center;margin-top:20px;padding:44px;border-radius:22px;background:#0E5C3C;color:#FFFFFF}
 .why-sum-l{margin:0 0 12px;font-size:var(--fz4);font-weight:500;color:#BFF5D6}
 .why-sum h3{margin:0 0 28px;font-size:var(--fz11);font-weight:500;letter-spacing:-.022em;line-height:1.22;text-wrap:balance}
 .why-sum ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
@@ -4131,11 +4131,35 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 /* The evaluation circle sits on white here, so its breaks in the ring do too. */
 .ind-eval.sec-eval{background:#FFFFFF}
 .ind-eval.sec-eval .cw-node{box-shadow:0 0 0 8px #FFFFFF}
+/* Full sector page: the headline is the largest type on it, and every label
+   sits the same distance above its heading. */
+.page-hero.hero-big h1{font-size:clamp(38px,4.9vw,70px);line-height:1.04}
+.hero-big h1 em{display:block;text-wrap:balance}
+.section.sec-gap .eyebrow,.sec-faq.sec-gap .sj-faq-side .eyebrow{margin-bottom:24px}
+.sec-gap .sec-h{margin-top:0}
+.ways-l{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ways-l a{display:flex;flex-direction:column;height:100%;min-height:236px;padding:24px;border:1px solid var(--rule-inv-1);border-radius:18px;background:#FFFFFF;color:var(--text-inv-1);text-decoration:none;transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.ways-l a:hover{border-color:var(--accent-inv);transform:translateY(-2px)}
+.ways-l a:focus-visible{outline:2px solid var(--accent-inv);outline-offset:3px}
+.ways-i{display:grid;place-items:center;width:46px;height:46px;margin-bottom:22px;border-radius:13px;background:#DCEFE4;color:var(--accent-inv)}
+.ways-l h3{margin:0 0 7px;font-size:var(--fz7);font-weight:500;letter-spacing:-.014em;line-height:1.3}
+.ways-l p{margin:0 0 20px;font-size:var(--fz4);line-height:1.6;color:var(--text-inv-2);text-wrap:pretty}
+.ways-go{display:inline-flex;align-items:center;gap:7px;margin-top:auto;font-size:var(--fz3);font-weight:500;color:var(--accent-inv)}
+.ways-go .arrow{transition:transform .2s var(--ease)}
+.ways-l a:hover .arrow{transform:translateX(3px)}
+@media(max-width:1000px){.ways-l{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){
+  .ways-l{grid-template-columns:1fr;gap:10px;margin-top:26px}
+  .ways-l a{display:grid;grid-template-columns:42px 1fr;column-gap:16px;min-height:0;padding:18px}
+  .ways-i{grid-row:1/4;width:42px;height:42px;margin:0}
+  .ways-l h3{margin-bottom:3px}.ways-l p{margin-bottom:10px}
+}
+/* On phones the circle only repeats the list under it. */
+@media(max-width:700px){.sec-eval .cw-ring{display:none}.sec-eval .cw,.sec-eval .cw-list{margin-top:0}.sec-eval .cw{margin-top:32px}}
 /* Full sector page: hero facts, ways to hire, and what happens after a brief. */
 .sec-facts strong{font-size:var(--fz6);white-space:nowrap}
 @media(max-width:640px){.sec-facts .page-hero-meta-row{padding:14px 10px}.sec-facts strong{font-size:var(--fz5)}}
 .ind-ways.sec-ways{background:var(--surface-1)}
-.sec-ways .ind-ways-l a:hover{background:#FFFFFF}
 /* Closing: one gradient card on the pale ground, the ask on the left and the
    roles in orbit on the right (RoleOrbit), running off the card's edge. */
 .close{background:var(--surface-1);border-top:1px solid var(--rule-inv-1)}
@@ -4146,7 +4170,7 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
     linear-gradient(118deg,#04100A 0%,#07281A 46%,#0E5C3C 100%)}
 .close-card::after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(240,244,240,.12);pointer-events:none}
 .close-txt{position:relative;z-index:1;max-width:520px}
-.close-txt h2{margin:0;font-size:clamp(46px,5vw,72px);font-weight:500;letter-spacing:-.042em;line-height:1.02;color:var(--text-1);text-wrap:balance}
+.close-txt h2{margin:0;font-size:clamp(38px,4vw,56px);font-weight:500;letter-spacing:-.042em;line-height:1.02;color:var(--text-1);text-wrap:balance}
 .close-txt p{margin:22px 0 34px;max-width:34ch;font-size:var(--fz7);line-height:1.6;color:#D5E2D8;text-wrap:pretty}
 .close-txt .close-seek{margin:26px 0 0;font-size:var(--fz4)}
 .close-seek a{color:#FFFFFF;text-decoration:underline;text-underline-offset:4px}
@@ -4171,8 +4195,6 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 /* Proof on a sector page: a client's words, then the people placed, sliding
    past in two rows. They pause under the pointer; with reduced motion they
    stand still, wrapped. */
-.flow-cta{display:flex;align-items:center;flex-direction:column;gap:12px;margin-top:52px;padding:0 20px}
-.flow-cta p{margin:0;font-size:var(--fz4);color:var(--text-2)}
 .flow{overflow:hidden;background:var(--grad-glow),var(--surface-1)}
 .flow-q{max-width:1000px;margin:0 auto;text-align:center}
 .flow-q svg{display:block;margin:0 auto 28px;color:var(--accent)}
@@ -4180,7 +4202,7 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .flow-q figcaption{margin-top:28px;font-size:var(--fz4);color:var(--text-2)}
 .flow-q b{display:block;margin-bottom:3px;font-size:var(--fz6);font-weight:500;color:var(--text-1)}
 .flow-r{margin-top:72px}
-.flow-r h2{text-wrap:balance;margin:0 0 26px;padding:0 20px;text-align:center;font-size:var(--fz8);font-weight:500;letter-spacing:-.018em;line-height:1.35;color:var(--text-1)}
+.flow-r h2{text-wrap:balance;margin:0 0 34px;padding:0 20px;text-align:center;font-size:var(--fz13);font-weight:500;letter-spacing:-.03em;line-height:1.14;color:var(--text-1)}
 .flow-row{display:flex;width:max-content;animation:flow 90s linear infinite}
 .flow-row+.flow-row{margin-top:12px}
 .flow-row.r1{animation-direction:reverse}
