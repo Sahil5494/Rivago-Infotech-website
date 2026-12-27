@@ -4078,7 +4078,7 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .sec-h-inv{color:var(--text-1);max-width:760px;margin:18px 0 0}
 /* What goes wrong | what we do: one panel read across, the seam marked by an
    arrow on each row; then the Why Rivago card. On phones each pair is a card. */
-.why{background:var(--surface-1);border-top:1px solid var(--rule-inv-1)}
+.probs{background:var(--surface-1);border-top:1px solid var(--rule-inv-1)}
 .why-panel{margin-top:44px;border-radius:22px;overflow:hidden;border:1px solid var(--rule-inv-1);background:linear-gradient(90deg,#FFFFFF 50%,#0A1A0C 50%)}
 .why-heads{display:grid;grid-template-columns:1fr 1fr;font-size:var(--fz4);font-weight:500}
 .why-heads span{padding:20px 44px;color:var(--text-inv-2);border-bottom:1px solid var(--rule-inv-1)}
@@ -4098,20 +4098,20 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
 .why-g:hover{text-decoration:underline;text-underline-offset:4px}
 .why-g:focus-visible{outline:2px solid var(--accent-inv);outline-offset:3px;border-radius:4px}
 .why-go{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#3DFF87;color:#0A1A0C;box-shadow:0 0 0 6px #0A1A0C}
-.why-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center;margin-top:20px;padding:44px;border-radius:22px;background:#0E5C3C;color:#FFFFFF}
-.why-card-l{margin:0 0 12px;font-size:var(--fz4);font-weight:500;color:#BFF5D6}
-.why-card h3{margin:0 0 28px;font-size:var(--fz11);font-weight:500;letter-spacing:-.022em;line-height:1.22;text-wrap:balance}
-.why-card ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
-.why-card li{display:grid;grid-template-columns:22px 1fr;gap:16px}
-.why-card li svg{color:#3DFF87;margin-top:1px}
-.why-card b{display:block;font-size:var(--fz6);font-weight:500;line-height:1.35}
-.why-card li span{display:block;margin-top:3px;font-size:var(--fz4);line-height:1.55;color:#DDF0E6;text-wrap:pretty}
-.why-card .btn-prim,.why-card .btn-prim:hover{background:#3DFF87;color:#0A1A0C}
-.why-card .btn:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+.why-sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center;margin-top:20px;padding:44px;border-radius:22px;background:#0E5C3C;color:#FFFFFF}
+.why-sum-l{margin:0 0 12px;font-size:var(--fz4);font-weight:500;color:#BFF5D6}
+.why-sum h3{margin:0 0 28px;font-size:var(--fz11);font-weight:500;letter-spacing:-.022em;line-height:1.22;text-wrap:balance}
+.why-sum ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.why-sum li{display:grid;grid-template-columns:22px 1fr;gap:16px}
+.why-sum li svg{color:#3DFF87;margin-top:1px}
+.why-sum b{display:block;font-size:var(--fz6);font-weight:500;line-height:1.35}
+.why-sum li span{display:block;margin-top:3px;font-size:var(--fz4);line-height:1.55;color:#DDF0E6;text-wrap:pretty}
+.why-sum .btn-prim,.why-sum .btn-prim:hover{background:#3DFF87;color:#0A1A0C}
+.why-sum .btn:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
 @media(max-width:1000px){
   .why-bad,.why-heads span{padding-left:28px;padding-right:36px}
   .why-good,.why-heads span+span{padding-left:44px;padding-right:28px}
-  .why-card{grid-template-columns:1fr;gap:32px;padding:36px 32px}
+  .why-sum{grid-template-columns:1fr;gap:32px;padding:36px 32px}
 }
 @media(max-width:700px){
   .why-panel{margin-top:28px;background:none;border:0;border-radius:0;overflow:visible}
@@ -4125,8 +4125,8 @@ body.jb-lock{margin:0;background:var(--bg);color:var(--text);font-family:var(--f
   .why-row+.why-row :is(.why-bad,.why-good){border-top:0}
   .why-bad .why-l{display:block;margin-bottom:4px;font-size:var(--fz3);font-weight:500;color:var(--text-inv-3)}
   .why-go{left:auto;right:20px;top:0;width:36px;height:36px;transform:translateY(-50%) rotate(90deg);box-shadow:none}
-  .why-card{padding:28px 20px;margin-top:14px}
-  .why-card h3{font-size:var(--fz9)}
+  .why-sum{padding:28px 20px;margin-top:14px}
+  .why-sum h3{font-size:var(--fz9)}
 }
 /* The evaluation circle sits on white here, so its breaks in the ring do too. */
 .ind-eval.sec-eval{background:#FFFFFF}

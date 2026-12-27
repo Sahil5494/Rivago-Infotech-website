@@ -220,7 +220,7 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
       {/* ── PROBLEMS AND ANSWERS ── one panel, read across: what goes wrong on
           the white side, what the firm does on the green side. Then why
           Rivago, as one card. */}
-      <section className="section lt why">
+      <section className="section lt probs">
         <div className="wrap">
           <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>Common problems</div>
           <h2 className="section-h2 gs sec-h">Where {sector} hiring goes wrong, <em>and what we do.</em></h2>
@@ -251,9 +251,9 @@ export default async function SectorPage({ params }: { params: Promise<{ id: str
             </ul>
           </div>
           {rich && (
-            <div className="why-card gs" id="why-rivago">
+            <div className="why-sum gs" id="why-rivago">
               <div>
-                <p className="why-card-l">Why Rivago</p>
+                <p className="why-sum-l">Why Rivago</p>
                 <h3>{rich.why.t}</h3>
                 <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
               </div>
