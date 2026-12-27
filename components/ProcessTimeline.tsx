@@ -42,7 +42,11 @@ const Tick = () => (
   </svg>
 );
 
-export default function ProcessTimeline() {
+/* The homepage shows the firm's five stages; another page can pass its own
+   steps, and what to call them. */
+export type TimelineStep = { n: string; name: string; short: string; deliverable: string };
+
+export default function ProcessTimeline({ steps: list = STAGES, label = "Stage", chip = "You get" }: { steps?: readonly TimelineStep[]; label?: string; chip?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -95,15 +99,15 @@ export default function ProcessTimeline() {
       </div>
 
       <ol className="pt-steps">
-        {STAGES.map((s) => (
+        {list.map((s) => (
           <li className="pt-step" key={s.n}>
             <div className="pt-body">
-              <div className="pt-eyb">Stage {s.n}</div>
+              <div className="pt-eyb">{label} {s.n}</div>
               <h3 className="pt-h">{s.name}</h3>
               <p className="pt-d">{s.short}</p>
               <div className="pt-get">
                 <span className="pt-get-ico"><Tick /></span>
-                <span className="pt-get-l">You get</span>
+                <span className="pt-get-l">{chip}</span>
                 <b>{s.deliverable}</b>
               </div>
             </div>

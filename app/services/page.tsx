@@ -9,6 +9,7 @@ import { articles } from "@/app/resources/data";
 import { testimonials } from "@/lib/testimonials";
 import Faq, { type FaqItem } from "@/components/Faq";
 import LogoMarquee from "@/components/LogoMarquee";
+import ProcessTimeline, { type TimelineStep } from "@/components/ProcessTimeline";
 import RoleIcon from "@/components/RoleIcon";
 import GlobeCanvas from "./_components/GlobeCanvas";
 import ServiceFinder, { type Need } from "./ServiceFinder";
@@ -69,12 +70,13 @@ const spans: { t: string; d: string; from: number; to: number; href: string }[] 
   { t: "Executive search", d: "Your leaders", from: 4, to: 4, href: routes.executiveSearch },
 ];
 
-const lanes: { t: string; we: string; you: string }[] = [
-  { t: "Brief", we: "Agree the must-haves, the date and the right service.", you: "One sixty-minute call." },
-  { t: "First profiles", we: "Approach people directly and show you a few early.", you: "Tell us what to correct." },
-  { t: "Screening", we: "Interview each person and write up our notes.", you: "Nothing." },
-  { t: "Interviews", we: "Schedule every round and collect the feedback.", you: "Meet the shortlist and choose." },
-  { t: "First day", we: "Handle the offer and any counter-offer.", you: "Approve the offer. Welcome them." },
+/* The homepage's timeline, saying who does what instead of its five stages. */
+const steps: TimelineStep[] = [
+  { n: "01", name: "Brief", short: "We agree the must-haves, the date and the right service.", deliverable: "One sixty-minute call" },
+  { n: "02", name: "First profiles", short: "We approach people directly and show you a few early.", deliverable: "Tell us what to correct" },
+  { n: "03", name: "Screening", short: "We interview each person and write up our notes.", deliverable: "Nothing" },
+  { n: "04", name: "Interviews", short: "We schedule every round and collect the feedback.", deliverable: "Meet them and choose" },
+  { n: "05", name: "First day", short: "We handle the offer and any counter-offer.", deliverable: "Welcome them on day one" },
 ];
 
 const faq: FaqItem[] = [
@@ -195,18 +197,15 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── WHO DOES WHAT ── two lanes: ours, and the client's. */}
+      {/* ── HOW WE WORK ── the homepage's timeline. */}
       <section className="section inv svx-work" id="how-a-search-runs">
         <div className="wrap">
-          <div className="svx-head">
-            <div><Eyebrow>How we work</Eyebrow><h2 className="section-h2 gs sec-h">We do the work. <em>You make the choice.</em></h2></div>
-            <p className="gs">The same partner stays with you from the brief to the first day, whichever service you choose.</p>
+          <div className="apr-head">
+            <Eyebrow>How we work</Eyebrow>
+            <h2 className="section-h2 gs">We do the work. <em>You make the choice.</em></h2>
+            <p className="apr-lead gs">The same partner stays with you from the brief to the first day, whichever service you choose.</p>
           </div>
-          <ol className="svx-lanes gs">
-            {lanes.map((l) => (
-              <li key={l.t}><h3>{l.t}</h3><p className="we"><b>We</b>{l.we}</p><p className="you"><b>You</b>{l.you}</p></li>
-            ))}
-          </ol>
+          <ProcessTimeline steps={steps} label="Step" chip="Your part" />
           <ul className="svx-vows">
             <li className="gs"><b>A date, in writing</b>Agreed on the first call. If it has to move, you hear from us early.</li>
             <li className="gs"><b>A short list</b>Three to five candidates for a permanent role, each with written notes.</li>
