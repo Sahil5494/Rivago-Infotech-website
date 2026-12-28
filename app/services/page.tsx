@@ -7,6 +7,7 @@ import { testimonials } from "@/lib/testimonials";
 import Faq, { type FaqItem } from "@/components/Faq";
 import LogoMarquee from "@/components/LogoMarquee";
 import ProcessTimeline, { type TimelineStep } from "@/components/ProcessTimeline";
+import StartExamples, { type Example } from "./StartExamples";
 import ServiceExplorer, { type Service } from "./ServiceExplorer";
 
 /* The Services hub, in the order the firm set on 27 December 2026: top with
@@ -47,10 +48,27 @@ const groups: { id: string; ask: string; t: string; d: string; list: [string, st
   { id: "help-with-hiring", ask: "Help with the hiring itself", t: "Help with hiring", d: "You choose the people. We take on the work around it.", list: [["RPO", "We run your recruiting", routes.rpo], ["Employer of Record", "We employ people for you abroad", routes.employerOfRecord]] },
 ];
 
-const questions: { q: string; d: string; a: [string, string][] }[] = [
-  { q: "How long will the work last?", d: "This one answer rules out most of the list.", a: [["Days or weeks", "Temporary"], ["Months", "Contract or interim"], ["No end date", "Direct hire"]] },
-  { q: "Whose payroll should they be on?", d: "It decides who handles the contract, the tax and the paperwork.", a: [["Yours", "Direct hire"], ["Ours", "Contract, temporary or EOR"]] },
-  { q: "Is it one hire, or many?", d: "Hiring at volume is a different job from filling one role.", a: [["One or a few", "A search for each role"], ["About fifty a year or more", "RPO"]] },
+/* "Where to start": one request, and the hires it could turn into, for three
+   kinds of client. Examples, not clients; the page says so. */
+const examples: Example[] = [
+  {
+    tab: "Finance",
+    says: "We need a financial controller before year-end.",
+    asks: ["Who closes the books now?", "What must be ready by year-end?", "Is this a new job, or a replacement?"],
+    leads: [["The job is settled", "Hire for good", routes.directHire], ["Year-end can\u2019t wait", "Bring in an interim controller", routes.interimLeadership], ["The job may change", "Start on contract, then decide", routes.contractStaffing]],
+  },
+  {
+    tab: "IT",
+    says: "Our lead data engineer just quit, mid-project.",
+    asks: ["How much of the project is left?", "Who can cover it today?", "Will you need them after it ends?"],
+    leads: [["The project will end", "Bring in a contractor", routes.contractStaffing], ["There\u2019s more work after it", "Hire for good", routes.directHire], ["You\u2019re not sure yet", "Start on contract, then decide", routes.contractStaffing]],
+  },
+  {
+    tab: "Operations",
+    says: "Our plant manager is leaving. We need a new one by March.",
+    asks: ["Why are they leaving?", "What must be running by March?", "Will the job be the same next year?"],
+    leads: [["The job is settled", "Hire for good", routes.directHire], ["The plant can\u2019t wait", "Bring in an interim manager", routes.interimLeadership], ["The job may change", "Start on contract, then decide", routes.contractStaffing]],
+  },
 ];
 
 /* The Industries page's seven criteria, as the scorecard they are marked on. */
@@ -148,26 +166,24 @@ export default function ServicesPage() {
         <LogoMarquee />
       </section>
 
-      {/* ── WHERE TO START ── */}
+      {/* ── WHERE TO START ── one card: why the situation comes first, and one
+          request worked through. */}
       <section className="section lt sec-roles sec-gap" id="where-to-start">
-        <div className="wrap svx-start">
-          <div>
-            <Eyebrow>Where to start</Eyebrow>
-            <h2 className="section-h2 gs sec-h">Most businesses arrive with <em>the wrong question.</em></h2>
-            <p className="ind-lede gs">They ask, <s>&ldquo;Should we hire contract or permanent?&rdquo;</s></p>
-            <p className="ind-lede gs">That&rsquo;s the last thing to decide, not the first. Ask these three about the work, and the service follows.</p>
+        <div className="wrap">
+          <div className="svx-story inv gs">
+            <div className="svx-story-t">
+              <Eyebrow>Where to start</Eyebrow>
+              <h2 className="section-h2">Bring us the problem, <em>not the job title.</em></h2>
+              <p>A job title tells us which seat is empty. It doesn&rsquo;t tell us what you need next.</p>
+              <p>Get that wrong and you find out late. You hire for good, and the job changes within a year. Or you wait for the perfect person while nobody runs the team.</p>
+              <p>So you don&rsquo;t need to know which service to ask for. Tell us what happened, and we&rsquo;ll work it out with you on the first call.</p>
+              <div className="svx-btns">
+                <button type="button" className="btn btn-prim" data-hire>Tell us what happened <Arrow /></button>
+                <a className="btn btn-ghost" href="#services">I know what I need</a>
+              </div>
+            </div>
+            <StartExamples examples={examples} />
           </div>
-          <ol>
-            {questions.map((x, i) => (
-              <li className="gs" key={x.q}>
-                <span className="svx-q-n" aria-hidden="true">{i + 1}</span>
-                <div>
-                  <h3>{x.q}</h3><p>{x.d}</p>
-                  <dl>{x.a.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><Arrow />{v}</dd></div>)}</dl>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
