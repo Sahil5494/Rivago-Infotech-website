@@ -4621,27 +4621,7 @@ button.ind-c{width:100%;font-family:inherit;text-align:left;cursor:pointer}
 .svx-card li b{font-size:var(--fz5);font-weight:500;color:var(--text-inv-1)}
 .svx-tick{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#0E5C3C;color:#FFFFFF}
 .svx-card-f{padding:18px 30px;border-top:1px solid #DDE7E1;background:#DCEFE4;font-size:var(--fz4);color:#0A1A0C}
-.svx-ex{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px}
-.svx-ex-tabs{display:grid;gap:6px;align-content:start}
-.svx-ex-tabs button{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 20px;border:1px solid transparent;border-radius:16px;background:none;font:inherit;font-size:var(--fz5);text-align:left;color:var(--text-inv-1);cursor:pointer;--accent:#0E5C3C;transition:background .15s var(--ease)}
-.svx-ex-tabs svg{flex:none}
-.svx-ex-tabs button:hover{background:#FFFFFF}
-.svx-ex-tabs button[aria-selected=true]{background:#0A1A0C;color:#F0F4F0;--accent:#3DFF87}
-.svx-ex-panels{display:grid;border-radius:24px;background:#FFFFFF;border:1px solid var(--rule-inv-1)}
-.svx-ex-p{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;padding:38px 42px 40px}
-.svx-ex-p[hidden]{display:flex;visibility:hidden}
-.svx-ex-p h3{margin:0;font-size:var(--fz11);font-weight:500;letter-spacing:-.028em;line-height:1.2;color:var(--text-inv-1)}
-.svx-ex-d{margin:8px 0 26px;font-size:var(--fz6);line-height:1.55;color:var(--text-inv-2)}
-.svx-ex-p dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:100%;margin:0 0 28px;border-block:1px solid var(--rule-inv-1)}
-.svx-ex-p dl div{padding:18px 20px}.svx-ex-p dl div:first-child{padding-left:0}.svx-ex-p dl div+div{border-left:1px solid var(--rule-inv-1)}
-.svx-ex-p dt{font-size:var(--fz3);color:var(--text-inv-3)}
-.svx-ex-p dd{margin:4px 0 0;font-size:var(--fz5);font-weight:500;line-height:1.4;color:var(--text-inv-1)}
-.svx-ex-w{display:grid;grid-template-columns:1fr 1fr;gap:32px;width:100%;margin-bottom:30px;font-size:var(--fz5);line-height:1.55;color:var(--text-inv-2)}
-.svx-ex-w b{display:block;margin-bottom:8px;font-weight:500;color:#0E5C3C}
-.svx-ex-w .not b{color:var(--text-inv-1)}
-.svx-ex-w p{margin:0}.svx-ex-w ul{margin:0;padding-left:18px;list-style:disc}.svx-ex-w li::marker{color:#0E5C3C}.svx-ex-w li+li{margin-top:4px}
-.svx-ex-p .btn{margin-top:auto}
-.svx-doors a:focus-visible,.svx-ex-tabs button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.svx-doors a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:1080px){
   .svx-hero-in{grid-template-columns:1fr;gap:52px}
 }
@@ -4653,8 +4633,6 @@ button.ind-c{width:100%;font-family:inherit;text-align:left;cursor:pointer}
 @media(max-width:900px){.page-hero.svx-hero,.svx-end{padding-left:20px;padding-right:20px}}
 @media(max-width:1080px){
   .svx-eval,.svx-why .wrap{grid-template-columns:1fr;gap:52px}
-  .svx-ex{grid-template-columns:1fr}.svx-ex-tabs{display:flex;flex-wrap:wrap;gap:8px}
-  .svx-ex-tabs button{min-height:46px;padding:8px 16px;gap:9px;background:#FFFFFF;border-color:var(--rule-inv-1);font-size:var(--fz4)}
 }
 @media(max-width:900px){.svx-why{padding:76px 20px}}
 @media(max-width:760px){
@@ -4662,9 +4640,6 @@ button.ind-c{width:100%;font-family:inherit;text-align:left;cursor:pointer}
   .svx-why figure{margin-top:32px}
   .svx-card-h{padding:20px}.svx-card ol{padding:4px 20px}.svx-card-f{padding:16px 20px}
   .svx-card li{grid-template-columns:26px 1fr;gap:2px 14px}.svx-card li>span:last-child{grid-column:2}
-  .svx-ex-p{padding:26px 22px 28px}.svx-ex-p dl{grid-template-columns:1fr}
-  .svx-ex-p dl div,.svx-ex-p dl div:first-child{display:grid;grid-template-columns:116px 1fr;gap:12px;padding:12px 0}.svx-ex-p dl div+div{border-left:0;border-top:1px solid var(--rule-inv-1)}.svx-ex-p dd{margin:0;font-size:var(--fz4)}
-  .svx-ex-w{grid-template-columns:1fr;gap:20px}
 }
 @media(max-width:1080px){.svx-story{grid-template-columns:1fr}.svx-story-t{padding:48px 40px 36px}.svx-story-t>p{max-width:60ch}}
 @media(max-width:760px){.svx-story{border-radius:26px}.svx-story-t{padding:34px 24px 28px}.svx-story-t>p{font-size:var(--fz5)}.svx-story-x{margin:8px;padding:26px 20px 12px;border-radius:19px}.svx-story blockquote{font-size:var(--fz9)}.svx-story .out a{grid-template-columns:1fr 14px;gap:2px 12px;padding:12px 0}.svx-story .out span{grid-column:1}.svx-story .out b{grid-column:1}.svx-story .out .arrow{grid-column:2;grid-row:1/3}}

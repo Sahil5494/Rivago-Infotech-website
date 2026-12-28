@@ -9,11 +9,10 @@ import LogoMarquee from "@/components/LogoMarquee";
 import ProcessTimeline, { type TimelineStep } from "@/components/ProcessTimeline";
 import RoleIcon from "@/components/RoleIcon";
 import StartExamples, { type Example } from "./StartExamples";
-import ServiceExplorer, { type Service } from "./ServiceExplorer";
 
 /* The Services hub, in the order the firm set on 27 December 2026: top with
  * three choices, where to start, the services, why Rivago, how we evaluate,
- * how it works, explore each service, FAQ. Its layout is its own, on purpose:
+ * how it works, FAQ (the explorer was taken out on 28 December 2026). Its layout is its own, on purpose:
  * the firm asked for it to look different from the industry pages.
  *
  * Every term here repeats that service's own page. Change them together. */
@@ -30,16 +29,15 @@ export const metadata: Metadata = {
   openGraph: { ...ogBase, type: "website", siteName: "Rivago Infotech", title, description, url: routes.services },
 };
 
-/* Each service in full, shown once, in the explorer. `not` repeats what the
-   service pages' FAQs already admit. */
-const services: Service[] = [
-  { t: "Direct hire", d: "Permanent people for your own team, at any level.", icon: "recruit", href: routes.directHire, who: "Yours", pay: "A fee when someone starts", safe: "90-day replacement guarantee", good: ["The work has no end date", "You want them on your team from day one"], not: "The work ends in a few months. Use contract instead." },
-  { t: "Executive search", d: "Confidential searches for VP to C\u2011suite roles.", icon: "target", href: routes.executiveSearch, who: "Yours", pay: "A retainer, usually in three parts", safe: "12-month replacement guarantee", good: ["The role leads part of your company", "The search has to stay confidential"], not: "The seat is empty and can\u2019t wait. Start with interim leadership." },
-  { t: "Contract & contract-to-hire", d: "Skilled people for a fixed term. Keep them if it works out.", icon: "regulatory", href: routes.contractStaffing, who: "Ours", pay: "The hours they work", safe: "Replaced free in the first two weeks", good: ["You have a project with an end", "You want to work together before you commit"], not: "You already know you need them for good. Use direct hire." },
-  { t: "Temporary staffing", d: "Extra people for busy seasons, peaks and leave cover.", icon: "plan", href: routes.temporaryStaffing, who: "Ours", pay: "The time they work", safe: "Same-day cover if someone doesn\u2019t arrive", good: ["You need more hands for days or weeks", "The numbers go up and down"], not: "You need one specialist for months. Use contract." },
-  { t: "Interim leadership", d: "An experienced leader to hold the role while you decide.", icon: "org", href: routes.interimLeadership, who: "Neither. They work on assignment", pay: "The days they work", safe: "Replaced free in the first two weeks", good: ["A leader has left suddenly", "You need senior judgment, but not full-time"], not: "You want advice only. That\u2019s a consultant, and we\u2019ll say so." },
-  { t: "Recruitment outsourcing (RPO)", d: "A recruiting team that works inside yours, under your brand.", icon: "people", href: routes.rpo, who: "Yours", pay: "A monthly or project fee", safe: "Targets in writing, reported every week", good: ["You hire about fifty people a year or more", "Your own recruiters can\u2019t keep up"], not: "You hire fewer than that. Direct hire usually costs less." },
-  { t: "Employer of Record", d: "Hire in a country where you have no company. We employ them.", icon: "globe", href: routes.employerOfRecord, who: "Ours", pay: "A monthly fee per person, plus employer costs", safe: "We handle a lawful exit", good: ["You\u2019ve found the person already", "You have no company in their country"], not: "You\u2019ll have more than about fifteen people there. Your own company usually costs less." },
+/* All seven, for search engines' list of what this page covers. */
+const services: [string, string][] = [
+  ["Direct hire", routes.directHire],
+  ["Contract & contract-to-hire", routes.contractStaffing],
+  ["Temporary staffing", routes.temporaryStaffing],
+  ["Executive search", routes.executiveSearch],
+  ["Interim leadership", routes.interimLeadership],
+  ["Recruitment outsourcing (RPO)", routes.rpo],
+  ["Employer of Record", routes.employerOfRecord],
 ];
 
 /* The three choices in the hero. */
@@ -140,7 +138,7 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Staffing and recruitment services",
-    itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.t, url: `${BASE}${s.href}` })),
+    itemListElement: services.map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, url: `${BASE}${href}` })),
   },
   {
     "@context": "https://schema.org",
@@ -279,17 +277,6 @@ export default function ServicesPage() {
             <p className="apr-lead gs">The same partner stays with you from the brief to the first day, whichever service you choose.</p>
           </div>
           <ProcessTimeline steps={steps} label="Step" chip="Your part" />
-        </div>
-      </section>
-
-      {/* ── EXPLORE EACH SERVICE ── */}
-      <section className="section lt probs sec-gap" id="explore">
-        <div className="wrap">
-          <div className="svx-head">
-            <div><Eyebrow>Explore each service</Eyebrow><h2 className="section-h2 gs sec-h">What you pay for, <em>and when it fits.</em></h2></div>
-            <p className="gs">Pick a service to see its terms, when it fits, and when something else is better.</p>
-          </div>
-          <ServiceExplorer services={services} />
         </div>
       </section>
 
