@@ -141,6 +141,10 @@ export default function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSectionOpen, setMobileSectionOpen] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /* A finger has no "leave": the mouse events a tap imitates can fire one as
+     the bar changes shape, which shut the panel the tap had just opened. So
+     after a touch, only a tap outside the bar closes it. */
+  const touch = useRef(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
@@ -186,6 +190,15 @@ export default function Nav() {
     return () => window.removeEventListener("resize", onResize);
   }, [mobileOpen]);
 
+  useEffect(() => {
+    if (!openKey) return;
+    const onDown = (e: PointerEvent) => {
+      if (!(e.target as Element).closest("#nav")) setOpenKey(null);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [openKey]);
+
   if (NO_NAV_ROUTES.some((p) => pathname === p)) return null;
 
   function show(key: MMKey) {
@@ -196,6 +209,7 @@ export default function Nav() {
      trigger to the far side of its panel. The gap straight below each
      trigger is covered by .mm::after, so this only matters off-axis. */
   function scheduleHide() {
+    if (touch.current) return;
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => setOpenKey(null), 220);
   }
@@ -210,14 +224,16 @@ export default function Nav() {
 
   return (
     <>
-      <nav id="nav" className={navSolid ? "solid" : ""}>
+      <nav id="nav" className={navSolid ? "solid" : ""} onPointerOver={(e) => { touch.current = e.pointerType === "touch"; }}>
         <Link className="logo" href={routes.home}>
           <div className="logo-mark">R</div>Rivago<span className="logo-sub"> Infotech</span>
         </Link>
         <div className="nav-mid" id="navMid" onMouseLeave={scheduleHide}>
-          <Link className={`nl${openKey === "services" ? " active-mm" : ""}`} href={routes.services} aria-expanded={openKey === "services"} onMouseEnter={() => show("services")} onFocus={() => show("services")}>
+          {/* Services only opens its panel: the firm asked for it not to be a
+              link. Staffing Solutions (/services) is the panel's first item. */}
+          <button type="button" className={`nl${openKey === "services" ? " active-mm" : ""}`} aria-expanded={openKey === "services"} onMouseEnter={() => show("services")} onFocus={() => show("services")} onClick={() => show("services")}>
             Services <Chevron />
-          </Link>
+          </button>
           <Link className={`nl${openKey === "industries" ? " active-mm" : ""}`} href={routes.industries} aria-expanded={openKey === "industries"} onMouseEnter={() => show("industries")} onFocus={() => show("industries")}>
             Industries <Chevron />
           </Link>

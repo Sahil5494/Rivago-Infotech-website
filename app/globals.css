@@ -328,6 +328,7 @@ a{color:inherit;text-decoration:none}
 .nav-mid{display:flex;gap:2px}
 .nl{padding:7px 13px;font-size:var(--fz2);color:var(--text2);border-radius:7px;transition:color .2s;cursor:pointer}
 .nl:hover{color:var(--text)}
+button.nl{border:0;background:none;font-family:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;cursor:default}
 .nav-r{display:flex;align-items:center;gap:8px}
 .btn-si{padding:7px 16px;font-size:var(--fz2);color:var(--text2);background:none;border:none;cursor:pointer;font-family:var(--ff)}
 .btn-cta{padding:9px 20px;font-size:var(--fz2);font-weight:500;background:var(--ink-fill);color:var(--on-ink-fill);border:none;border-radius:var(--pill);cursor:pointer;font-family:var(--ff);transition:all .2s}
