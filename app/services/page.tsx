@@ -49,21 +49,21 @@ const groups: { id: string; ask: string; list: string }[] = [
   { id: "help-with-hiring", ask: "Help with the hiring itself", list: "RPO, Employer of Record" },
 ];
 
-/* The panel: the four ways to staff a team, answering the same four
-   questions, then the specialist services, as the menu groups them. The ids
-   are where the hero's three choices land. */
+/* The panel: the four ways to staff a team, by how much the client is ready to
+   commit, then the specialist services, as the menu groups them. The terms
+   are the service pages' own. The ids are where the hero's choices land. */
 const staffing: { id?: string; t: string; d: string; href: string; facts: [string, string, string, string] }[] = [
-  { id: "for-good", t: "Direct hire", d: "Someone for your own team.", href: routes.directHire, facts: ["No end date", "Yours", "A fee when they start", "90-day replacement guarantee"] },
-  { id: "for-a-while", t: "Contract", d: "The right skills for a project.", href: routes.contractStaffing, facts: ["Months", "Ours", "The hours they work", "Replaced free in the first two weeks"] },
-  { t: "Contract-to-hire", d: "Work together first, then decide.", href: routes.contractStaffing, facts: ["Months, then for good", "Ours, then yours", "The hours, then terms agreed at the start", "Replaced free in the first two weeks"] },
-  { t: "Temporary", d: "Extra people when it gets busy.", href: routes.temporaryStaffing, facts: ["Days or weeks", "Ours", "The time they work", "Same-day cover if someone doesn\u2019t arrive"] },
+  { id: "for-good", t: "Direct hire", d: "You know the job is here to stay.", href: routes.directHire, facts: ["The work has no end, and you want someone who grows with the team.", "The search and the screening. You meet three to five people, not thirty.", "One fee, when they start.", "They quit in the first 90 days? We search again, with no new fee."] },
+  { id: "for-a-while", t: "Contract", d: "You need the skill, not another salary.", href: routes.contractStaffing, facts: ["A project has a deadline, and nobody on your team has done it before.", "The contract, the payroll and the tax.", "Only the hours you approve.", "Not right in the first two weeks? We replace them free."] },
+  { t: "Contract-to-hire", d: "You want to see them work first.", href: routes.contractStaffing, facts: ["The CV looks right, but you\u2019ve been wrong before.", "Their payroll, until you decide.", "The hours. What it costs to keep them is agreed before they start.", "Not right in the first two weeks? We replace them free."] },
+  { t: "Temporary", d: "You\u2019re short of people right now.", href: routes.temporaryStaffing, facts: ["It\u2019s your busy season, or someone is on leave.", "The contracts, the payroll and the insurance.", "The time they work. Fewer people next week? Just tell us.", "Someone doesn\u2019t show up? We cover it the same day."] },
 ];
-const factLabels = ["How long", "Whose payroll", "What you pay for", "If it doesn\u2019t work out"];
+const factLabels = ["Choose it when", "We take care of", "You pay for", "If it goes wrong"];
 const specialist: [string, string, string, string][] = [
-  ["Executive search", "Your most senior roles", "target", routes.executiveSearch],
-  ["Interim leadership", "A leader until you decide", "org", routes.interimLeadership],
-  ["RPO", "We run your recruiting", "people", routes.rpo],
-  ["Employer of Record", "Hire abroad through us", "globe", routes.employerOfRecord],
+  ["Executive search", "For the seat you can\u2019t get wrong", "target", routes.executiveSearch],
+  ["Interim leadership", "For the seat that can\u2019t stay empty", "org", routes.interimLeadership],
+  ["RPO", "When hiring is a full-time job", "people", routes.rpo],
+  ["Employer of Record", "When you have no company there", "globe", routes.employerOfRecord],
 ];
 
 /* "Where to start": one request, and the hires it could turn into, for three
@@ -209,8 +209,8 @@ export default function ServicesPage() {
       <section className="section lt probs sec-gap" id="services">
         <div className="wrap">
           <div className="svx-head">
-            <div><Eyebrow>The services</Eyebrow><h2 className="section-h2 gs sec-h">Four ways <em>to staff your team.</em></h2></div>
-            <p className="gs">The same four questions, answered for each one.</p>
+            <div><Eyebrow>The services</Eyebrow><h2 className="section-h2 gs sec-h">Commit only as much <em>as the work needs.</em></h2></div>
+            <p className="gs">Four ways to staff your team, from a permanent hire to extra hands for a week.</p>
           </div>
           <div className="svx-panel gs">
             <ul className="svx-cols">
