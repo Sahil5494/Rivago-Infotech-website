@@ -8,6 +8,7 @@ import Faq, { type FaqItem } from "@/components/Faq";
 import LogoMarquee from "@/components/LogoMarquee";
 import ProcessTimeline, { type TimelineStep } from "@/components/ProcessTimeline";
 import RoleIcon from "@/components/RoleIcon";
+import EvalWheel, { type EvalPoint } from "./EvalWheel";
 import StartExamples, { type Example } from "./StartExamples";
 
 /* The Services hub, in the order the firm set on 27 December 2026: top with
@@ -97,15 +98,18 @@ const examples: Example[] = [
   },
 ];
 
-/* The Industries page's seven criteria, as the scorecard they are marked on. */
-const criteria: [string, string][] = [
-  ["Technical competency", "The skills the role needs"],
-  ["Industry experience", "Time in your industry, or one close to it"],
-  ["Business understanding", "How their work affects cost and customers"],
-  ["Career progression", "What they took on, and why they moved"],
-  ["Leadership capability", "Who they\u2019ve led, where the role calls for it"],
-  ["Communication skills", "How clearly they explain their work"],
-  ["Organizational fit", "How they work, and how your team works"],
+/* The Industries page's seven criteria, in its order, as the questions behind
+   them. Examples of what is asked; the exact words change with the job. The
+   firm confirmed on 28 December 2026 that its recruiters ask questions like
+   these. */
+const points: EvalPoint[] = [
+  { t: "Technical competency", q: "What did you do yourself, and what would you change now?", strong: "They name their own part, and the mistake they made in it.", worry: "It\u2019s \u201cwe\u201d from start to finish. We still don\u2019t know what they did.", icon: "checklist" },
+  { t: "Industry experience", q: "What\u2019s harder about this job than people think?", strong: "A detail that only someone who has done the job would know.", worry: "An answer that would fit any industry.", icon: "briefcase" },
+  { t: "Business understanding", q: "What changed for the business because of your work?", strong: "They connect it to a customer, a cost or a deadline.", worry: "A list of tasks, and no results.", icon: "chart" },
+  { t: "Career progression", q: "Why did you leave, and what did you learn there?", strong: "A clear reason that matches the CV.", worry: "Every move was somebody else\u2019s fault.", icon: "steps" },
+  { t: "Leadership capability", q: "When did your team disagree with you?", strong: "They tell us what they changed, or why they didn\u2019t.", worry: "They say it has never happened.", icon: "flag" },
+  { t: "Communication skills", q: "Can you explain it to someone outside your field?", strong: "We understand it in two minutes.", worry: "We ask again, and get more jargon.", icon: "speech" },
+  { t: "Organizational fit", q: "What kind of manager gets the best out of you?", strong: "They\u2019re honest about what doesn\u2019t suit them.", worry: "Any manager is fine, any team is fine.", icon: "overlap" },
 ];
 
 /* Why Rivago, as figures a client can check: the FAQ, Direct Hire and the
@@ -269,25 +273,15 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── HOW WE EVALUATE ── the scorecard itself. */}
+      {/* ── HOW WE EVALUATE ── a circle with the question in the middle. */}
       <section className="section lt sec-roles sec-gap" id="how-we-evaluate">
-        <div className="wrap svx-eval">
-          <div>
+        <div className="wrap">
+          <EvalWheel items={points}>
             <Eyebrow>How we evaluate</Eyebrow>
-            <h2 className="section-h2 gs sec-h">Everyone is marked on <em>the same scorecard.</em></h2>
-            <p className="ind-lede gs">You agree it with us before the search starts. We interview each person against it, and write down why we recommend them.</p>
-            <p className="ind-lede gs">What each line means changes with the job. For engineers, the first one includes a coding task. In healthcare, it starts with licenses.</p>
-            <Link className="ind-eval-go gs" href={routes.industries}>See it for your industry <Arrow /></Link>
-          </div>
-          <div className="svx-card gs">
-            <div className="svx-card-h"><b>Your scorecard</b><span>Agreed at the brief</span></div>
-            <ol>
-              {criteria.map(([t, d]) => (
-                <li key={t}><span className="svx-tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg></span><b>{t}</b><span>{d}</span></li>
-              ))}
-            </ol>
-            <div className="svx-card-f">Written notes come with every candidate we recommend.</div>
-          </div>
+            <h2 className="section-h2 gs sec-h">A CV can&rsquo;t answer <em>these seven questions.</em></h2>
+            <p className="ind-lede gs">We agree the scorecard with you first. Then we interview everyone against it, in questions like these, and send you our notes.</p>
+          </EvalWheel>
+          <p className="svx-ev-more gs">Some jobs need more. Engineers also complete a coding task, and we check healthcare licenses before you meet anyone. <Link href={routes.industries}>See your industry <Arrow /></Link></p>
         </div>
       </section>
 
