@@ -12,7 +12,7 @@ import StartExamples, { type Example } from "./StartExamples";
 
 /* The Services hub, in the order the firm set on 27 December 2026: top with
  * three choices, where to start, the services, why Rivago, how we evaluate,
- * how it works, FAQ (the explorer was taken out on 28 December 2026). Its layout is its own, on purpose:
+ * how it works, clients, FAQ (the explorer was taken out on 28 December 2026). Its layout is its own, on purpose:
  * the firm asked for it to look different from the industry pages.
  *
  * Every term here repeats that service's own page. Change them together. */
@@ -135,7 +135,8 @@ const faq: FaqItem[] = [
   { q: "What happens if a hire doesn\u2019t work out?", a: guaranteeAnswer },
 ];
 
-const quote = testimonials.find((t) => t.badge.startsWith("Banking"));
+/* The banking client leads; finance and technology follow. */
+const quotes = ["Banking", "Financial services", "Technology"].flatMap((b) => testimonials.filter((t) => t.badge.startsWith(b)));
 
 const jsonLd = [
   {
@@ -243,7 +244,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── WHY RIVAGO ── a client's words, four figures, four habits. */}
+      {/* ── WHY RIVAGO ── what we stand for, four figures, four habits. */}
       <section className="inv svx-why" id="why-rivago">
         <div className="wrap">
           <div className="svx-head">
@@ -251,13 +252,15 @@ export default function ServicesPage() {
             <p className="gs">Anyone can say they care about your hiring. These are things you can check, starting with a date in writing.</p>
           </div>
           <div className="svx-proof">
-            {quote && (
-              <figure className="gs">
-                <svg width="52" height="40" viewBox="0 0 44 34" fill="currentColor" aria-hidden="true"><path d="M0 34V20.4C0 8.6 6 1.8 17.4 0l1.8 5C13 6.8 10 10.4 9.6 16H18v18H0zm25 0V20.4C25 8.6 31 1.8 42.4 0l1.6 5c-6.2 1.8-9.2 5.4-9.6 11H43v18H25z" /></svg>
-                <blockquote>{quote.quote}</blockquote>
-                <figcaption><b>{quote.name}</b>{quote.role}</figcaption>
-              </figure>
-            )}
+            {/* What the firm stands for. It restates Direct Hire ("we will tell
+                you why") and a client's own words: "If a candidate isn't
+                right, they won't send them." */}
+            <div className="svx-stand gs">
+              <h3>We&rsquo;d rather send nobody than send the wrong person.</h3>
+              <p>Sending more CVs is easy. It just moves the work to you.</p>
+              <p>So we do the hard part first. If your brief is unclear, we say so. If the salary is too low for the market, we say that too. And if someone isn&rsquo;t right, you never see their CV.</p>
+              <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
+            </div>
             <ul>{proof.map(([n, t, d]) => <li className="gs" key={t}><p><b>{n}</b><span>{t}</span></p>{d}</li>)}</ul>
           </div>
           <ul className="svx-strong gs">
@@ -297,6 +300,19 @@ export default function ServicesPage() {
             <p className="apr-lead gs">The same partner stays with you from the brief to the first day, whichever service you choose.</p>
           </div>
           <ProcessTimeline steps={steps} label="Step" chip="Your part" />
+        </div>
+      </section>
+
+      {/* ── CLIENTS ── real quotes, anonymised as the clients approved. */}
+      <section className="section lt probs sec-gap" id="clients">
+        <div className="wrap">
+          <Eyebrow>Clients</Eyebrow>
+          <h2 className="section-h2 gs sec-h">What it&rsquo;s like <em>to work with us.</em></h2>
+          <div className="svx-said">
+            {quotes.map((q) => (
+              <figure className="gs" key={q.badge}><blockquote>&ldquo;{q.quote}&rdquo;</blockquote><figcaption><b>{q.name}</b>{q.role}</figcaption></figure>
+            ))}
+          </div>
         </div>
       </section>
 
