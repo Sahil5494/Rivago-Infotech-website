@@ -40,6 +40,16 @@ const services: [string, string][] = [
   ["Employer of Record", routes.employerOfRecord],
 ];
 
+/* The firm's four points from the first version of this page, which it asked
+   for back on 28 December 2026, when it also confirmed that 7+ years holds
+   for every search. The last field is a RoleIcon name. */
+const strengths: [string, string, string][] = [
+  ["Senior recruiters only", "Nobody learns the job on your role. Every search is run by a specialist with 7+ years in your field.", "gmp"],
+  ["Access to hidden talent", "The people you want aren\u2019t applying. We know who they are, and we call them directly.", "search"],
+  ["Inclusive shortlists", "Everyone is scored on the same questions. The best person gets through, not the most familiar one.", "scales"],
+  ["Care past the offer", "We don\u2019t disappear on day one. We check in with both sides at 3, 6 and 12 months.", "plan"],
+];
+
 /* The three choices in the hero. */
 const groups: { id: string; ask: string; list: string }[] = [
   { id: "for-good", ask: "Someone for good", list: "Direct hire, Executive search" },
@@ -98,11 +108,13 @@ const criteria: [string, string][] = [
   ["Organizational fit", "How they work, and how your team works"],
 ];
 
-const reasons: [string, string][] = [
-  ["One partner, start to finish", "The person who takes your brief runs your search."],
-  ["A date, in writing", "Agreed on the first call. If it has to move, you hear from us early."],
-  ["A short list, not a pile of CVs", "Three to five candidates for a permanent role, each with written notes."],
-  ["We\u2019ll tell you if you need less", "If a smaller service is enough, that\u2019s the one we\u2019ll suggest."],
+/* Why Rivago, as figures a client can check: the FAQ, Direct Hire and the
+   firm's own facts (lib/routes.ts). */
+const proof: [string, string, string][] = [
+  ["1", "partner", "The person on your first call is still with you on the first day."],
+  ["3\u20135", "people to meet", "For a permanent role, not thirty CVs. If none of them fit, we go again."],
+  ["90", "days covered", "If a permanent hire quits, we search again with no new fee."],
+  [firm.hiresPlaced, "people placed", `Since ${firm.foundedYear}. We recruit in the US, Canada, the UAE and India.`],
 ];
 
 /* The homepage's timeline, saying who does what instead of its five stages. */
@@ -231,18 +243,26 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── WHY RIVAGO ── a client's words, then four things we do. */}
+      {/* ── WHY RIVAGO ── a client's words, four figures, four habits. */}
       <section className="inv svx-why" id="why-rivago">
         <div className="wrap">
-          <div>
-            <Eyebrow>Why Rivago</Eyebrow>
-            <h2 className="section-h2 gs">You get a partner, <em>not a middleman.</em></h2>
-            {quote && <figure className="gs"><blockquote>&ldquo;{quote.quote}&rdquo;</blockquote><figcaption><b>{quote.name}</b>{quote.role}</figcaption></figure>}
+          <div className="svx-head">
+            <div><Eyebrow>Why Rivago</Eyebrow><h2 className="section-h2 gs">Don&rsquo;t take our word. <em>Hold us to it.</em></h2></div>
+            <p className="gs">Anyone can say they care about your hiring. These are things you can check, starting with a date in writing.</p>
           </div>
-          <div>
-            <ul>{reasons.map(([t, d]) => <li className="gs" key={t}><b>{t}</b>{d}</li>)}</ul>
-            <p className="svx-count gs"><b>{firm.hiresPlaced}</b>hires placed since {firm.foundedYear}</p>
+          <div className="svx-proof">
+            {quote && (
+              <figure className="gs">
+                <svg width="52" height="40" viewBox="0 0 44 34" fill="currentColor" aria-hidden="true"><path d="M0 34V20.4C0 8.6 6 1.8 17.4 0l1.8 5C13 6.8 10 10.4 9.6 16H18v18H0zm25 0V20.4C25 8.6 31 1.8 42.4 0l1.6 5c-6.2 1.8-9.2 5.4-9.6 11H43v18H25z" /></svg>
+                <blockquote>{quote.quote}</blockquote>
+                <figcaption><b>{quote.name}</b>{quote.role}</figcaption>
+              </figure>
+            )}
+            <ul>{proof.map(([n, t, d]) => <li className="gs" key={t}><p><b>{n}</b><span>{t}</span></p>{d}</li>)}</ul>
           </div>
+          <ul className="svx-strong gs">
+            {strengths.map(([t, d, icon]) => <li key={t}><RoleIcon name={icon} /><b>{t}</b><p>{d}</p></li>)}
+          </ul>
         </div>
       </section>
 
