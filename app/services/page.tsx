@@ -7,6 +7,7 @@ import { testimonials } from "@/lib/testimonials";
 import Faq, { type FaqItem } from "@/components/Faq";
 import LogoMarquee from "@/components/LogoMarquee";
 import ProcessTimeline, { type TimelineStep } from "@/components/ProcessTimeline";
+import RoleIcon from "@/components/RoleIcon";
 import StartExamples, { type Example } from "./StartExamples";
 import ServiceExplorer, { type Service } from "./ServiceExplorer";
 
@@ -41,11 +42,28 @@ const services: Service[] = [
   { t: "Employer of Record", d: "Hire in a country where you have no company. We employ them.", icon: "globe", href: routes.employerOfRecord, who: "Ours", pay: "A monthly fee per person, plus employer costs", safe: "We handle a lawful exit", good: ["You\u2019ve found the person already", "You have no company in their country"], not: "You\u2019ll have more than about fifteen people there. Your own company usually costs less." },
 ];
 
-/* The three choices in the hero, and the three groups they lead to. */
-const groups: { id: string; ask: string; t: string; d: string; list: [string, string, string][] }[] = [
-  { id: "for-good", ask: "Someone for good", t: "For good", d: "They join your company, and stay on your payroll.", list: [["Direct hire", "For any permanent role", routes.directHire], ["Executive search", "For your most senior roles", routes.executiveSearch]] },
-  { id: "for-a-while", ask: "Someone for a while", t: "For a while", d: "They come for the work, and leave when it\u2019s done.", list: [["Temporary staffing", "Days or weeks", routes.temporaryStaffing], ["Contract & contract-to-hire", "Months, or try before you hire", routes.contractStaffing], ["Interim leadership", "A leader, until you decide", routes.interimLeadership]] },
-  { id: "help-with-hiring", ask: "Help with the hiring itself", t: "Help with hiring", d: "You choose the people. We take on the work around it.", list: [["RPO", "We run your recruiting", routes.rpo], ["Employer of Record", "We employ people for you abroad", routes.employerOfRecord]] },
+/* The three choices in the hero. */
+const groups: { id: string; ask: string; list: string }[] = [
+  { id: "for-good", ask: "Someone for good", list: "Direct hire, Executive search" },
+  { id: "for-a-while", ask: "Someone for a while", list: "Contract, Temporary staffing, Interim leadership" },
+  { id: "help-with-hiring", ask: "Help with the hiring itself", list: "RPO, Employer of Record" },
+];
+
+/* The panel: the four ways to staff a team, answering the same four
+   questions, then the specialist services, as the menu groups them. The ids
+   are where the hero's three choices land. */
+const staffing: { id?: string; t: string; d: string; href: string; facts: [string, string, string, string] }[] = [
+  { id: "for-good", t: "Direct hire", d: "Someone for your own team.", href: routes.directHire, facts: ["No end date", "Yours", "A fee when they start", "90-day replacement guarantee"] },
+  { id: "for-a-while", t: "Contract", d: "The right skills for a project.", href: routes.contractStaffing, facts: ["Months", "Ours", "The hours they work", "Replaced free in the first two weeks"] },
+  { t: "Contract-to-hire", d: "Work together first, then decide.", href: routes.contractStaffing, facts: ["Months, then for good", "Ours, then yours", "The hours, then terms agreed at the start", "Replaced free in the first two weeks"] },
+  { t: "Temporary", d: "Extra people when it gets busy.", href: routes.temporaryStaffing, facts: ["Days or weeks", "Ours", "The time they work", "Same-day cover if someone doesn\u2019t arrive"] },
+];
+const factLabels = ["How long", "Whose payroll", "What you pay for", "If it doesn\u2019t work out"];
+const specialist: [string, string, string, string][] = [
+  ["Executive search", "Your most senior roles", "target", routes.executiveSearch],
+  ["Interim leadership", "A leader until you decide", "org", routes.interimLeadership],
+  ["RPO", "We run your recruiting", "people", routes.rpo],
+  ["Employer of Record", "Hire abroad through us", "globe", routes.employerOfRecord],
 ];
 
 /* "Where to start": one request, and the hires it could turn into, for three
@@ -155,7 +173,7 @@ export default function ServicesPage() {
           <div className="svx-doors gs" role="group" aria-label="What do you need?">
             <p>What do you need?</p>
             {groups.map((g) => (
-              <a href={`#${g.id}`} key={g.id}><span><b>{g.ask}</b><i>{g.list.map((x) => x[0]).join(", ")}</i></span><Arrow /></a>
+              <a href={`#${g.id}`} key={g.id}><span><b>{g.ask}</b><i>{g.list}</i></span><Arrow /></a>
             ))}
           </div>
         </div>
@@ -187,21 +205,31 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── THE SERVICES ── three groups; the details wait for the explorer. */}
+      {/* ── THE SERVICES ── one panel, four columns. */}
       <section className="section lt probs sec-gap" id="services">
         <div className="wrap">
           <div className="svx-head">
-            <div><Eyebrow>The services</Eyebrow><h2 className="section-h2 gs sec-h">Seven services, <em>in three groups.</em></h2></div>
-            <a className="ind-row-all gs" href="#explore">Compare their terms <Arrow /></a>
+            <div><Eyebrow>The services</Eyebrow><h2 className="section-h2 gs sec-h">Four ways <em>to staff your team.</em></h2></div>
+            <p className="gs">The same four questions, answered for each one.</p>
           </div>
-          <ul className="svx-groups">
-            {groups.map((g) => (
-              <li className="gs" id={g.id} key={g.id}>
-                <h3>{g.t}</h3><p>{g.d}</p>
-                <ul>{g.list.map(([t, d, href]) => <li key={t}><Link href={href}><span><b>{t}</b><i>{d}</i></span><Arrow /></Link></li>)}</ul>
-              </li>
-            ))}
-          </ul>
+          <div className="svx-panel gs">
+            <ul className="svx-cols">
+              {staffing.map((x) => (
+                <li key={x.t} id={x.id}>
+                  <Link href={x.href}>
+                    <h3>{x.t}</h3>
+                    <p>{x.d}</p>
+                    {x.facts.map((f, k) => <span className="svx-fact" key={factLabels[k]}><i>{factLabels[k]}</i><b>{f}</b></span>)}
+                    <span className="svx-cols-go">See how it works <Arrow /></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="svx-spec" id="help-with-hiring">
+              <p>Need something more specialized?</p>
+              <ul>{specialist.map(([t, d, icon, href]) => <li key={t}><Link href={href}><RoleIcon name={icon} /><span><b>{t}</b><i>{d}</i></span></Link></li>)}</ul>
+            </div>
+          </div>
         </div>
       </section>
 
