@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import RoleIcon from "@/components/RoleIcon";
 
@@ -29,10 +29,23 @@ export default function ServicePanel({ services, labels, specials }: { services:
   const isOpen = (i: number) => open[i] ?? i === first;
 
   /* The browser goes to the picked service before its row opens and the one
-     above it closes, so on a phone it has to be found again. */
-  useEffect(() => { if (pick && window.matchMedia("(max-width: 640px)").matches && services.some((s) => s.id === pick)) document.getElementById(pick)?.scrollIntoView(); }, [pick, services]);
+     above it closes, and the line above the panel arrives, so it has to be found again. */
+  const line = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!pick || !services.some((s) => s.id === pick)) return;
+    const phone = window.matchMedia("(max-width: 640px)").matches;
+    (phone ? document.getElementById(pick) : line.current)?.scrollIntoView();
+  }, [pick, services]);
+
+  /* The specialist services are at the foot of the panel, often off the screen,
+     so a match there is named above the panel, or on a phone under the row that
+     opens. */
+  const also = services.some((s) => s.for === pick) ? specials.filter((s) => s.for === pick) : [];
+  const alsoLine = also.map((s) => <p className="svx-also" key={s.t}>Also a match: <Link href={s.href}>{s.t} <Arrow /></Link></p>);
 
   return (
+    <>
+    <div className="svx-also-top" ref={line}>{alsoLine}</div>
     <div className="svx-panel gs">
       <ul className={own.pick === pick && Object.keys(own.open).length ? "svx-cols used" : "svx-cols"}>
         {services.map((x, i) => (
@@ -52,6 +65,7 @@ export default function ServicePanel({ services, labels, specials }: { services:
                 </div>
               </div>
             </div>
+            {i === first && <div className="svx-also-row">{alsoLine}</div>}
           </li>
         ))}
       </ul>
@@ -60,5 +74,6 @@ export default function ServicePanel({ services, labels, specials }: { services:
         <ul>{specials.map((s) => <li key={s.t}><Link className={s.for === pick ? "pick" : undefined} href={s.href}><RoleIcon name={s.icon} /><span><b>{s.t}</b><i>{s.d}</i></span></Link></li>)}</ul>
       </div>
     </div>
+    </>
   );
 }

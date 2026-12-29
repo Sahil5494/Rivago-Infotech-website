@@ -1,5 +1,6 @@
 "use client";
 
+import { useId, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { routes, servedMarkets, industryHref } from "@/lib/routes";
@@ -7,6 +8,25 @@ import { routes, servedMarkets, industryHref } from "@/lib/routes";
 /** Routes that render their own standalone footer and must not get the global one.
  * Exact match only — "/view-jobs/role" is a normal cream page and keeps the global footer. */
 const NO_FOOTER_ROUTES = ["/view-jobs"];
+
+/* A column of links. Where the footer is one column (900 and down) its title
+   is a button and the links fold away: open, they ran to two phone screens on
+   every page. Without script nothing folds (globals.css). */
+function Column({ title, children }: { title: string; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <div className={open ? "ft-col open" : "ft-col"}>
+      <div className="ft-h">
+        {title}
+        <button type="button" aria-expanded={open} aria-controls={id} aria-label={`${title} links`} onClick={() => setOpen((v) => !v)}>
+          <svg width="12" height="12" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M5 1v8M1 5h8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /></svg>
+        </button>
+      </div>
+      <div className="ft-fold" id={id}><div>{children}</div></div>
+    </div>
+  );
+}
 
 export default function Footer() {
   const pathname = usePathname();
@@ -20,9 +40,8 @@ export default function Footer() {
             <div className="logo-mark">R</div>Rivago<span className="logo-sub"> Infotech</span>
           </Link>
           <div className="ft-brand">
-            A global staffing firm built to unlimit the search. We map entire markets with AI, then put one senior
-            partner on your mandate from brief to signed offer — no portals, no handoffs, no junior learning on your
-            role. Ten specialist practices across the US, Canada, the UAE and India, since 2019.
+            A complete staffing company. One partner runs your search, from the brief to the first day, across ten
+            industries in the US, Canada, the UAE and India. Since 2019.
           </div>
           <div style={{ marginTop: 18 }}>
             <div style={{ fontSize: "var(--fz1)", fontWeight: 500, color: "var(--text3)", textTransform: "uppercase", letterSpacing: ".07em", marginBottom: 6 }}>
@@ -42,8 +61,7 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <div>
-          <div className="ft-h">Services</div>
+        <Column title="Services">
           <Link className="ft-lnk" href={routes.services}>Staffing Solutions</Link>
           <Link className="ft-lnk" href={routes.directHire}>Direct hire</Link>
           <Link className="ft-lnk" href={routes.contractStaffing}>Contract staffing</Link>
@@ -52,35 +70,32 @@ export default function Footer() {
           <Link className="ft-lnk" href={routes.executiveSearch}>Executive search</Link>
           <Link className="ft-lnk" href={routes.interimLeadership}>Interim &amp; fractional leadership</Link>
           <Link className="ft-lnk" href={routes.employerOfRecord}>Employer of Record</Link>
-        </div>
-        <div>
-          <div className="ft-h">Industries</div>
+        </Column>
+        <Column title="Industries">
           <Link className="ft-lnk" href={industryHref("technology")}>Technology</Link>
           <Link className="ft-lnk" href={industryHref("healthcare")}>Healthcare</Link>
           <Link className="ft-lnk" href={industryHref("legal")}>Legal</Link>
           <Link className="ft-lnk" href={industryHref("finance")}>Finance &amp; Banking</Link>
-          <Link className="ft-lnk" href={industryHref("aerospace")}>Aerospace &amp; Defence</Link>
+          <Link className="ft-lnk" href={industryHref("aerospace")}>Aerospace &amp; Defense</Link>
           <Link className="ft-lnk" href={industryHref("telecom")}>Telecom</Link>
           <Link className="ft-lnk" href={industryHref("automotive")}>Automotive</Link>
           <Link className="ft-lnk" href={industryHref("supply")}>Supply &amp; Operations</Link>
           <Link className="ft-lnk" href={industryHref("sales")}>Sales &amp; Marketing</Link>
           <Link className="ft-lnk" href={industryHref("people")}>People &amp; HR</Link>
-        </div>
-        <div>
-          <div className="ft-h">Company</div>
+        </Column>
+        <Column title="Company">
           <Link className="ft-lnk" href={routes.about}>About</Link>
           <Link className="ft-lnk" href={routes.resources}>Resources</Link>
           <Link className="ft-lnk" href={routes.career}>Careers</Link>
           <Link className="ft-lnk" href={routes.viewJobs}>Search jobs</Link>
           <Link className="ft-lnk" href={routes.contactUs}>Contact</Link>
-        </div>
-        <div>
-          <div className="ft-h">Markets</div>
+        </Column>
+        <Column title="Markets">
           {servedMarkets.map((m) => (
             <div className="ft-mk" key={m}>{m}</div>
           ))}
           <Link className="ft-lnk" href={routes.contactUs} style={{ marginTop: 14 }}>All offices →</Link>
-        </div>
+        </Column>
       </div>
       <div className="ft-bot">
         <span className="ft-copy">© {year} Rivago Infotech Inc. All rights reserved.</span>

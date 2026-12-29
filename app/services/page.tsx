@@ -4,7 +4,7 @@ import Image from "next/image";
 import { routes, firm, industryHref, articleHref } from "@/lib/routes";
 import { sectorExtras } from "@/app/industries/sector-data";
 import { articles } from "@/app/resources/data";
-import { JOBS, regionOf } from "@/app/view-jobs/jobs-data";
+import { JOBS } from "@/app/view-jobs/jobs-data";
 import IndustryIcon from "@/components/IndustryIcon";
 import { costAnswer, guaranteeAnswer } from "@/lib/terms";
 import { ogBase } from "@/lib/og";
@@ -133,12 +133,11 @@ const openRoles = (id: string) => JOBS.filter((j) => (sectorExtras[id]?.jobDepts
    map draws India with the borders India uses (Natural Earth, India view). The
    UAE has no office, so it says what we do there instead. x and y are each
    place on the map file, in percent. */
-const inMarket = (code: string) => JOBS.filter((j) => regionOf(j.c) === code).length;
-const places: { t: string; d: string; open: number; pin: string; office?: boolean; x: number; y: number; side: "l" | "r" }[] = [
-  { t: "United States", d: "Our headquarters are in Wilmington, Delaware.", open: inMarket("US"), pin: "Wilmington", office: true, x: 24.76, y: 54.7, side: "r" },
-  { t: "Canada", d: "Our office in Ayr, Ontario covers the Canadian market.", open: inMarket("Canada"), pin: "Ayr", office: true, x: 22.74, y: 49.7, side: "l" },
-  { t: "UAE", d: "We recruit here too, from our other offices.", open: inMarket("UAE"), pin: "UAE", x: 78.95, y: 74.7, side: "l" },
-  { t: "India", d: "We recruit here from our office in Pune.", open: inMarket("India"), pin: "Pune", office: true, x: 87.02, y: 81.5, side: "r" },
+const places: { t: string; d: string; pin: string; office?: boolean; x: number; y: number; side: "l" | "r" }[] = [
+  { t: "United States", d: "Our headquarters are in Wilmington, Delaware.", pin: "Wilmington", office: true, x: 24.76, y: 54.7, side: "r" },
+  { t: "Canada", d: "Our office in Ayr, Ontario covers the Canadian market.", pin: "Ayr", office: true, x: 22.74, y: 49.7, side: "l" },
+  { t: "UAE", d: "We recruit here too, from our other offices.", pin: "UAE", x: 78.95, y: 74.7, side: "l" },
+  { t: "India", d: "We recruit here from our office in Pune.", pin: "Pune", office: true, x: 87.02, y: 81.5, side: "r" },
 ];
 
 /* From the blog: four published articles, the first one large. Picked for the
@@ -369,7 +368,7 @@ export default function ServicesPage() {
               {[places.slice(0, 2), places.slice(2)].map((two, i) => (
                 <div key={two[0].t}>
                   <div className={`svx-crop c${i + 1}`} aria-hidden="true"><WorldMap pins={two} alt="" /></div>
-                  <ul>{two.map((x) => <li key={x.t}><h3>{x.t}</h3><p>{x.d}</p>{x.open > 0 && <em>{x.open} open roles</em>}</li>)}</ul>
+                  <ul>{two.map((x) => <li key={x.t}><h3>{x.t}</h3><p>{x.d}</p></li>)}</ul>
                 </div>
               ))}
             </div>

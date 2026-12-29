@@ -1708,6 +1708,22 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:60px var(
 .ft-h{font-size:var(--fz1);font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.09em;margin-bottom:16px}
 .ft-lnk{display:block;font-size:var(--fz2);color:var(--text3);margin-bottom:11px;transition:color .18s}
 .ft-lnk:hover{color:var(--text2)}
+.ft-h button{display:none}
+@media(max-width:900px) and (scripting:enabled){
+  .ft-grid{gap:0}.ft-grid>div:first-child{padding-bottom:30px}
+  .ft-col{border-top:1px solid var(--border)}
+  .ft-col .ft-h{position:relative;display:flex;align-items:center;min-height:58px;margin:0;font-size:var(--fz2)}
+  .ft-h button{display:block;position:absolute;inset:0;width:100%;border:0;background:none;color:inherit;cursor:pointer}
+  .ft-h button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px}
+  .ft-h button svg{position:absolute;right:2px;top:50%;margin-top:-7px;width:14px;height:14px;transition:transform .25s var(--ease)}
+  .ft-col.open .ft-h button svg{transform:rotate(45deg)}
+  .ft-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+  .ft-fold>div{overflow:hidden;visibility:hidden;transition:visibility 0s .3s}
+  .open>.ft-fold{grid-template-rows:1fr}.open>.ft-fold>div{visibility:visible;transition:visibility 0s}
+  .ft-fold .ft-lnk,.ft-fold .ft-mk{margin:0!important;padding:10px 0;font-size:var(--fz4)}
+  .ft-fold>div>:last-child{margin-bottom:14px!important}
+}
+@media(prefers-reduced-motion:reduce){.ft-fold,.ft-fold>div,.ft-h button svg{transition:none!important}}
 .ft-bot{border-top:1px solid var(--border);padding-top:24px;display:flex;align-items:center;justify-content:space-between}
 .ft-copy{font-size:var(--fz1);color:var(--text3)}
 
@@ -4583,6 +4599,7 @@ button.ind-c{width:100%;font-family:inherit;text-align:left;cursor:pointer}
 .svx-story h2{margin:0 0 24px}.svx-story h2 em{display:block}
 .svx-story-t>p{margin:0 0 16px;max-width:46ch;font-size:var(--fz6);line-height:1.65;color:#D5E2D8;text-wrap:pretty}
 .svx-story-t .svx-btns{margin-top:auto;padding-top:20px}
+@media(min-width:1081px){.svx-story-t{justify-content:center}.svx-story-t>p{max-width:40ch;font-size:var(--fz8);line-height:1.55}.svx-story-t .svx-btns{margin-top:14px}}
 .svx-story-x{margin:14px;padding:40px 40px 26px;border-radius:22px;background:#FFFFFF;color:#0A1A0C}
 .svx-story-l{margin:28px 0 12px;font-size:var(--fz4);color:#55665B}
 .svx-story-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
@@ -4623,6 +4640,10 @@ button.ind-c{width:100%;font-family:inherit;text-align:left;cursor:pointer}
 .svx-cols-go .arrow{width:18px;height:18px}
 .svx-cols:not(.touring)>li.pick .svx-col,.svx-cols.touring>li.tour .svx-col,.svx-cols .svx-col:is(:hover,:focus-within){background-color:#0E5C3C;background-image:radial-gradient(110% 60% at 100% 0%,rgba(61,190,125,.45) 0%,transparent 70%);color:#F0F4F0;--k:#C8DFD1;--l:rgba(240,244,240,.22);--go:#3DFF87}
 .svx-cols-go:focus-visible{outline:none}.svx-cols-go:focus-visible::after{outline:2px solid #0A1A0C;outline-offset:2px}
+.svx-also-top{scroll-margin-top:92px}.svx-also-row{display:none}
+@media(max-width:640px){.svx-also-top{display:none}.svx-also-row{display:block}.svx-also-row .svx-also{width:auto;margin:8px 0 0}}
+.svx-also{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;width:fit-content;margin:0 0 14px;padding:0 20px;border-radius:999px;background:#DCEFE4;font-size:var(--fz5);color:#0A1A0C}
+.svx-also a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:500;color:#0E5C3C;text-underline-offset:4px}
 .svx-spec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,3.2fr);gap:28px;align-items:center;padding:26px 38px;background:#0A1A0C;scroll-margin-top:300px}
 .svx-spec p{margin:0;font-size:var(--fz7);font-weight:500;letter-spacing:-.014em;line-height:1.3;color:#F0F4F0;text-wrap:balance}
 .svx-spec ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -4678,9 +4699,7 @@ button.ind-c{width:100%;font-family:inherit;text-align:left;cursor:pointer}
 .svx-map li{display:flex;flex-direction:column;padding:26px 24px 28px}
 .svx-map li+li{border-left:1px solid rgba(240,244,240,.14)}
 .svx-map h3{margin:0;font-size:var(--fz8);font-weight:500;letter-spacing:-.02em;color:#F0F4F0}
-.svx-map li p{margin:7px 0 14px;font-size:var(--fz5);line-height:1.5;color:#D5E2D8;text-wrap:pretty}
-.svx-map em{margin-top:auto;font-style:normal;font-size:var(--fz4);font-weight:500;color:#3DFF87}
-.svx-map h2 em{margin:0;font-size:inherit;font-weight:inherit;color:inherit}
+.svx-map li p{margin:7px 0 0;font-size:var(--fz5);line-height:1.5;color:#D5E2D8;text-wrap:pretty}
 @media(max-width:1080px){.svx-map-top{grid-template-columns:1fr;gap:34px;padding:40px 32px 36px}.svx-map-t p{max-width:56ch;margin-bottom:12px}.svx-map-g{grid-template-columns:1fr;padding:0 8px}.svx-map-g>div+div{border-left:0;border-top:1px solid rgba(240,244,240,.14)}}
 @media(max-width:640px){
   .svx-map{border-radius:26px}
@@ -4695,8 +4714,8 @@ button.ind-c{width:100%;font-family:inherit;text-align:left;cursor:pointer}
   .svx-map li{position:relative;padding:15px 24px}
   .svx-map li+li{border-left:0;border-top:1px solid rgba(240,244,240,.14)}
   .svx-map li p{margin:3px 0 0;font-size:var(--fz4)}
-  .svx-map li em{position:absolute;top:18px;right:24px}
 }
+@media(max-width:900px){.svx-story-h button{min-height:44px}.svx-ev-more a,.svx-reads-all{min-height:44px}.svx-ev-more a{margin:-10px 0}}
 /* From the blog: one large photo card, three beside it. */
 .svx-reads h2 em{display:block}
 .svx-reads-all{display:inline-flex;align-items:center;gap:7px;margin-bottom:8px;font-size:var(--fz5);font-weight:500;color:#0E5C3C;text-decoration:none}
@@ -4772,6 +4791,7 @@ button.ind-c{width:100%;font-family:inherit;text-align:left;cursor:pointer}
 @media(max-width:1180px){.svx-spec{grid-template-columns:1fr;gap:16px}}
 @media(max-width:1080px){.svx-cols{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:8px}.svx-cols>li{grid-row:auto;display:flex}.svx-col{flex:1;display:flex;flex-direction:column}.svx-cols-go{margin-top:auto}.svx-spec ul{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.svx-panel{border-radius:26px}.svx-cols{grid-template-columns:1fr;padding:8px;gap:8px}.svx-col{padding:0;border-radius:19px}.svx-col-top{position:relative;display:block;padding:20px 68px 20px 18px}.svx-cols p{margin:5px 0 0;font-size:var(--fz5)}.svx-more>div{display:block;min-height:0;padding:0 18px 8px}.svx-cols-go{min-height:56px;padding:0}.svx-cols-go::after{display:none}.svx-cols-go:focus-visible{outline:2px solid currentColor;outline-offset:-2px;border-radius:8px}.svx-fact{padding:13px 0 14px}.svx-fact b{margin-top:3px}.svx-spec{padding:24px 14px}.svx-spec p{padding-left:12px}.svx-spec ul{grid-template-columns:1fr;gap:0}.svx-spec a{min-height:58px}}
+@media(max-width:640px){.svx-cols>li{flex-direction:column}.svx-col{flex:none}}
 /* On a phone the four services are rows that open. The button covers the row's
    title; without script there is no button and every row is open. */
 @media(max-width:640px) and (scripting:enabled){
