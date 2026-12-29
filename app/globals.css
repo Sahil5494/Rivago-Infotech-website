@@ -4655,6 +4655,23 @@ button.ind-c{width:100%;font-family:inherit;text-align:left;cursor:pointer}
 .svx-who em{display:block;margin-top:8px;font-style:normal;font-size:var(--fz4);font-weight:500;color:var(--accent)}
 @media(max-width:1080px){.svx-who{grid-template-columns:1fr 1fr}.svx-who>div:nth-child(1) ul{grid-template-columns:1fr 1fr}.svx-who>div:nth-child(4){grid-column:1/-1}.svx-who>div:nth-child(4) ul{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.svx-who{grid-template-columns:1fr;gap:10px}.svx-who>div:nth-child(n) ul{grid-template-columns:1fr;gap:0}.svx-who>div:nth-child(n){display:flex;gap:10px;padding:24px 8px 10px;border-radius:22px}.svx-who>div:nth-child(n) h3{padding:0 12px;font-size:var(--fz9)}.svx-who a{padding:12px}.svx-who em{position:absolute;top:14px;right:12px;margin:0;font-size:var(--fz3)}.svx-who a:has(em) .arrow{display:none}.svx-who b{font-size:var(--fz6)}}
+/* Where we hire: a dotted map with the offices on it. */
+.svx-map{border-radius:28px;overflow:hidden;background:radial-gradient(60% 90% at 100% 0%,rgba(61,190,125,.42) 0%,transparent 70%),linear-gradient(115deg,#062A1A 0%,#0E5C3C 100%)}
+.svx-map-in{position:relative;margin:36px 36px 0}
+.svx-map-in img{display:block;width:100%;height:auto}
+.svx-pin{position:absolute;width:0;height:0}
+.svx-pin::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#3DFF87;box-shadow:0 0 0 5px rgba(61,255,135,.28)}
+.svx-pin.ring::before{background:#062A1A;border:3px solid #3DFF87;box-sizing:border-box}
+.svx-pin b{position:absolute;top:0;transform:translateY(-50%);padding:5px 11px;border-radius:999px;background:#F0F4F0;color:#0A1A0C;font-size:var(--fz3);font-weight:500;line-height:1.25;white-space:nowrap}
+.svx-pin.r b{left:18px}.svx-pin.l b{right:18px}
+.svx-map ul{list-style:none;margin:0;padding:0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(240,244,240,.18);background:rgba(4,20,10,.4)}
+.svx-map li{display:flex;flex-direction:column;padding:26px 24px 28px}
+.svx-map li+li{border-left:1px solid rgba(240,244,240,.14)}
+.svx-map h3{margin:0;font-size:var(--fz8);font-weight:500;letter-spacing:-.02em;color:#F0F4F0}
+.svx-map p{margin:7px 0 14px;font-size:var(--fz5);line-height:1.5;color:#D5E2D8;text-wrap:pretty}
+.svx-map em{margin-top:auto;font-style:normal;font-size:var(--fz4);font-weight:500;color:#3DFF87}
+@media(max-width:1080px){.svx-map ul{grid-template-columns:1fr 1fr}.svx-map li:nth-child(3){border-left:0}.svx-map li:nth-child(n+3){border-top:1px solid rgba(240,244,240,.14)}}
+@media(max-width:640px){.svx-map{border-radius:22px}.svx-map-in{margin:22px 8px 14px}.svx-pin::before{left:-5px;top:-5px;width:10px;height:10px;box-shadow:0 0 0 3px rgba(61,255,135,.28)}.svx-pin.ring::before{border-width:2px}.svx-pin b{display:none}.svx-map ul{grid-template-columns:1fr;padding:0}.svx-map li{position:relative;padding:15px 20px}.svx-map em{position:absolute;top:18px;right:20px}.svx-map li+li{border-left:0;border-top:1px solid rgba(240,244,240,.14)}.svx-map p{margin:3px 0 0;font-size:var(--fz4)}}
 /* From the blog: one large photo card, three beside it. */
 .svx-reads h2 em{display:block}
 .svx-reads-all{display:inline-flex;align-items:center;gap:7px;margin-bottom:8px;font-size:var(--fz5);font-weight:500;color:#0E5C3C;text-decoration:none}

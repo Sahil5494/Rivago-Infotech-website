@@ -4,7 +4,7 @@ import Image from "next/image";
 import { routes, firm, industryHref, articleHref } from "@/lib/routes";
 import { sectorExtras } from "@/app/industries/sector-data";
 import { articles } from "@/app/resources/data";
-import { JOBS } from "@/app/view-jobs/jobs-data";
+import { JOBS, regionOf } from "@/app/view-jobs/jobs-data";
 import IndustryIcon from "@/components/IndustryIcon";
 import { costAnswer, guaranteeAnswer } from "@/lib/terms";
 import { ogBase } from "@/lib/og";
@@ -144,6 +144,17 @@ const teams: { t: string; list: [string, string, string][] }[] = [
   ] },
 ];
 const openRoles = (id: string) => JOBS.filter((j) => (sectorExtras[id]?.jobDepts ?? []).includes(j.dept)).length;
+
+/* Where we hire: the four markets and the three offices (lib/routes.ts). The
+   UAE has no office, so it says what we do there instead. x and y are each
+   place on the map file, in percent. */
+const inMarket = (code: string) => JOBS.filter((j) => regionOf(j.c) === code).length;
+const places: { t: string; d: string; open: number; pin: string; office?: boolean; x: number; y: number; side: "l" | "r" }[] = [
+  { t: "United States", d: "Our headquarters are in Wilmington, Delaware.", open: inMarket("US"), pin: "Wilmington", office: true, x: 24.76, y: 54.7, side: "r" },
+  { t: "Canada", d: "Our office in Ayr, Ontario covers the Canadian market.", open: inMarket("Canada"), pin: "Ayr", office: true, x: 22.74, y: 49.7, side: "l" },
+  { t: "UAE", d: "For healthcare roles, we check licenses before you meet anyone.", open: inMarket("UAE"), pin: "UAE", x: 78.95, y: 74.7, side: "l" },
+  { t: "India", d: "Our research and sourcing team works from Pune.", open: inMarket("India"), pin: "Pune", office: true, x: 87.02, y: 81.5, side: "r" },
+];
 
 /* From the blog: four published articles, the first one large. Picked for the
    photos and the spread of work, and none about cost: the firm doesn't want
@@ -306,6 +317,27 @@ export default function ServicesPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── WHERE WE HIRE ── the four markets on a map. */}
+      <section className="section lt probs sec-gap svx-teams" id="where-we-hire">
+        <div className="wrap">
+          <div className="svx-head">
+            <div><Eyebrow>Where we hire</Eyebrow><h2 className="section-h2 gs sec-h">Four countries. <em>One team.</em></h2></div>
+            <p className="gs">We&rsquo;re {firm.people} people in three offices, and we recruit in the US, Canada, the UAE and India.</p>
+          </div>
+          <div className="svx-map inv gs">
+            <div className="svx-map-in">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a local SVG; next/image adds nothing */}
+              <img src="/assets/services/markets-map.svg" width="1240" height="475" alt="Map showing our offices in Wilmington, Ayr and Pune, and the UAE, where we also recruit" loading="lazy" />
+              {places.map((x) => <span key={x.pin} aria-hidden="true" className={`svx-pin ${x.side}${x.office ? "" : " ring"}`} style={{ left: `${x.x}%`, top: `${x.y}%` }}><b>{x.pin}</b></span>)}
+            </div>
+            <ul>
+              {places.map((x) => <li key={x.t}><h3>{x.t}</h3><p>{x.d}</p>{x.open > 0 && <em>{x.open} open roles</em>}</li>)}
+            </ul>
+          </div>
+          <p className="svx-ev-more gs">No company in one of these countries? We can employ the person for you. <Link href={routes.employerOfRecord}>See how it works <Arrow /></Link></p>
         </div>
       </section>
 
