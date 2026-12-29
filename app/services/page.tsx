@@ -8,6 +8,7 @@ import Faq, { type FaqItem } from "@/components/Faq";
 import LogoMarquee from "@/components/LogoMarquee";
 import ProcessTimeline, { type TimelineStep } from "@/components/ProcessTimeline";
 import RoleIcon from "@/components/RoleIcon";
+import ServicePanel, { type Service, type Special } from "./ServicePanel";
 import EvalWheel, { type EvalPoint } from "./EvalWheel";
 import ServiceMotion from "./ServiceMotion";
 import StartExamples, { type Example } from "./StartExamples";
@@ -62,18 +63,18 @@ const groups: { id: string; ask: string; list: string }[] = [
 /* The panel: the four ways to staff a team, by how much the client is ready to
    commit, then the specialist services, as the menu groups them. The terms
    are the service pages' own. The ids are where the hero's choices land. */
-const staffing: { id?: string; t: string; d: string; href: string; facts: [string, string, string, string] }[] = [
-  { id: "for-good", t: "Direct hire", d: "You know the job is here to stay.", href: routes.directHire, facts: ["The work has no end, and you want someone who grows with the team.", "The search and the screening. You meet three to five people, not thirty.", "One fee, when they start.", "They quit in the first 90 days? We search again, with no new fee."] },
-  { id: "for-a-while", t: "Contract", d: "You need the skill, not another salary.", href: routes.contractStaffing, facts: ["A project has a deadline, and nobody on your team has done it before.", "The contract, the payroll and the tax.", "Only the hours you approve.", "Not right in the first two weeks? We replace them free."] },
-  { t: "Contract-to-hire", d: "You want to see them work first.", href: routes.contractStaffing, facts: ["The CV looks right, but you\u2019ve been wrong before.", "Their payroll, until you decide.", "The hours. What it costs to keep them is agreed before they start.", "Not right in the first two weeks? We replace them free."] },
-  { t: "Temporary", d: "You\u2019re short of people right now.", href: routes.temporaryStaffing, facts: ["It\u2019s your busy season, or someone is on leave.", "The contracts, the payroll and the insurance.", "The time they work. Fewer people next week? Just tell us.", "Someone doesn\u2019t show up? We cover it the same day."] },
+const staffing: Service[] = [
+  { id: "for-good", for: "for-good", t: "Direct hire", d: "You know the job is here to stay.", href: routes.directHire, facts: ["The work has no end, and you want someone who grows with the team.", "The search and the screening. You meet three to five people, not thirty.", "One fee, when they start.", "They quit in the first 90 days? We search again, with no new fee."] },
+  { id: "for-a-while", for: "for-a-while", t: "Contract", d: "You need the skill, not another salary.", href: routes.contractStaffing, facts: ["A project has a deadline, and nobody on your team has done it before.", "The contract, the payroll and the tax.", "Only the hours you approve.", "Not right in the first two weeks? We replace them free."] },
+  { for: "for-a-while", t: "Contract-to-hire", d: "You want to see them work first.", href: routes.contractStaffing, facts: ["The CV looks right, but you\u2019ve been wrong before.", "Their payroll, until you decide.", "The hours. What it costs to keep them is agreed before they start.", "Not right in the first two weeks? We replace them free."] },
+  { for: "for-a-while", t: "Temporary", d: "You\u2019re short of people right now.", href: routes.temporaryStaffing, facts: ["It\u2019s your busy season, or someone is on leave.", "The contracts, the payroll and the insurance.", "The time they work. Fewer people next week? Just tell us.", "Someone doesn\u2019t show up? We cover it the same day."] },
 ];
 const factLabels = ["Choose it when", "We take care of", "You pay for", "If it goes wrong"];
-const specialist: [string, string, string, string][] = [
-  ["Executive search", "For the seat you can\u2019t get wrong", "target", routes.executiveSearch],
-  ["Interim leadership", "For the seat that can\u2019t stay empty", "org", routes.interimLeadership],
-  ["RPO", "When hiring is a full-time job", "people", routes.rpo],
-  ["Employer of Record", "When you have no company there", "globe", routes.employerOfRecord],
+const specialist: Special[] = [
+  { t: "Executive search", d: "For the seat you can\u2019t get wrong", icon: "target", href: routes.executiveSearch, for: "for-good" },
+  { t: "Interim leadership", d: "For the seat that can\u2019t stay empty", icon: "org", href: routes.interimLeadership, for: "for-a-while" },
+  { t: "RPO", d: "When hiring is a full-time job", icon: "people", href: routes.rpo, for: "help-with-hiring" },
+  { t: "Employer of Record", d: "When you have no company there", icon: "globe", href: routes.employerOfRecord, for: "help-with-hiring" },
 ];
 
 /* "Where to start": one request, and the hires it could turn into, for three
@@ -104,13 +105,13 @@ const examples: Example[] = [
    firm confirmed on 28 December 2026 that its recruiters ask questions like
    these. */
 const points: EvalPoint[] = [
-  { t: "Technical competency", q: "What did you do yourself, and what would you change now?", strong: "They name their own part, and the mistake they made in it.", worry: "It\u2019s \u201cwe\u201d from start to finish. We still don\u2019t know what they did.", icon: "checklist" },
-  { t: "Industry experience", q: "What\u2019s harder about this job than people think?", strong: "A detail that only someone who has done the job would know.", worry: "An answer that would fit any industry.", icon: "briefcase" },
-  { t: "Business understanding", q: "What changed for the business because of your work?", strong: "They connect it to a customer, a cost or a deadline.", worry: "A list of tasks, and no results.", icon: "chart" },
-  { t: "Career progression", q: "Why did you leave, and what did you learn there?", strong: "A clear reason that matches the CV.", worry: "Every move was somebody else\u2019s fault.", icon: "steps" },
-  { t: "Leadership capability", q: "When did your team disagree with you?", strong: "They tell us what they changed, or why they didn\u2019t.", worry: "They say it has never happened.", icon: "flag" },
-  { t: "Communication skills", q: "Can you explain it to someone outside your field?", strong: "We understand it in two minutes.", worry: "We ask again, and get more jargon.", icon: "speech" },
-  { t: "Organizational fit", q: "What kind of manager gets the best out of you?", strong: "They\u2019re honest about what doesn\u2019t suit them.", worry: "Any manager is fine, any team is fine.", icon: "overlap" },
+  { t: "Technical competency", s: "Technical", q: "What did you do yourself, and what would you change now?", strong: "They name their own part, and the mistake they made in it.", worry: "It\u2019s \u201cwe\u201d from start to finish. We still don\u2019t know what they did.", icon: "checklist" },
+  { t: "Industry experience", s: "Industry", q: "What\u2019s harder about this job than people think?", strong: "A detail that only someone who has done the job would know.", worry: "An answer that would fit any industry.", icon: "briefcase" },
+  { t: "Business understanding", s: "Business", q: "What changed for the business because of your work?", strong: "They connect it to a customer, a cost or a deadline.", worry: "A list of tasks, and no results.", icon: "chart" },
+  { t: "Career progression", s: "Career", q: "Why did you leave, and what did you learn there?", strong: "A clear reason that matches the CV.", worry: "Every move was somebody else\u2019s fault.", icon: "steps" },
+  { t: "Leadership capability", s: "Leadership", q: "When did your team disagree with you?", strong: "They tell us what they changed, or why they didn\u2019t.", worry: "They say it has never happened.", icon: "flag" },
+  { t: "Communication skills", s: "Communication", q: "Can you explain it to someone outside your field?", strong: "We understand it in two minutes.", worry: "We ask again, and get more jargon.", icon: "speech" },
+  { t: "Organizational fit", s: "Fit", q: "What kind of manager gets the best out of you?", strong: "They\u2019re honest about what doesn\u2019t suit them.", worry: "Any manager is fine, any team is fine.", icon: "overlap" },
 ];
 
 /* Why Rivago, as figures a client can check: the FAQ, Direct Hire and the
@@ -235,24 +236,7 @@ export default function ServicesPage() {
             <div><Eyebrow>The services</Eyebrow><h2 className="section-h2 gs sec-h">Commit only as much <em>as the work needs.</em></h2></div>
             <p className="gs">Four ways to staff your team, from a permanent hire to extra hands for a week.</p>
           </div>
-          <div className="svx-panel gs">
-            <ul className="svx-cols">
-              {staffing.map((x) => (
-                <li key={x.t} id={x.id}>
-                  <Link href={x.href}>
-                    <h3>{x.t}</h3>
-                    <p>{x.d}</p>
-                    {x.facts.map((f, k) => <span className="svx-fact" key={factLabels[k]}><i>{factLabels[k]}</i><b>{f}</b></span>)}
-                    <span className="svx-cols-go">See how it works <Arrow /></span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="svx-spec" id="help-with-hiring">
-              <p>Need something more specialized?</p>
-              <ul>{specialist.map(([t, d, icon, href]) => <li key={t}><Link href={href}><RoleIcon name={icon} /><span><b>{t}</b><i>{d}</i></span></Link></li>)}</ul>
-            </div>
-          </div>
+          <ServicePanel services={staffing} labels={factLabels} specials={specialist} />
         </div>
       </section>
 

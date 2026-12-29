@@ -7,10 +7,10 @@ import { CriterionIcon, type Criterion } from "@/components/CriteriaWheel";
  * There the hire is in the middle and the criteria describe it; here the
  * middle is the question we ask, and picking a point on the ring changes it,
  * with what a strong answer and a worrying one sound like beside it. It stays
- * a circle on a phone, where the labels move into the middle.
+ * a circle on a phone, with one-word labels.
  *
  * All seven sets of answers are in the markup, each with its question. */
-export type EvalPoint = { t: string; q: string; strong: string; worry: string; icon: Criterion["icon"] };
+export type EvalPoint = { t: string; s: string; q: string; strong: string; worry: string; icon: Criterion["icon"] };
 
 export default function EvalWheel({ items, children }: { items: EvalPoint[]; children: React.ReactNode }) {
   const [on, setOn] = useState(0);
@@ -24,14 +24,14 @@ export default function EvalWheel({ items, children }: { items: EvalPoint[]; chi
         <span className="svx-ev-line" aria-hidden="true" />
         <span className="svx-ev-hand" aria-hidden="true" style={{ transform: `rotate(${angle(on)}deg)` }} />
         <div className="svx-ev-mid" aria-live="polite">
-          <span key={on}><i className="wide">We ask</i><i className="slim">{items[on].t}</i><b>&ldquo;{items[on].q}&rdquo;</b></span>
+          <span key={on}><i>We ask</i><b>&ldquo;{items[on].q}&rdquo;</b></span>
         </div>
         {items.map((x, i) => {
           const a = (angle(i) * Math.PI) / 180;
           return (
             <button type="button" key={x.t} aria-pressed={i === on} onClick={() => { setOn(i); setUsed(true); }} style={{ "--x": Math.sin(a).toFixed(4), "--y": (-Math.cos(a)).toFixed(4), "--i": i } as CSSProperties}>
               <span className="svx-ev-dot"><CriterionIcon name={x.icon} /></span>
-              <span className={`svx-ev-name${Math.cos(a) > 0.3 ? " up" : ""}`}>{x.t}</span>
+              <span className={`svx-ev-name${Math.cos(a) > 0.3 ? " up" : ""}`}><span className="wide">{x.t}</span><span className="slim">{x.s}</span></span>
             </button>
           );
         })}
