@@ -9,6 +9,7 @@ import LogoMarquee from "@/components/LogoMarquee";
 import ProcessTimeline, { type TimelineStep } from "@/components/ProcessTimeline";
 import RoleIcon from "@/components/RoleIcon";
 import EvalWheel, { type EvalPoint } from "./EvalWheel";
+import ServiceMotion from "./ServiceMotion";
 import StartExamples, { type Example } from "./StartExamples";
 
 /* The Services hub, in the order the firm set on 27 December 2026: top with
@@ -176,6 +177,8 @@ export default function ServicesPage() {
     <>
       {jsonLd.map((d) => <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />)}
 
+      <ServiceMotion />
+
       {/* ── TOP ── one button, three choices. */}
       <header className="page-hero inv svx-hero">
         <div className="svx-hero-in">
@@ -185,7 +188,7 @@ export default function ServicesPage() {
             <p className="lead gs">Tell us the work. One partner helps you choose the right way to hire, and runs the search.</p>
             <div className="svx-btns gs"><button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button></div>
           </div>
-          <div className="svx-doors gs" role="group" aria-label="What do you need?">
+          <div className="svx-doors" role="group" aria-label="What do you need?">
             <p>What do you need?</p>
             {groups.map((g) => (
               <a href={`#${g.id}`} key={g.id}><span><b>{g.ask}</b><i>{g.list}</i></span><Arrow /></a>

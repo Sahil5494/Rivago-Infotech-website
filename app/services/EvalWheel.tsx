@@ -14,12 +14,13 @@ export type EvalPoint = { t: string; q: string; strong: string; worry: string; i
 
 export default function EvalWheel({ items, children }: { items: EvalPoint[]; children: React.ReactNode }) {
   const [on, setOn] = useState(0);
+  const [used, setUsed] = useState(false);
   const angle = (i: number) => (i / items.length) * 360;
   return (
     <div className="svx-ev">
       <div className="svx-ev-txt">{children}</div>
 
-      <div className="svx-ev-ring gs" role="group" aria-label="Seven points we interview on">
+      <div className={`svx-ev-ring${used ? " used" : ""}`} role="group" aria-label="Seven points we interview on">
         <span className="svx-ev-line" aria-hidden="true" />
         <span className="svx-ev-hand" aria-hidden="true" style={{ transform: `rotate(${angle(on)}deg)` }} />
         <div className="svx-ev-mid" aria-live="polite">
@@ -28,7 +29,7 @@ export default function EvalWheel({ items, children }: { items: EvalPoint[]; chi
         {items.map((x, i) => {
           const a = (angle(i) * Math.PI) / 180;
           return (
-            <button type="button" key={x.t} aria-pressed={i === on} onClick={() => setOn(i)} style={{ "--x": Math.sin(a).toFixed(4), "--y": (-Math.cos(a)).toFixed(4) } as CSSProperties}>
+            <button type="button" key={x.t} aria-pressed={i === on} onClick={() => { setOn(i); setUsed(true); }} style={{ "--x": Math.sin(a).toFixed(4), "--y": (-Math.cos(a)).toFixed(4), "--i": i } as CSSProperties}>
               <span className="svx-ev-dot"><CriterionIcon name={x.icon} /></span>
               <span className={`svx-ev-name${Math.cos(a) > 0.3 ? " up" : ""}`}>{x.t}</span>
             </button>
