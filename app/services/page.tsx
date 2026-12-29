@@ -48,7 +48,7 @@ const services: [string, string][] = [
    for every search. The last field is a RoleIcon name. */
 const strengths: [string, string, string][] = [
   ["Senior recruiters only", "Nobody learns the job on your role. Every search is run by a specialist with 7+ years in your field.", "gmp"],
-  ["Access to hidden talent", "The people you want aren\u2019t applying. We know who they are, and we call them directly.", "search"],
+  ["Access to hidden talent", "The people you want aren\u2019t applying. We go and find them, and we call them directly.", "search"],
   ["Inclusive shortlists", "Everyone is scored on the same questions. The best person gets through, not the most familiar one.", "scales"],
   ["Care past the offer", "We don\u2019t disappear on day one. We check in with both sides at 3, 6 and 12 months.", "plan"],
 ];
@@ -64,7 +64,7 @@ const groups: { id: string; ask: string; list: string }[] = [
    commit, then the specialist services, as the menu groups them. The terms
    are the service pages' own. The ids are where the hero's choices land. */
 const staffing: Service[] = [
-  { id: "for-good", for: "for-good", t: "Direct hire", d: "You know the job is here to stay.", href: routes.directHire, facts: ["The work has no end, and you want someone who grows with the team.", "The search and the screening. You meet three to five people, not thirty.", "One fee, when they start.", "They quit in the first 90 days? We search again, with no new fee."] },
+  { id: "for-good", for: "for-good", t: "Direct hire", d: "You know the job is here to stay.", href: routes.directHire, facts: ["The work has no end, and you want someone who grows with the team.", "The search and the screening. You meet three to five people.", "One fee, when they start.", "They quit or don\u2019t perform in the first 90 days? We search again, with no new fee."] },
   { id: "for-a-while", for: "for-a-while", t: "Contract", d: "You need the skill, not another salary.", href: routes.contractStaffing, facts: ["A project has a deadline, and nobody on your team has done it before.", "The contract, the payroll and the tax.", "Only the hours you approve.", "Not right in the first two weeks? We replace them free."] },
   { for: "for-a-while", t: "Contract-to-hire", d: "You want to see them work first.", href: routes.contractStaffing, facts: ["The CV looks right, but you\u2019ve been wrong before.", "Their payroll, until you decide.", "The hours. What it costs to keep them is agreed before they start.", "Not right in the first two weeks? We replace them free."] },
   { for: "for-a-while", t: "Temporary", d: "You\u2019re short of people right now.", href: routes.temporaryStaffing, facts: ["It\u2019s your busy season, or someone is on leave.", "The contracts, the payroll and the insurance.", "The time they work. Fewer people next week? Just tell us.", "Someone doesn\u2019t show up? We cover it the same day."] },
@@ -117,9 +117,9 @@ const points: EvalPoint[] = [
 /* Why Rivago, as figures a client can check: the FAQ, Direct Hire and the
    firm's own facts (lib/routes.ts). */
 const proof: [string, string, string][] = [
-  ["1", "partner", "The person on your first call is still with you on the first day."],
+  ["1", "date, in writing", "We agree it on your first call. If it has to move, you hear from us early."],
   ["3\u20135", "people to meet", "For a permanent role, not thirty CVs. If none of them fit, we go again."],
-  ["90", "days covered", "If a permanent hire quits, we search again with no new fee."],
+  ["90", "days covered", "If a permanent hire quits, or you let them go for poor performance, we start the search again."],
   [firm.hiresPlaced, "people placed", `Since ${firm.foundedYear}. We recruit in the US, Canada, the UAE and India.`],
 ];
 
@@ -133,17 +133,16 @@ const steps: TimelineStep[] = [
 ];
 
 /* Every answer restates terms already on the individual service pages;
-   change them together. Money first, then people, then changes. */
+   change them together. People first, then changes. Cost is one question, last: the client doesn't want the page to read as being about money. How a direct hire fee is worked out is on that page. */
 const faq: FaqItem[] = [
-  { q: "What does it cost?", a: costAnswer },
-  { q: "Is the fee based on total pay?", a: "No. For direct hire, it\u2019s based on first-year base salary only. Bonus, equity, sign-on and relocation are left out. The percentage is fixed in the agreement before we start, so you can work out the bill before you make an offer." },
-  { q: "What if you can\u2019t fill the role?", a: "For direct hire, you pay nothing. We also tell you why: the pay is below market, the location is limiting, or the job description asks for two different people. Executive search is retained, so its payments are set out in the agreement." },
   { q: "Who actually works on my role?", a: "The partner who takes your brief runs the search. You won\u2019t explain the job to one person and then get CVs from someone you\u2019ve never spoken to." },
   { q: "How quickly can you find people?", a: "It depends on the role. A clear contract role moves faster than an executive search. On the first call we agree a delivery date in writing, and if it has to move, you hear from us early." },
   { q: "Can you hire a whole team?", a: "Yes. For a project, we can set up and run a contract team for you, with one contract and one point of contact. For steady hiring at volume, a dedicated team can work under your brand and in your own hiring system." },
+  { q: "We already use another agency. Can we still work with you?", a: "Yes. We can work next to other agencies or exclusively. If sharing a role makes it harder to fill, we\u2019ll tell you." },
+  { q: "What if you can\u2019t fill the role?", a: "We tell you why: the pay is below market, the location is limiting, or the job description asks for two different people. For direct hire, you pay nothing. Executive search is retained, so its payments are set out in the agreement." },
   { q: "What happens if a hire doesn\u2019t work out?", a: guaranteeAnswer },
   { q: "Can we keep a contractor for good?", a: "Yes. What it costs is agreed at the start, not when you\u2019ve already decided you want them. The fee usually gets smaller the longer they\u2019ve worked for you, and after an agreed period there\u2019s no fee at all." },
-  { q: "We already use another agency. Can we still work with you?", a: "Yes. We can work next to other agencies or exclusively. If sharing a role makes it harder to fill, we\u2019ll tell you." },
+  { q: "What does it cost?", a: costAnswer },
 ];
 
 /* The banking client leads; finance and technology follow. */
@@ -189,7 +188,7 @@ export default function ServicesPage() {
       <header className="page-hero inv svx-hero">
         <div className="svx-hero-in">
           <div>
-            <Eyebrow>Staffing services</Eyebrow>
+            <Eyebrow>Staffing solutions</Eyebrow>
             <h1 className="gs">Staffing for every role, <em>at every level.</em></h1>
             <p className="lead gs">Tell us the work. One partner helps you choose the right way to hire, and runs the search.</p>
             <div className="svx-btns gs"><button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button></div>
@@ -273,7 +272,7 @@ export default function ServicesPage() {
             <h2 className="section-h2 gs sec-h">A CV can&rsquo;t answer <em>these seven questions.</em></h2>
             <p className="ind-lede gs">We agree the scorecard with you first. Then we interview everyone against it, in questions like these, and send you our notes.</p>
           </EvalWheel>
-          <p className="svx-ev-more gs">Some jobs need more. Engineers also complete a coding task, and we check healthcare licenses before you meet anyone. <Link href={routes.industries}>See your industry <Arrow /></Link></p>
+          <p className="svx-ev-more gs">Some jobs need more. Software engineers also complete a coding task, and we check healthcare licenses before you meet anyone. <Link href={routes.industries}>See your industry <Arrow /></Link></p>
         </div>
       </section>
 
@@ -307,7 +306,7 @@ export default function ServicesPage() {
           <div className="sj-faq-side">
             <Eyebrow>FAQ</Eyebrow>
             <h2 className="section-h2 gs">What companies ask <em>before they sign.</em></h2>
-            <p className="sj-faq-lede gs">Straight answers on fees, people and what happens when plans change.</p>
+            <p className="sj-faq-lede gs">Straight answers on people, timing and what happens when plans change.</p>
             <div className="sj-faq-more gs">
               <span className="sj-faq-more-t">Have another question?</span>
               <span className="sj-faq-more-d">Email us at <a className="sj-faq-mail" href="mailto:questions@rivagoinfotech.com">questions@rivagoinfotech.com</a>.</span>
