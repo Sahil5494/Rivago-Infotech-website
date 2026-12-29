@@ -26,7 +26,7 @@ import StartExamples, { type Example } from "./StartExamples";
  * Every term here repeats that service's own page. Change them together. */
 
 const BASE = "https://rivagoinfotech.com";
-const title = "Staffing & Recruitment Services | Rivago Infotech";
+const title = "Staffing Solutions: Direct Hire, Contract, Temporary | Rivago";
 const description =
   "Seven ways to hire: direct hire, contract, temporary, executive search, RPO, interim leadership and Employer of Record, across the US, Canada, the UAE and India.";
 
@@ -152,8 +152,8 @@ const inMarket = (code: string) => JOBS.filter((j) => regionOf(j.c) === code).le
 const places: { t: string; d: string; open: number; pin: string; office?: boolean; x: number; y: number; side: "l" | "r" }[] = [
   { t: "United States", d: "Our headquarters are in Wilmington, Delaware.", open: inMarket("US"), pin: "Wilmington", office: true, x: 24.76, y: 54.7, side: "r" },
   { t: "Canada", d: "Our office in Ayr, Ontario covers the Canadian market.", open: inMarket("Canada"), pin: "Ayr", office: true, x: 22.74, y: 49.7, side: "l" },
-  { t: "UAE", d: "For healthcare roles, we check licenses before you meet anyone.", open: inMarket("UAE"), pin: "UAE", x: 78.95, y: 74.7, side: "l" },
-  { t: "India", d: "Our research and sourcing team works from Pune.", open: inMarket("India"), pin: "Pune", office: true, x: 87.02, y: 81.5, side: "r" },
+  { t: "UAE", d: "We recruit here too, from our other offices.", open: inMarket("UAE"), pin: "UAE", x: 78.95, y: 74.7, side: "l" },
+  { t: "India", d: "We recruit here from our office in Pune.", open: inMarket("India"), pin: "Pune", office: true, x: 87.02, y: 81.5, side: "r" },
 ];
 
 /* From the blog: four published articles, the first one large. Picked for the
@@ -170,7 +170,7 @@ const proof: [string, string, string][] = [
   ["1", "date, in writing", "We agree it on your first call. If it has to move, you hear from us early."],
   ["3\u20135", "people to meet", "For a permanent role, not thirty CVs. If none of them fit, we go again."],
   ["90", "days covered", "If a permanent hire quits, or you let them go for poor performance, we start the search again."],
-  [firm.hiresPlaced, "people placed", `Since ${firm.foundedYear}. We recruit in the US, Canada, the UAE and India.`],
+  [firm.hiresPlaced, "people placed", `Since we started in ${firm.foundedYear}.`],
 ];
 
 /* The homepage's timeline, saying who does what instead of its five stages. */
@@ -227,6 +227,14 @@ const Eyebrow = ({ children }: { children: React.ReactNode }) => (
   <div className="eyebrow ew-light gs ind-eyb"><span className="eyebrow-dot"></span>{children}</div>
 );
 
+const WorldMap = ({ pins, alt }: { pins: typeof places; alt: string }) => (
+  <div className="svx-map-in">
+    {/* eslint-disable-next-line @next/next/no-img-element -- a local SVG; next/image adds nothing */}
+    <img src="/assets/services/markets-map.svg" width="1240" height="475" alt={alt} loading="lazy" />
+    {pins.map((x) => <span key={x.pin} aria-hidden="true" className={`svx-pin ${x.side}${x.office ? "" : " ring"}`} style={{ left: `${x.x}%`, top: `${x.y}%` }}><b>{x.pin}</b></span>)}
+  </div>
+);
+
 export default function ServicesPage() {
   return (
     <>
@@ -239,7 +247,6 @@ export default function ServicesPage() {
         <div className="svx-hero-in">
           <div>
             <div className="crumbs sj-crumbs"><Link href={routes.home}>Home</Link><span className="crumbs-sep">/</span><span aria-current="page">Staffing Solutions</span></div>
-            <Eyebrow>Staffing solutions</Eyebrow>
             <h1 className="gs">Staffing for every role, <em>at every level.</em></h1>
             <p className="lead gs">Tell us the work. One partner helps you choose the right way to hire, and runs the search.</p>
             <div className="svx-btns gs"><button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button></div>
@@ -294,7 +301,7 @@ export default function ServicesPage() {
       {/* ── WHO WE HIRE ── the ten industries in four cards. */}
       <section className="section lt sec-roles sec-gap svx-teams" id="who-we-hire">
         <div className="wrap">
-          <div className="svx-head">
+          <div className="svx-head stack">
             <div><Eyebrow>Who we hire</Eyebrow><h2 className="section-h2 gs sec-h">Not one kind of role. <em>Every team you run.</em></h2></div>
             <p className="gs">A nurse, a controller and a plant manager need three different searches. Each one goes to a partner who knows that field.</p>
           </div>
@@ -320,24 +327,29 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── WHERE WE HIRE ── the four markets on a map. */}
+      {/* ── WHERE WE HIRE ── the four markets on a map, title inside the card. On
+          a phone the map is two close-ups, each above its own two countries. */}
       <section className="section lt probs sec-gap svx-teams" id="where-we-hire">
         <div className="wrap">
-          <div className="svx-head">
-            <div><Eyebrow>Where we hire</Eyebrow><h2 className="section-h2 gs sec-h">Four countries. <em>One team.</em></h2></div>
-            <p className="gs">We&rsquo;re {firm.people} people in three offices, and we recruit in the US, Canada, the UAE and India.</p>
-          </div>
           <div className="svx-map inv gs">
-            <div className="svx-map-in">
-              {/* eslint-disable-next-line @next/next/no-img-element -- a local SVG; next/image adds nothing */}
-              <img src="/assets/services/markets-map.svg" width="1240" height="475" alt="Map showing our offices in Wilmington, Ayr and Pune, and the UAE, where we also recruit" loading="lazy" />
-              {places.map((x) => <span key={x.pin} aria-hidden="true" className={`svx-pin ${x.side}${x.office ? "" : " ring"}`} style={{ left: `${x.x}%`, top: `${x.y}%` }}><b>{x.pin}</b></span>)}
+            <div className="svx-map-top">
+              <div className="svx-map-t">
+                <Eyebrow>Where we hire</Eyebrow>
+                <h2 className="section-h2">Four countries. <em>One team.</em></h2>
+                <p>We&rsquo;re {firm.people} people in three offices. If you have no company in one of these countries, we can employ the person for you.</p>
+                <Link href={routes.employerOfRecord}>See how that works <Arrow /></Link>
+              </div>
+              <WorldMap pins={places} alt="Map showing our offices in Wilmington, Ayr and Pune, and the UAE, where we also recruit" />
             </div>
-            <ul>
-              {places.map((x) => <li key={x.t}><h3>{x.t}</h3><p>{x.d}</p>{x.open > 0 && <em>{x.open} open roles</em>}</li>)}
-            </ul>
+            <div className="svx-map-g">
+              {[places.slice(0, 2), places.slice(2)].map((two, i) => (
+                <div key={two[0].t}>
+                  <div className={`svx-crop c${i + 1}`} aria-hidden="true"><WorldMap pins={two} alt="" /></div>
+                  <ul>{two.map((x) => <li key={x.t}><h3>{x.t}</h3><p>{x.d}</p>{x.open > 0 && <em>{x.open} open roles</em>}</li>)}</ul>
+                </div>
+              ))}
+            </div>
           </div>
-          <p className="svx-ev-more gs">No company in one of these countries? We can employ the person for you. <Link href={routes.employerOfRecord}>See how it works <Arrow /></Link></p>
         </div>
       </section>
 
@@ -407,7 +419,7 @@ export default function ServicesPage() {
       <section className="section lt sec-roles sec-gap svx-reads" id="guides">
         <div className="wrap">
           <div className="svx-head">
-            <div><Eyebrow>From our blog</Eyebrow><h2 className="section-h2 gs sec-h">Hiring goes wrong. <em>Read how to avoid it.</em></h2></div>
+            <div><Eyebrow>From our blog</Eyebrow><h2 className="section-h2 gs sec-h">Worth reading <em>before you hire.</em></h2></div>
             <Link className="svx-reads-all gs" href={routes.resources}>All guides <Arrow /></Link>
           </div>
           <div className="svx-reads-in">
