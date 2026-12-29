@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { routes, firm, industryHref, articleHref } from "@/lib/routes";
 import { sectorExtras } from "@/app/industries/sector-data";
+import { articles } from "@/app/resources/data";
 import { JOBS } from "@/app/view-jobs/jobs-data";
 import IndustryIcon from "@/components/IndustryIcon";
 import { costAnswer, guaranteeAnswer } from "@/lib/terms";
@@ -142,6 +144,14 @@ const teams: { t: string; list: [string, string, string][] }[] = [
   ] },
 ];
 const openRoles = (id: string) => JOBS.filter((j) => (sectorExtras[id]?.jobDepts ?? []).includes(j.dept)).length;
+
+/* From the blog: four published articles, the first one large. Picked for the
+   photos and the spread of work, and none about cost: the firm doesn't want
+   this page to read as being about money. */
+const reads = ["offer-declined", "uae-licensing", "interview-rounds", "skills-based-hiring"].flatMap((id) => {
+  const a = articles.find((x) => x.id === id);
+  return a?.image ? [{ id, title: a.title, kind: a.categoryLabel, time: a.readTime, image: a.image }] : [];
+});
 
 /* Why Rivago, as figures a client can check: the FAQ, Direct Hire and the
    firm's own facts (lib/routes.ts). */
@@ -361,7 +371,25 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="faq-sec sj-faq sec-faq alt sec-gap">
+      {/* ── FROM THE BLOG ── */}
+      <section className="section lt sec-roles sec-gap svx-reads" id="guides">
+        <div className="wrap">
+          <div className="svx-head">
+            <div><Eyebrow>From our blog</Eyebrow><h2 className="section-h2 gs sec-h">Hiring goes wrong. <em>Read how to avoid it.</em></h2></div>
+            <Link className="svx-reads-all gs" href={routes.resources}>All guides <Arrow /></Link>
+          </div>
+          <div className="svx-reads-in">
+            {reads.map((r, i) => (
+              <Link className="gs" href={articleHref(r.id)} key={r.id}>
+                <span className="svx-reads-ph"><Image src={r.image.src} alt={r.image.alt} fill sizes={i === 0 ? "(max-width: 900px) 100vw, 690px" : "(max-width: 900px) 40vw, 220px"} /></span>
+                <span className="svx-reads-t"><i>{r.kind} &middot; {r.time}</i><h3>{r.title}</h3></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="faq-sec sj-faq sec-faq sec-gap svx-faq">
         <div className="sj-in sj-faq-grid">
           <div className="sj-faq-side">
             <Eyebrow>FAQ</Eyebrow>
