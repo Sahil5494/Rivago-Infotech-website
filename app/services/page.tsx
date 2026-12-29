@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { routes, firm } from "@/lib/routes";
+import { routes, firm, industryHref, articleHref } from "@/lib/routes";
+import { sectorExtras } from "@/app/industries/sector-data";
+import { JOBS } from "@/app/view-jobs/jobs-data";
+import IndustryIcon from "@/components/IndustryIcon";
 import { costAnswer, guaranteeAnswer } from "@/lib/terms";
 import { ogBase } from "@/lib/og";
 import { testimonials } from "@/lib/testimonials";
@@ -114,6 +117,32 @@ const points: EvalPoint[] = [
   { t: "Organizational fit", s: "Fit", q: "What kind of manager gets the best out of you?", strong: "They\u2019re honest about what doesn\u2019t suit them.", worry: "Any manager is fine, any team is fine.", icon: "overlap" },
 ];
 
+/* Who we hire: the ten industries, by what those people do for the client, so
+   the page reads as a complete staffing firm and not only an IT one. The roles
+   are the industry pages' own; the counts come from the job board, and an
+   industry with nothing open shows none. */
+const teams: { t: string; list: [string, string, string][] }[] = [
+  { t: "They build it.", list: [
+    ["technology", "Technology", "Software, data, cloud, AI and QA"],
+    ["telecom", "Telecom", "Networks, 5G and field operations"],
+    ["aerospace", "Aerospace & defense", "Manufacturing and systems engineering"],
+    ["automotive", "Automotive", "Manufacturing, battery and software"],
+  ] },
+  { t: "They look after people.", list: [
+    ["healthcare", "Healthcare", "Nursing, clinical research and quality"],
+    ["people", "People & HR", "HR partners and talent acquisition"],
+  ] },
+  { t: "They protect the business.", list: [
+    ["finance", "Finance", "Accounting, treasury and compliance"],
+    ["legal", "Legal", "Counsel, privacy and contracts"],
+  ] },
+  { t: "They keep it moving.", list: [
+    ["supply", "Supply & operations", "Supply chain, logistics and plant"],
+    ["sales", "Sales & marketing", "Account executives and demand generation"],
+  ] },
+];
+const openRoles = (id: string) => JOBS.filter((j) => (sectorExtras[id]?.jobDepts ?? []).includes(j.dept)).length;
+
 /* Why Rivago, as figures a client can check: the FAQ, Direct Hire and the
    firm's own facts (lib/routes.ts). */
 const proof: [string, string, string][] = [
@@ -154,7 +183,7 @@ const jsonLd = [
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${BASE}/` },
-      { "@type": "ListItem", position: 2, name: "Services", item: `${BASE}${routes.services}` },
+      { "@type": "ListItem", position: 2, name: "Staffing Solutions", item: `${BASE}${routes.services}` },
     ],
   },
   {
@@ -188,6 +217,7 @@ export default function ServicesPage() {
       <header className="page-hero inv svx-hero">
         <div className="svx-hero-in">
           <div>
+            <div className="crumbs sj-crumbs"><Link href={routes.home}>Home</Link><span className="crumbs-sep">/</span><span aria-current="page">Staffing Solutions</span></div>
             <Eyebrow>Staffing solutions</Eyebrow>
             <h1 className="gs">Staffing for every role, <em>at every level.</em></h1>
             <p className="lead gs">Tell us the work. One partner helps you choose the right way to hire, and runs the search.</p>
@@ -236,6 +266,36 @@ export default function ServicesPage() {
             <p className="gs">Four ways to staff your team, from a permanent hire to extra hands for a week.</p>
           </div>
           <ServicePanel services={staffing} labels={factLabels} specials={specialist} />
+          <p className="svx-ev-more gs">Still deciding between them? <Link href={articleHref("contract-vs-permanent")}>Read the guide: which one you need <Arrow /></Link></p>
+        </div>
+      </section>
+
+      {/* ── WHO WE HIRE ── the ten industries in four cards. */}
+      <section className="section lt sec-roles sec-gap svx-teams" id="who-we-hire">
+        <div className="wrap">
+          <div className="svx-head">
+            <div><Eyebrow>Who we hire</Eyebrow><h2 className="section-h2 gs sec-h">Not one kind of role. <em>Every team you run.</em></h2></div>
+            <p className="gs">A nurse, a controller and a plant manager need three different searches. Each one goes to a partner who knows that field.</p>
+          </div>
+          <div className="svx-who">
+            {teams.map((g) => (
+              <div className="gs" key={g.t}>
+                <h3>{g.t}</h3>
+                <ul>
+                  {g.list.map(([id, name, roles]) => {
+                    const n = openRoles(id);
+                    return (
+                      <li key={id}><Link href={industryHref(id)}>
+                        <IndustryIcon name={id} />
+                        <span><b>{name}</b><i>{roles}</i>{n > 0 && <em>{n} open {n === 1 ? "role" : "roles"}</em>}</span>
+                        <Arrow />
+                      </Link></li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

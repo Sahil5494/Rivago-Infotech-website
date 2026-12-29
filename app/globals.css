@@ -4633,6 +4633,28 @@ button.ind-c{width:100%;font-family:inherit;text-align:left;cursor:pointer}
 .svx-spec svg{flex:none}
 .svx-spec b{display:block;font-size:var(--fz5);font-weight:500;line-height:1.3}
 .svx-spec i{display:block;margin-top:2px;line-height:1.4;text-wrap:balance;font-style:normal;font-size:var(--fz3);color:#BFCBC0}
+.svx-hero .crumbs{justify-content:flex-start;margin-bottom:18px}
+.svx-teams h2 em{display:block}
+/* Who we hire: one wide card and three beside each other, light to dark. */
+.svx-who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svx-who>div{display:flex;flex-direction:column;gap:22px;padding:32px 18px 18px;border-radius:26px;background:#DCEFE4;color:#0A1A0C;--accent:#0E5C3C;--m:#3B5446;--h:rgba(14,92,60,.1)}
+.svx-who>div:nth-child(1){grid-column:1/-1;background:radial-gradient(60% 130% at 100% 0%,rgba(61,190,125,.5) 0%,transparent 70%),linear-gradient(115deg,#062A1A 0%,#0E5C3C 100%);color:#F0F4F0;--accent:#3DFF87;--m:#D5E2D8;--h:rgba(240,244,240,.1)}
+.svx-who>div:nth-child(3){background:#B4DEC6;--m:#27412F}
+.svx-who>div:nth-child(4){background:radial-gradient(90% 90% at 100% 0%,rgba(14,92,60,.85) 0%,transparent 70%),#0A1A0C;color:#F0F4F0;--accent:#3DFF87;--m:#BFCBC0;--h:rgba(240,244,240,.1)}
+.svx-who h3{margin:0;padding:0 14px;font-size:var(--fz11);font-weight:500;letter-spacing:-.028em;line-height:1.18;text-wrap:balance}
+.svx-who>div:nth-child(n+2){display:grid;grid-row:span 2;grid-template-rows:subgrid}.svx-who>div:nth-child(n+2) h3{font-size:var(--fz10)}
+.svx-who ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.svx-who>div:nth-child(1) ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.svx-who a{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr) 14px;gap:14px;height:100%;padding:16px 14px;border-radius:16px;color:inherit;text-decoration:none;transition:background .2s var(--ease)}
+.svx-who a:hover{background:var(--h)}
+.svx-who a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.svx-who a>svg:first-child{width:26px;height:26px;color:var(--accent)}
+.svx-who .arrow{margin-top:5px;color:var(--accent)}
+.svx-who b{display:block;font-size:var(--fz7);font-weight:500;letter-spacing:-.014em;line-height:1.3}
+.svx-who i{display:block;margin-top:4px;font-style:normal;font-size:var(--fz4);line-height:1.5;color:var(--m);text-wrap:pretty}
+.svx-who em{display:block;margin-top:8px;font-style:normal;font-size:var(--fz4);font-weight:500;color:var(--accent)}
+@media(max-width:1080px){.svx-who{grid-template-columns:1fr 1fr}.svx-who>div:nth-child(1) ul{grid-template-columns:1fr 1fr}.svx-who>div:nth-child(4){grid-column:1/-1}.svx-who>div:nth-child(4) ul{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.svx-who{grid-template-columns:1fr;gap:10px}.svx-who>div:nth-child(n) ul{grid-template-columns:1fr;gap:0}.svx-who>div:nth-child(n){display:flex;gap:10px;padding:24px 8px 10px;border-radius:22px}.svx-who>div:nth-child(n) h3{padding:0 12px;font-size:var(--fz9)}.svx-who a{padding:12px}.svx-who em{position:absolute;top:14px;right:12px;margin:0;font-size:var(--fz3)}.svx-who a:has(em) .arrow{display:none}.svx-who b{font-size:var(--fz6)}}
 .svx-why{padding:112px 44px;background:radial-gradient(70% 90% at 0% 0%,rgba(61,190,125,.4) 0%,transparent 68%),linear-gradient(115deg,#0E5C3C 0%,#062A1A 100%)}
 .svx-why .wrap{padding:0}
 .svx-why .eyebrow{margin-bottom:24px}
