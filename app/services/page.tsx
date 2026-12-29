@@ -5,7 +5,6 @@ import { routes, firm, industryHref, articleHref } from "@/lib/routes";
 import { sectorExtras } from "@/app/industries/sector-data";
 import { articles } from "@/app/resources/data";
 import { JOBS, regionOf } from "@/app/view-jobs/jobs-data";
-import IndustryIcon from "@/components/IndustryIcon";
 import { costAnswer, guaranteeAnswer } from "@/lib/terms";
 import { ogBase } from "@/lib/og";
 import { testimonials } from "@/lib/testimonials";
@@ -13,6 +12,7 @@ import Faq, { type FaqItem } from "@/components/Faq";
 import LogoMarquee from "@/components/LogoMarquee";
 import ProcessTimeline, { type TimelineStep } from "@/components/ProcessTimeline";
 import RoleIcon from "@/components/RoleIcon";
+import WhoWeHire, { type Team } from "./WhoWeHire";
 import ServicePanel, { type Service, type Special } from "./ServicePanel";
 import EvalWheel, { type EvalPoint } from "./EvalWheel";
 import ServiceMotion from "./ServiceMotion";
@@ -123,27 +123,28 @@ const points: EvalPoint[] = [
    the page reads as a complete staffing firm and not only an IT one. The roles
    are the industry pages' own; the counts come from the job board, and an
    industry with nothing open shows none. */
-const teams: { t: string; list: [string, string, string][] }[] = [
-  { t: "They build it.", list: [
+const teamList: { t: string; src: string; alt: string; pos?: string; list: [string, string, string][] }[] = [
+  { t: "They build it.", src: "/assets/services/contract.jpg", alt: "A software developer working at two screens", pos: "78% 50%", list: [
     ["technology", "Technology", "Software, data, cloud, AI and QA"],
     ["telecom", "Telecom", "Networks, 5G and field operations"],
     ["aerospace", "Aerospace & defense", "Manufacturing and systems engineering"],
     ["automotive", "Automotive", "Manufacturing, battery and software"],
   ] },
-  { t: "They look after people.", list: [
+  { t: "They look after people.", src: "/assets/resources/uae-licensing.jpg", alt: "A doctor in scrubs reading a tablet in a hospital corridor", pos: "72% 50%", list: [
     ["healthcare", "Healthcare", "Nursing, clinical research and quality"],
     ["people", "People & HR", "HR partners and talent acquisition"],
   ] },
-  { t: "They protect the business.", list: [
+  { t: "They protect the business.", src: "/assets/resources/negotiating-offer.jpg", alt: "Two professionals talking across a table", pos: "72% 50%", list: [
     ["finance", "Finance", "Accounting, treasury and compliance"],
     ["legal", "Legal", "Counsel, privacy and contracts"],
   ] },
-  { t: "They keep it moving.", list: [
+  { t: "They keep it moving.", src: "/assets/services/temporary.jpg", alt: "Two warehouse workers checking and packing boxes", pos: "50% 50%", list: [
     ["supply", "Supply & operations", "Supply chain, logistics and plant"],
     ["sales", "Sales & marketing", "Account executives and demand generation"],
   ] },
 ];
 const openRoles = (id: string) => JOBS.filter((j) => (sectorExtras[id]?.jobDepts ?? []).includes(j.dept)).length;
+const teams: Team[] = teamList.map((g) => ({ ...g, list: g.list.map(([id, name, roles]) => ({ id, name, roles, href: industryHref(id), open: openRoles(id) })) }));
 
 /* Where we hire: the four markets and the three offices (lib/routes.ts). The
    UAE has no office, so it says what we do there instead. x and y are each
@@ -159,7 +160,7 @@ const places: { t: string; d: string; open: number; pin: string; office?: boolea
 /* From the blog: four published articles, the first one large. Picked for the
    photos and the spread of work, and none about cost: the firm doesn't want
    this page to read as being about money. */
-const reads = ["offer-declined", "uae-licensing", "interview-rounds", "skills-based-hiring"].flatMap((id) => {
+const reads = ["offer-declined", "panel-debrief", "interview-rounds", "skills-based-hiring"].flatMap((id) => {
   const a = articles.find((x) => x.id === id);
   return a?.image ? [{ id, title: a.title, kind: a.categoryLabel, time: a.readTime, image: a.image }] : [];
 });
@@ -176,8 +177,8 @@ const proof: [string, string, string][] = [
 /* The homepage's timeline, saying who does what instead of its five stages. */
 const steps: TimelineStep[] = [
   { n: "01", name: "Brief", short: "We agree the must-haves, the date and the right service.", deliverable: "One sixty-minute call" },
-  { n: "02", name: "First profiles", short: "We approach people directly and show you a few early.", deliverable: "Tell us what to correct" },
-  { n: "03", name: "Screening", short: "We interview each person and write up our notes.", deliverable: "Nothing" },
+  { n: "02", name: "First profiles", short: "We approach people directly, and show you a few to check we\u2019ve understood the job.", deliverable: "Tell us what to correct" },
+  { n: "03", name: "Screening", short: "We interview everyone in depth. Only the right people make your shortlist.", deliverable: "Nothing" },
   { n: "04", name: "Interviews", short: "We schedule every round and collect the feedback.", deliverable: "Meet them and choose" },
   { n: "05", name: "First day", short: "We handle the offer and any counter-offer.", deliverable: "Welcome them on day one" },
 ];
@@ -273,9 +274,7 @@ export default function ServicesPage() {
             <div className="svx-story-t">
               <Eyebrow>Where to start</Eyebrow>
               <h2 className="section-h2">Bring us the problem, <em>not the job title.</em></h2>
-              <p>A job title tells us which seat is empty. It doesn&rsquo;t tell us what you need next.</p>
-              <p>Get that wrong and you find out late. You hire for good, and the job changes within a year. Or you wait for the perfect person while nobody runs the team.</p>
-              <p>So you don&rsquo;t need to know which service to ask for. Tell us what happened, and we&rsquo;ll work it out with you on the first call.</p>
+              <p>A job title tells us which seat is empty, not what you need next. Tell us what happened, and we&rsquo;ll work out the right way to hire with you on the first call.</p>
               <div className="svx-btns">
                 <button type="button" className="btn btn-prim" data-hire>Tell us what happened <Arrow /></button>
                 <a className="btn btn-ghost" href="#services">I know what I need</a>
@@ -298,32 +297,14 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── WHO WE HIRE ── the ten industries in four cards. */}
+      {/* ── WHO WE HIRE ── the ten industries in four groups, each with its photo. */}
       <section className="section lt sec-roles sec-gap svx-teams" id="who-we-hire">
         <div className="wrap">
           <div className="svx-head stack">
             <div><Eyebrow>Who we hire</Eyebrow><h2 className="section-h2 gs sec-h">Not one kind of role. <em>Every team you run.</em></h2></div>
             <p className="gs">A nurse, a controller and a plant manager need three different searches. Each one goes to a partner who knows that field.</p>
           </div>
-          <div className="svx-who">
-            {teams.map((g) => (
-              <div className="gs" key={g.t}>
-                <h3>{g.t}</h3>
-                <ul>
-                  {g.list.map(([id, name, roles]) => {
-                    const n = openRoles(id);
-                    return (
-                      <li key={id}><Link href={industryHref(id)}>
-                        <IndustryIcon name={id} />
-                        <span><b>{name}</b><i>{roles}</i>{n > 0 && <em>{n} open {n === 1 ? "role" : "roles"}</em>}</span>
-                        <Arrow />
-                      </Link></li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <WhoWeHire teams={teams} start={1} />
         </div>
       </section>
 
@@ -367,7 +348,7 @@ export default function ServicesPage() {
             <div className="svx-stand gs">
               <h3>We&rsquo;d rather send nobody than send the wrong person.</h3>
               <p>Sending more CVs is easy. It just moves the work to you.</p>
-              <p>So we do the hard part first. If your brief is unclear, we say so. If the salary is too low for the market, we say that too. And if someone isn&rsquo;t right, you never see their CV.</p>
+              <p>So we do the hard part first. If your brief is unclear, we say so. If the salary is too low for the market, we say that too. And if someone isn&rsquo;t right, they never make your shortlist.</p>
               <button type="button" className="btn btn-prim" data-hire>Submit a brief <Arrow /></button>
             </div>
             <ul>{proof.map(([n, t, d]) => <li className="gs" key={t}><p><b>{n}</b><span>{t}</span></p>{d}</li>)}</ul>
