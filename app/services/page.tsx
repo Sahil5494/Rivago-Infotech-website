@@ -131,13 +131,18 @@ const steps: TimelineStep[] = [
   { n: "05", name: "First day", short: "We handle the offer and any counter-offer.", deliverable: "Welcome them on day one" },
 ];
 
+/* Every answer restates terms already on the individual service pages;
+   change them together. Money first, then people, then changes. */
 const faq: FaqItem[] = [
-  { q: "What\u2019s the difference between contract, contract-to-hire and direct hire?", a: "With contract, the person works for you for a fixed term and stays on our payroll. Contract-to-hire starts the same way, and you can move them to your payroll later. With direct hire, they join your payroll from the first day." },
-  { q: "How quickly can you find people?", a: "It depends on the role. A clear contract role moves faster than an executive search. On the first call we agree a delivery date in writing, and if it has to move, you hear from us early." },
-  { q: "We already have a staffing partner. Can we still work with you?", a: "Yes. We can work next to other agencies or exclusively. If sharing a role makes it harder to fill, we\u2019ll tell you." },
-  { q: "Can you hire a whole team?", a: "Yes. For a project, we can set up and run a contract team for you, with one contract and one point of contact. For steady hiring at volume, a dedicated team can work under your brand and in your own hiring system." },
   { q: "What does it cost?", a: costAnswer },
+  { q: "Is the fee based on total pay?", a: "No. For direct hire, it\u2019s based on first-year base salary only. Bonus, equity, sign-on and relocation are left out. The percentage is fixed in the agreement before we start, so you can work out the bill before you make an offer." },
+  { q: "What if you can\u2019t fill the role?", a: "For direct hire, you pay nothing. We also tell you why: the pay is below market, the location is limiting, or the job description asks for two different people. Executive search is retained, so its payments are set out in the agreement." },
+  { q: "Who actually works on my role?", a: "The partner who takes your brief runs the search. You won\u2019t explain the job to one person and then get CVs from someone you\u2019ve never spoken to." },
+  { q: "How quickly can you find people?", a: "It depends on the role. A clear contract role moves faster than an executive search. On the first call we agree a delivery date in writing, and if it has to move, you hear from us early." },
+  { q: "Can you hire a whole team?", a: "Yes. For a project, we can set up and run a contract team for you, with one contract and one point of contact. For steady hiring at volume, a dedicated team can work under your brand and in your own hiring system." },
   { q: "What happens if a hire doesn\u2019t work out?", a: guaranteeAnswer },
+  { q: "Can we keep a contractor for good?", a: "Yes. What it costs is agreed at the start, not when you\u2019ve already decided you want them. The fee usually gets smaller the longer they\u2019ve worked for you, and after an agreed period there\u2019s no fee at all." },
+  { q: "We already use another agency. Can we still work with you?", a: "Yes. We can work next to other agencies or exclusively. If sharing a role makes it harder to fill, we\u2019ll tell you." },
 ];
 
 /* The banking client leads; finance and technology follow. */
@@ -313,12 +318,21 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section lt sec-roles sec-gap svx-faq">
-        <div className="wrap">
-          <Eyebrow>FAQ</Eyebrow>
-          <h2 className="section-h2 gs sec-h">What companies ask <em>before they sign.</em></h2>
-          <Faq items={faq} />
-          <p className="svx-mail gs">Have another question? Email <a href="mailto:questions@rivagoinfotech.com">questions@rivagoinfotech.com</a></p>
+      <section className="faq-sec sj-faq sec-faq alt sec-gap">
+        <div className="sj-in sj-faq-grid">
+          <div className="sj-faq-side">
+            <Eyebrow>FAQ</Eyebrow>
+            <h2 className="section-h2 gs">What companies ask <em>before they sign.</em></h2>
+            <p className="sj-faq-lede gs">Straight answers on fees, people and what happens when plans change.</p>
+            <div className="sj-faq-more gs">
+              <span className="sj-faq-more-t">Have another question?</span>
+              <span className="sj-faq-more-d">Email us at <a className="sj-faq-mail" href="mailto:questions@rivagoinfotech.com">questions@rivagoinfotech.com</a>.</span>
+              <a className="sj-faq-btn" href="mailto:questions@rivagoinfotech.com">Send an email <Arrow /></a>
+            </div>
+          </div>
+          <div className="sj-faq-list">
+            <Faq items={faq} />
+          </div>
         </div>
       </section>
 
