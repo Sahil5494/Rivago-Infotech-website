@@ -130,6 +130,7 @@ const industries: [string, string][] = [
 const openRoles = (id: string) => JOBS.filter((j) => (sectorExtras[id]?.jobDepts ?? []).includes(j.dept)).length;
 
 /* Where we hire: the four markets and the three offices (lib/routes.ts). The
+   map draws India with the borders India uses (Natural Earth, India view). The
    UAE has no office, so it says what we do there instead. x and y are each
    place on the map file, in percent. */
 const inMarket = (code: string) => JOBS.filter((j) => regionOf(j.c) === code).length;
@@ -280,8 +281,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── WHO WE HIRE ── a photo card with the ten industries under it, in the
-          shape of the map card that follows. */}
+      {/* ── WHO WE HIRE ── a photo card with the ten industries under it. */}
       <section className="section lt sec-roles sec-gap svx-teams" id="who-we-hire">
         <div className="wrap">
           <div className="svx-ten inv gs">
@@ -298,32 +298,6 @@ export default function ServicesPage() {
                 <li key={id}><Link href={industryHref(id)}><IndustryIcon name={id} /><b>{name}</b><i>{openRoles(id) ? `${openRoles(id)} open roles` : "Roles we fill"}</i></Link></li>
               ))}
             </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* ── WHERE WE HIRE ── the four markets on a map, title inside the card. On
-          a phone the map is two close-ups, each above its own two countries. */}
-      <section className="section lt probs sec-gap svx-teams" id="where-we-hire">
-        <div className="wrap">
-          <div className="svx-map inv gs">
-            <div className="svx-map-top">
-              <div className="svx-map-t">
-                <Eyebrow>Where we hire</Eyebrow>
-                <h2 className="section-h2">Four countries. <em>One team.</em></h2>
-                <p>We&rsquo;re {firm.people} people in three offices. If you have no company in one of these countries, we can employ the person for you.</p>
-                <Link href={routes.employerOfRecord}>See how that works <Arrow /></Link>
-              </div>
-              <WorldMap pins={places} alt="Map showing our offices in Wilmington, Ayr and Pune, and the UAE, where we also recruit" />
-            </div>
-            <div className="svx-map-g">
-              {[places.slice(0, 2), places.slice(2)].map((two, i) => (
-                <div key={two[0].t}>
-                  <div className={`svx-crop c${i + 1}`} aria-hidden="true"><WorldMap pins={two} alt="" /></div>
-                  <ul>{two.map((x) => <li key={x.t}><h3>{x.t}</h3><p>{x.d}</p>{x.open > 0 && <em>{x.open} open roles</em>}</li>)}</ul>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -374,6 +348,32 @@ export default function ServicesPage() {
             <p className="apr-lead gs">The same partner stays with you from the brief to the first day, whichever service you choose.</p>
           </div>
           <ProcessTimeline steps={steps} label="Step" chip="Your part" />
+        </div>
+      </section>
+
+      {/* ── WHERE WE HIRE ── the four markets on a map, title inside the card. On
+          a phone the map is two close-ups, each above its own two countries. */}
+      <section className="section lt sec-roles sec-gap svx-teams" id="where-we-hire">
+        <div className="wrap">
+          <div className="svx-map inv gs">
+            <div className="svx-map-top">
+              <div className="svx-map-t">
+                <Eyebrow>Where we hire</Eyebrow>
+                <h2 className="section-h2">Four countries. <em>One team.</em></h2>
+                <p>We&rsquo;re {firm.people} people in three offices. If you have no company in one of these countries, we can employ the person for you.</p>
+                <Link href={routes.employerOfRecord}>See how that works <Arrow /></Link>
+              </div>
+              <WorldMap pins={places} alt="Map showing our offices in Wilmington, Ayr and Pune, and the UAE, where we also recruit" />
+            </div>
+            <div className="svx-map-g">
+              {[places.slice(0, 2), places.slice(2)].map((two, i) => (
+                <div key={two[0].t}>
+                  <div className={`svx-crop c${i + 1}`} aria-hidden="true"><WorldMap pins={two} alt="" /></div>
+                  <ul>{two.map((x) => <li key={x.t}><h3>{x.t}</h3><p>{x.d}</p>{x.open > 0 && <em>{x.open} open roles</em>}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
