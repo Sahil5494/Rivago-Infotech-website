@@ -5,6 +5,7 @@ import { routes, firm, industryHref, articleHref } from "@/lib/routes";
 import { sectorExtras } from "@/app/industries/sector-data";
 import { articles } from "@/app/resources/data";
 import { JOBS, regionOf } from "@/app/view-jobs/jobs-data";
+import IndustryIcon from "@/components/IndustryIcon";
 import { costAnswer, guaranteeAnswer } from "@/lib/terms";
 import { ogBase } from "@/lib/og";
 import { testimonials } from "@/lib/testimonials";
@@ -12,7 +13,6 @@ import Faq, { type FaqItem } from "@/components/Faq";
 import LogoMarquee from "@/components/LogoMarquee";
 import ProcessTimeline, { type TimelineStep } from "@/components/ProcessTimeline";
 import RoleIcon from "@/components/RoleIcon";
-import WhoWeHire, { type Team } from "./WhoWeHire";
 import ServicePanel, { type Service, type Special } from "./ServicePanel";
 import EvalWheel, { type EvalPoint } from "./EvalWheel";
 import ServiceMotion from "./ServiceMotion";
@@ -119,32 +119,15 @@ const points: EvalPoint[] = [
   { t: "Organizational fit", s: "Fit", q: "What kind of manager gets the best out of you?", strong: "They\u2019re honest about what doesn\u2019t suit them.", worry: "Any manager is fine, any team is fine.", icon: "overlap" },
 ];
 
-/* Who we hire: the ten industries, by what those people do for the client, so
-   the page reads as a complete staffing firm and not only an IT one. The roles
-   are the industry pages' own; the counts come from the job board, and an
-   industry with nothing open shows none. */
-const teamList: { t: string; src: string; alt: string; pos?: string; list: [string, string, string][] }[] = [
-  { t: "They build it.", src: "/assets/services/contract.jpg", alt: "A software developer working at two screens", pos: "78% 50%", list: [
-    ["technology", "Technology", "Software, data, cloud, AI and QA"],
-    ["telecom", "Telecom", "Networks, 5G and field operations"],
-    ["aerospace", "Aerospace & defense", "Manufacturing and systems engineering"],
-    ["automotive", "Automotive", "Manufacturing, battery and software"],
-  ] },
-  { t: "They look after people.", src: "/assets/resources/uae-licensing.jpg", alt: "A doctor in scrubs reading a tablet in a hospital corridor", pos: "72% 50%", list: [
-    ["healthcare", "Healthcare", "Nursing, clinical research and quality"],
-    ["people", "People & HR", "HR partners and talent acquisition"],
-  ] },
-  { t: "They protect the business.", src: "/assets/resources/negotiating-offer.jpg", alt: "Two professionals talking across a table", pos: "72% 50%", list: [
-    ["finance", "Finance", "Accounting, treasury and compliance"],
-    ["legal", "Legal", "Counsel, privacy and contracts"],
-  ] },
-  { t: "They keep it moving.", src: "/assets/services/temporary.jpg", alt: "Two warehouse workers checking and packing boxes", pos: "50% 50%", list: [
-    ["supply", "Supply & operations", "Supply chain, logistics and plant"],
-    ["sales", "Sales & marketing", "Account executives and demand generation"],
-  ] },
+/* Who we hire: the ten industries, in one plain grid (the firm asked for no
+   groups, 29 December 2026). The order mixes the fields, so the page doesn't
+   read as an IT firm's. Counts come from the job board; an industry with
+   nothing open says "Roles we fill", as its card on /industries does. */
+const industries: [string, string][] = [
+  ["healthcare", "Healthcare"], ["finance", "Finance"], ["technology", "Technology"], ["supply", "Supply & operations"], ["sales", "Sales & marketing"],
+  ["people", "People & HR"], ["legal", "Legal"], ["automotive", "Automotive"], ["telecom", "Telecom"], ["aerospace", "Aerospace & defense"],
 ];
 const openRoles = (id: string) => JOBS.filter((j) => (sectorExtras[id]?.jobDepts ?? []).includes(j.dept)).length;
-const teams: Team[] = teamList.map((g) => ({ ...g, list: g.list.map(([id, name, roles]) => ({ id, name, roles, href: industryHref(id), open: openRoles(id) })) }));
 
 /* Where we hire: the four markets and the three offices (lib/routes.ts). The
    UAE has no office, so it says what we do there instead. x and y are each
@@ -297,14 +280,25 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── WHO WE HIRE ── the ten industries in four groups, each with its photo. */}
+      {/* ── WHO WE HIRE ── a photo card with the ten industries under it, in the
+          shape of the map card that follows. */}
       <section className="section lt sec-roles sec-gap svx-teams" id="who-we-hire">
         <div className="wrap">
-          <div className="svx-head stack">
-            <div><Eyebrow>Who we hire</Eyebrow><h2 className="section-h2 gs sec-h">Not one kind of role. <em>Every team you run.</em></h2></div>
-            <p className="gs">A nurse, a controller and a plant manager need three different searches. Each one goes to a partner who knows that field.</p>
+          <div className="svx-ten inv gs">
+            <div className="svx-ten-top">
+              <div className="svx-ten-ph"><Image src="/assets/services/temporary.jpg" alt="Two warehouse workers checking and packing boxes" fill sizes="(max-width: 900px) 100vw, 800px" /></div>
+              <div className="svx-ten-t">
+                <Eyebrow>Who we hire</Eyebrow>
+                <h2 className="section-h2">Not one kind of role. <em>Every team you run.</em></h2>
+                <p>A nurse, a controller and a plant manager need three different searches. Each one goes to a partner who knows that field.</p>
+              </div>
+            </div>
+            <ul>
+              {industries.map(([id, name]) => (
+                <li key={id}><Link href={industryHref(id)}><IndustryIcon name={id} /><b>{name}</b><i>{openRoles(id) ? `${openRoles(id)} open roles` : "Roles we fill"}</i></Link></li>
+              ))}
+            </ul>
           </div>
-          <WhoWeHire teams={teams} start={1} />
         </div>
       </section>
 
